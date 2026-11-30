@@ -458,6 +458,73 @@
             font-weight: 400;
         }
 
+                /* Specialized Circle Styles */
+        .gap-circle-container {
+            width: 180px !important;
+            height: 180px !important;
+            min-width: 180px !important;
+            min-height: 180px !important;
+            position: relative !important;
+            margin: 0 auto 15px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .gap-circle-container svg {
+            width: 180px !important;
+            height: 180px !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+        }
+        .gap-circle-container .percentage-text {
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            font-size: 26px !important;
+            width: 100% !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .mini-calc-circle {
+            width: 65px !important;
+            height: 65px !important;
+            min-width: 65px !important;
+            min-height: 65px !important;
+            position: relative !important;
+            margin: 0 !important;
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .mini-calc-circle svg {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .mini-calc-circle .percentage-text {
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+            width: 88% !important;
+            overflow: hidden !important;
+            display: block !important;
+            letter-spacing: -0.3px !important;
+            font-size: 10px;
+        }
+
         /* --- Calculator Specific --- */
         .calc-header {
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
@@ -704,7 +771,7 @@
                 padding: 14px 10px !important;
                 border-radius: 16px !important;
             }
-            .progress-circle-container {
+            #tab-dashboard .card .progress-circle-container {
                 width: 95px !important;
                 height: 95px !important;
                 margin: 0 auto 10px !important;
@@ -715,10 +782,10 @@
                 overflow: hidden !important;
                 text-overflow: ellipsis !important;
             }
-            .percentage-text {
+            #tab-dashboard .card .percentage-text {
                 font-size: 17px !important;
             }
-            .percentage-text span {
+            #tab-dashboard .card .percentage-text span {
                 font-size: 9px !important;
             }
             .kpi-sub {
@@ -1212,16 +1279,16 @@
                         <div class="card"
                             style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
                             <div class="card-title" style="margin-bottom: 20px;">Gap Analysis & Expected Payout</div>
-                            <div class="progress-circle-container" style="width: 180px; height: 180px;">
-                                <svg class="progress-circle" viewBox="0 0 100 100" style="width: 180px; height: 180px;">
+                            <div class="progress-circle-container gap-circle-container">
+                                <svg class="progress-circle" viewBox="0 0 100 100">
                                     <circle class="bg" cx="50" cy="50" r="45" stroke-width="6"></circle>
                                     <circle class="fg" cx="50" cy="50" r="45" id="calc-master-circle"
                                         style="stroke: var(--clr-calc); stroke-width: 6;"></circle>
                                 </svg>
-                                <div class="percentage-text" style="font-size: 28px;"><span id="calc-circle-val"
-                                        style="font-size: 24px; color: white; font-weight: 900;">0</span><span
-                                        id="calc-circle-lbl" style="font-size: 10px; color: var(--clr-calc);">Expected
-                                        SAR</span></div>
+                                <div class="percentage-text">
+                                    <span id="calc-circle-val" style="font-size: 26px; color: white; font-weight: 900; line-height: 1.1;">0</span>
+                                    <span id="calc-circle-lbl" style="font-size: 10px; color: var(--clr-calc); margin-top: 4px; font-weight: 600;">Expected SAR</span>
+                                </div>
                             </div>
                             <div style="margin-top: 20px; text-align: center;">
                                 <div style="font-size: 13px; color: var(--text-dim);">Total Amount Needed</div>
@@ -1236,7 +1303,7 @@
                         <div class="card" style="text-align: center; border-top: 3px solid var(--ts); padding: 20px;">
                             <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 15px;">TS Window</div>
                             <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                                <div class="progress-circle-container" style="width: 60px; height: 60px;">
+                                <div class="progress-circle-container mini-calc-circle">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
                                         <circle class="fg" cx="50" cy="50" r="45" id="c-circ-ts-calc"
@@ -1260,7 +1327,7 @@
                             <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 15px;">Diamond Window
                             </div>
                             <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                                <div class="progress-circle-container" style="width: 60px; height: 60px;">
+                                <div class="progress-circle-container mini-calc-circle">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
                                         <circle class="fg" cx="50" cy="50" r="45" id="c-circ-dia-calc"
@@ -1282,7 +1349,7 @@
                         <div class="card" style="text-align: center; border-top: 3px solid var(--gold); padding: 20px;">
                             <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 15px;">Gold Window</div>
                             <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                                <div class="progress-circle-container" style="width: 60px; height: 60px;">
+                                <div class="progress-circle-container mini-calc-circle">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
                                         <circle class="fg" cx="50" cy="50" r="45" id="c-circ-gold-calc"
@@ -1306,7 +1373,7 @@
                             <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 15px;">Silver Window
                             </div>
                             <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                                <div class="progress-circle-container" style="width: 60px; height: 60px;">
+                                <div class="progress-circle-container mini-calc-circle">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
                                         <circle class="fg" cx="50" cy="50" r="45" id="c-circ-sil-calc"
@@ -1588,12 +1655,12 @@
                                     style="width: 70px; height: 70px; margin: 0 auto 10px;">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
-                                        <circle class="fg" cx="50" cy="50" r="45" id="c-circ-ts-calc"></circle>
+                                        <circle class="fg" cx="50" cy="50" r="45" id="co-circ-ts-calc"></circle>
                                     </svg>
-                                    <div class="percentage-text" id="res-ts-need-big"
+                                    <div class="percentage-text" id="co-res-ts-need-big"
                                         style="font-size: 12px; font-weight: 800;">0</div>
                                 </div>
-                                <div id="res-ts-daily" style="font-size: 10px; font-weight: 700; color: var(--ts);">
+                                <div id="co-res-ts-daily" style="font-size: 10px; font-weight: 700; color: var(--ts);">
                                     Daily: 0</div>
                                 <div id="res-ts-pu-small" style="font-size: 9px; opacity: 0.6; margin-top: 5px;">Payout:
                                     0 SAR</div>
@@ -1607,12 +1674,12 @@
                                     style="width: 70px; height: 70px; margin: 0 auto 10px;">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
-                                        <circle class="fg" cx="50" cy="50" r="45" id="c-circ-dia-calc"></circle>
+                                        <circle class="fg" cx="50" cy="50" r="45" id="co-circ-dia-calc"></circle>
                                     </svg>
-                                    <div class="percentage-text" id="res-dia-need-big"
+                                    <div class="percentage-text" id="co-res-dia-need-big"
                                         style="font-size: 12px; font-weight: 800;">0</div>
                                 </div>
-                                <div id="res-dia-daily"
+                                <div id="co-res-dia-daily"
                                     style="font-size: 10px; font-weight: 700; color: var(--diamond);">Daily: 0</div>
                                 <div id="res-dia-pu-small" style="font-size: 9px; opacity: 0.6; margin-top: 5px;">
                                     Payout: 0 SAR</div>
@@ -1626,12 +1693,12 @@
                                     style="width: 70px; height: 70px; margin: 0 auto 10px;">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
-                                        <circle class="fg" cx="50" cy="50" r="45" id="c-circ-gold-calc"></circle>
+                                        <circle class="fg" cx="50" cy="50" r="45" id="co-circ-gold-calc"></circle>
                                     </svg>
-                                    <div class="percentage-text" id="res-gold-need-big"
+                                    <div class="percentage-text" id="co-res-gold-need-big"
                                         style="font-size: 12px; font-weight: 800;">0</div>
                                 </div>
-                                <div id="res-gold-daily" style="font-size: 10px; font-weight: 700; color: var(--gold);">
+                                <div id="co-res-gold-daily" style="font-size: 10px; font-weight: 700; color: var(--gold);">
                                     Daily: 0</div>
                                 <div id="res-gold-pu-small" style="font-size: 9px; opacity: 0.6; margin-top: 5px;">
                                     Payout: 0 SAR</div>
@@ -1645,12 +1712,12 @@
                                     style="width: 70px; height: 70px; margin: 0 auto 10px;">
                                     <svg class="progress-circle" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="45"></circle>
-                                        <circle class="fg" cx="50" cy="50" r="45" id="c-circ-sil-calc"></circle>
+                                        <circle class="fg" cx="50" cy="50" r="45" id="co-circ-sil-calc"></circle>
                                     </svg>
-                                    <div class="percentage-text" id="res-sil-need-big"
+                                    <div class="percentage-text" id="co-res-sil-need-big"
                                         style="font-size: 12px; font-weight: 800;">0</div>
                                 </div>
-                                <div id="res-sil-daily"
+                                <div id="co-res-sil-daily"
                                     style="font-size: 10px; font-weight: 700; color: var(--silver);">Daily: 0</div>
                                 <div id="res-sil-pu-small" style="font-size: 9px; opacity: 0.6; margin-top: 5px;">
                                     Payout: 0 SAR</div>
@@ -1893,14 +1960,33 @@
         function getMonthDays() { const [y, m] = state.month.split('-').map(Number); return new Date(y, m, 0).getDate(); }
         function getElapsedDays() {
             const [y, m] = state.month.split('-').map(Number);
-            const include = (state.target && state.target.include_current_day === 1) || false;
-            const today = new Date();
             const monthDays = new Date(y, m, 0).getDate();
-            if (today.getFullYear() === y && (today.getMonth() + 1) === m) {
-                let d = include ? today.getDate() : today.getDate() - 1;
-                return Math.max(1, Math.min(d, monthDays));
+            
+            // Check highest day recorded in achievements for this month
+            let maxAchDay = 0;
+            if (state.achievements && state.achievements.length > 0) {
+                state.achievements.forEach(a => {
+                    const dStr = a.date || a.day_date || '';
+                    if (dStr) {
+                        const parts = dStr.split('-').map(Number);
+                        if (parts[0] === y && parts[1] === m && !isNaN(parts[2])) {
+                            if (parts[2] > maxAchDay) maxAchDay = parts[2];
+                        }
+                    }
+                });
             }
-            return monthDays;
+
+            const today = new Date();
+            if (today.getFullYear() === y && (today.getMonth() + 1) === m) {
+                const include = (state.target && state.target.include_current_day === 1) || false;
+                let calendarDay = include ? today.getDate() : today.getDate() - 1;
+                let d = Math.max(calendarDay, maxAchDay);
+                return Math.max(1, Math.min(d, monthDays));
+            } else if (new Date(y, m - 1, 1) > today) {
+                return maxAchDay > 0 ? Math.min(maxAchDay, monthDays) : 1;
+            } else {
+                return monthDays;
+            }
         }
         function projectEndMonth(actual) { const elapsed = getElapsedDays(); return (actual / elapsed) * getMonthDays(); }
 
@@ -2153,7 +2239,19 @@
                 if (k === 'ts') totalNeed = need;
 
                 const resNeed = getEl(`res-${k}-need-big`);
-                if (resNeed) resNeed.textContent = fmt(Math.round(need));
+                if (resNeed) {
+                    const formattedNeed = fmt(Math.round(need));
+                    resNeed.textContent = formattedNeed;
+                    if (formattedNeed.length >= 8) {
+                        resNeed.style.fontSize = '8px';
+                    } else if (formattedNeed.length >= 7) {
+                        resNeed.style.fontSize = '9px';
+                    } else if (formattedNeed.length >= 6) {
+                        resNeed.style.fontSize = '10px';
+                    } else {
+                        resNeed.style.fontSize = '11.5px';
+                    }
+                }
 
                 const resDaily = getEl(`res-${k}-daily`);
                 if (resDaily) resDaily.textContent = fmt(Math.round(daily));
@@ -2193,7 +2291,11 @@
             const rel = calcRelease(pts.ts, pts.dia, pts.gold, pts.sil, leapData);
 
             const circleVal = getEl('calc-circle-val');
-            if (circleVal) circleVal.textContent = fmt(Math.round(rel.total));
+            if (circleVal) {
+                const formattedCircle = fmt(Math.round(rel.total));
+                circleVal.textContent = formattedCircle;
+                circleVal.style.fontSize = formattedCircle.length >= 7 ? '22px' : '26px';
+            }
 
             const masterCircle = getEl('calc-master-circle');
             if (masterCircle) {
@@ -2213,14 +2315,18 @@
                 const need = Math.max(0, targetVal - tot[activeKey]);
 
                 if (circleValEl) {
-                    circleValEl.textContent = fmt(Math.round(need));
+                    const formattedActive = fmt(Math.round(need));
+                    circleValEl.textContent = formattedActive;
                     circleValEl.style.color = 'var(--warning)';
+                    circleValEl.style.fontSize = formattedActive.length >= 7 ? '22px' : '26px';
                 }
                 if (circleLblEl) circleLblEl.textContent = activeKey.toUpperCase() + ' Needed';
             } else {
                 if (circleValEl) {
-                    circleValEl.textContent = fmt(Math.round(rel.total));
+                    const formattedCircle = fmt(Math.round(rel.total));
+                    circleValEl.textContent = formattedCircle;
                     circleValEl.style.color = 'white';
+                    circleValEl.style.fontSize = formattedCircle.length >= 7 ? '22px' : '26px';
                 }
                 if (circleLblEl) circleLblEl.textContent = 'Expected SAR';
             }
