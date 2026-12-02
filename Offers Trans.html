@@ -1824,6 +1824,7 @@
                 let headerRowIdx = -1;
                 let colItem = -1, colDisc = -1, colPriceAfter = -1;
                 let colBundleType = -1, colExtraTag = -1, colOffer = -1;
+                let colSlotId = -1, colSlotType = -1, colSlotDesc = -1, colGroupId = -1, colArbahi = -1;
                 const cleanSheetName = String(sheetName || '').trim();
                 const isArbahiPattern = /arbahi|arbahy|أرباحي|ارباحي/i.test(cleanSheetName);
                 const autoDetectArbahi = document.getElementById("forceMilkArbahi") ? document.getElementById("forceMilkArbahi").checked : true;
@@ -1843,6 +1844,11 @@
                         colBundleType = row.findIndex(c => String(c).replace(/\s+/g, ' ').trim().toLowerCase().includes("bundle type"));
                         colExtraTag = row.findIndex(c => String(c).replace(/\s+/g, ' ').trim().toLowerCase().includes("extra tag"));
                         colOffer = row.findIndex(c => String(c).trim().toLowerCase() === "offer");
+                        colSlotId = row.findIndex(c => String(c).trim().toLowerCase() === "slot id");
+                        colSlotType = row.findIndex(c => String(c).trim().toLowerCase() === "slot type");
+                        colSlotDesc = row.findIndex(c => String(c).trim().toLowerCase() === "slot description");
+                        colGroupId = row.findIndex(c => String(c).trim().toLowerCase() === "group id");
+                        colArbahi = row.findIndex(c => String(c).trim().toLowerCase() === "arbahi");
                         colPriceAfter = row.findIndex(c => {
                             let s = String(c).trim().toLowerCase();
                             return s === "price after discount" || s === "price after discount inc vat";
@@ -1852,6 +1858,121 @@
                 }
 
                 if (headerRowIdx === -1) return; // تخطي الشيت إذا لم نجد العناوين
+
+                // معالجة الشيت الواحد الموحد (Single-Sheet) الذي يحتوي على عمود Slot Type
+                if (colSlotType > -1) {
+                    const slotGroups = {};
+                    for (let i = headerRowIdx + 1; i < data.length; i++) {
+                        const row = data[i];
+                        if (!row) continue;
+                        const codeStr = String(row[colItem] ?? '').trim();
+                        if (!/^\d{6}$/.test(codeStr)) continue;
+                        const sId = colSlotId > -1 ? String(row[colSlotId] ?? '').trim() : '';
+                        const gId = colGroupId > -1 ? String(row[colGroupId] ?? 'X').trim().toUpperCase() : 'X';
+                        if (sId) {
+                            if (!slotGroups[sId]) slotGroups[sId] = { x: [], y: [] };
+                            if (gId === 'Y') {
+                                if (!slotGroups[sId].y.includes(codeStr)) slotGroups[sId].y.push(codeStr);
+                            } else {
+                                if (!slotGroups[sId].x.includes(codeStr)) slotGroups[sId].x.push(codeStr);
+                            }
+                        }
+                    }
+
+                    for (let i = headerRowIdx + 1; i < data.length; i++) {
+                        const row = data[i];
+                        if (!row) continue;
+                        const strVal = String(row[colItem] ?? '').trim();
+                        if (!/^\d{6}$/.test(strVal)) continue;
+
+                        const slotType = String(row[colSlotType] ?? '').trim();
+                        if (!slotType) continue;
+                        const stLower = slotType.toLowerCase();
+                        const slotDesc = colSlotDesc > -1 ? String(row[colSlotDesc] ?? '').trim() : '';
+                        const slotId = colSlotId > -1 ? String(row[colSlotId] ?? '').trim() : '';
+                        const groupId = colGroupId > -1 ? String(row[colGroupId] ?? 'X').trim().toUpperCase() : 'X';
+                        const discVal = (colDisc > -1 && row[colDisc] != null) ? String(row[colDisc]).trim() : '';
+                        let priceVal = (colPriceAfter > -1 && row[colPriceAfter] != null) ? String(row[colPriceAfter]).trim() : '';
+                        const arbahiCell = (colArbahi > -1 && row[colArbahi] != null) ? String(row[colArbahi]).trim() : '';
+                        const forceArbahi = isArbahiSheet || /^(yes|true|1|نعم)$/i.test(arbahiCell);
+
+                        let finalPromo = slotType;
+                        let rowSheetName = slotType;
+
+                        if (stLower.includes('cut off price') || stLower.includes('price cut percent')) {
+                            finalPromo = discVal;
+                            if (!finalPromo && slotDesc) {
+                                const pctM = slotDesc.match(/(\d+\.?\d*\s*%)/);
+                                if (pctM) finalPromo = pctM[1];
+                            }
+                            rowSheetName = 'Price Cut Percentaage';
+                        } else if (stLower.includes('direct price cut')) {
+                            let effPrice = priceVal;
+                            if (!effPrice && slotDesc) {
+                                const pm = slotDesc.match(/@\s*(\d+\.?\d*)/);
+                                if (pm) effPrice = pm[1];
+                            }
+                            finalPromo = effPrice ? `Buy 1 @ SAR ${effPrice}` : 'Buy 1 @ Fixed Price';
+                            priceVal = effPrice;
+                            rowSheetName = '1 Piece @ Fixed Price';
+                        } else if (stLower.includes('fixed price') && (stLower.includes('2nd') || stLower.includes('second') || stLower.includes('sec'))) {
+                            let secPrice = '';
+                            if (slotDesc) {
+                                const pm = slotDesc.match(/@\s*(\d+\.?\d*)/) || slotDesc.match(/SR\s*(\d+\.?\d*)/i);
+                                if (pm) secPrice = pm[1];
+                            }
+                            if (!secPrice) secPrice = priceVal;
+                            finalPromo = secPrice ? `Buy 1 Get 2nd @ SAR ${secPrice}` : 'Buy 1 Get 2nd @ Fixed Price';
+                            priceVal = '';
+                            rowSheetName = secPrice ? `2nd PC @ ${cleanPrice(secPrice)} SAR` : slotType;
+                        } else if (stLower.includes('freegoods custom')) {
+                            const grp = slotGroups[slotId] || { x: [], y: [] };
+                            if (groupId === 'Y' && grp.x.length > 0 && !grp.x.includes(strVal)) {
+                                continue;
+                            }
+                            if (grp.y.length > 0) {
+                                finalPromo = `Buy 1 Get ${grp.y[0]} Free`;
+                                rowSheetName = `buy 1 get ${grp.y[0]} free`;
+                            } else {
+                                finalPromo = slotDesc || slotType;
+                            }
+                            priceVal = '';
+                        } else if (stLower.includes('fixed price custom')) {
+                            const grp = slotGroups[slotId] || { x: [], y: [] };
+                            const pm = slotDesc.match(/SR\s*(\d+\.?\d*)/i) || slotDesc.match(/@\s*(\d+\.?\d*)/i);
+                            const customPrice = pm ? pm[1] : '';
+                            const hasDistinctY = grp.y.some(c => !grp.x.includes(c)) || /x\s*&\s*y/i.test(slotDesc);
+                            if (hasDistinctY) {
+                                finalPromo = customPrice ? `2 PCs @ ${customPrice} SAR` : '2 PCs @ Fixed Price';
+                                rowSheetName = customPrice ? `Custom 2PCs @ ${cleanPrice(customPrice)}` : slotType;
+                            } else {
+                                if (groupId === 'Y' && grp.x.includes(strVal)) continue;
+                                finalPromo = customPrice ? `Buy 1 Get 2nd @ SAR ${customPrice}` : 'Buy 1 Get 2nd @ Fixed Price';
+                                rowSheetName = customPrice ? `2nd PC @ ${cleanPrice(customPrice)} SAR` : slotType;
+                            }
+                            priceVal = '';
+                        }
+
+                        if (typeof finalPromo === 'number' && finalPromo > 0 && finalPromo < 1) {
+                            finalPromo = Math.round(finalPromo * 100) + "%";
+                        } else {
+                            finalPromo = String(finalPromo).trim();
+                            if (!isNaN(parseFloat(finalPromo)) && parseFloat(finalPromo) > 0 && parseFloat(finalPromo) < 1 && !finalPromo.includes('%')) {
+                                finalPromo = Math.round(parseFloat(finalPromo) * 100) + "%";
+                            }
+                        }
+
+                        mergedData.push({
+                            barcode: strVal,
+                            price: priceVal,
+                            desc: finalPromo,
+                            sheetName: rowSheetName,
+                            savings: "",
+                            forceArbahi: forceArbahi
+                        });
+                    }
+                    return;
+                }
 
                 let currentBundleType = "";
                 let currentSavings = "";
