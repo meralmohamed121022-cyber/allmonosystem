@@ -1044,6 +1044,214 @@
             th, td { padding: 9px 8px; font-size: 12px; }
             .btn-map-loc { padding: 4px 7px; font-size: 11px; }
         }
+
+        /* --- Al-Dawaa Store Sync & Category Directory --- */
+        .btn-sync-stores {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.2));
+            border-color: rgba(6, 182, 212, 0.45);
+            color: #67e8f9;
+        }
+        .btn-sync-stores:hover {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(16, 185, 129, 0.35));
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+        .btn-sync-stores.syncing {
+            opacity: 0.75;
+            pointer-events: none;
+        }
+        .btn-directory {
+            background: rgba(139, 92, 246, 0.18);
+            border-color: rgba(139, 92, 246, 0.4);
+            color: #c4b5fd;
+        }
+        .btn-directory:hover {
+            background: rgba(139, 92, 246, 0.3);
+        }
+
+        .sync-status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 12.5px;
+        }
+        .sync-status-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-secondary);
+        }
+        .sync-status-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .auto-sync-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #cbd5e1;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .auto-sync-toggle input {
+            accent-color: #10b981;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .category-pills-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .category-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .category-pill:hover {
+            background: rgba(56, 189, 248, 0.14);
+            color: #f8fafc;
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+        .category-pill.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(59, 130, 246, 0.3));
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+        }
+        .category-pill .cat-count {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .store-dir-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .store-dir-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+            background: rgba(30, 41, 59, 0.9);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+        .store-dir-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .store-dir-num {
+            font-family: 'Inter', monospace;
+            font-weight: 800;
+            font-size: 14px;
+            color: #60a5fa;
+        }
+        .store-dir-city {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .store-dir-addr {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .service-badges-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 2px;
+        }
+        .service-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .service-badge.is-247 {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .service-badge.is-new {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .dash-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            max-width: 380px;
+        }
+        @media (max-width: 600px) {
+            .category-pills-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+            .category-pill { flex-shrink: 0; }
+            .dash-toast { left: 12px; right: 12px; bottom: 16px; max-width: none; }
+        }
     </style>
 </head>
 <body>
@@ -1061,6 +1269,12 @@
                 </div>
             </div>
             <div class="header-actions">
+                <button class="btn-action btn-sync-stores" id="syncStoresBtn" onclick="syncAlDawaaStores({ manual: true })" title="Fetch latest pharmacies from Al-Dawaa Store Finder & add new ones">
+                    <span>🛰️</span> Sync Pharmacies
+                </button>
+                <button class="btn-action btn-directory" onclick="scrollToStoreDirectory()" title="Browse & search pharmacies by category">
+                    <span>🏪</span> Store Directory
+                </button>
                 <button class="btn-action btn-refresh" onclick="fetchData()">
                     <span>🔄</span> Refresh Data
                 </button>
@@ -1265,6 +1479,54 @@
             </div>
         </section>
 
+        <!-- Al-Dawaa Store Finder & Category Directory Section -->
+        <section class="card" id="storeDirectorySection" style="margin-bottom: 24px;">
+            <div class="card-header-flex">
+                <div>
+                    <div class="card-title">🏪 Al-Dawaa Store Directory & Categories</div>
+                    <div class="card-subtitle">Browse all pharmacies by Store Finder category, search branches, and sync new openings automatically</div>
+                </div>
+                <button class="btn-action btn-sync-stores" id="syncStoresBtnInner" onclick="syncAlDawaaStores({ manual: true })" style="padding: 8px 14px; font-size: 12.5px;">
+                    <span>🔄</span> Update Pharmacies Now
+                </button>
+            </div>
+
+            <div class="sync-status-bar">
+                <div class="sync-status-info">
+                    <span>📡 Source: <strong>al-dawaa.com Store Finder</strong></span>
+                    <span>🕒 Last Sync: <strong id="lastSyncLabel">Not synced yet</strong></span>
+                    <span>📅 Next Auto-Check: <strong id="nextSyncLabel">Weekly (7 days)</strong></span>
+                    <span>🏥 Directory Count: <strong id="dirTotalCount">0</strong></span>
+                </div>
+                <div class="sync-status-controls">
+                    <label class="auto-sync-toggle" title="Automatically check once a week for newly opened Al-Dawaa pharmacies">
+                        <input type="checkbox" id="weeklyAutoSyncToggle" checked onchange="toggleWeeklyAutoSync(this.checked)">
+                        <span>Weekly Auto-Sync</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="category-pills-bar" id="categoryPillsBar">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+                <input type="text" id="directorySearchInput" oninput="onDirectorySearch(this.value)" class="search-input" style="flex: 1; min-width: 240px;" placeholder="🔍 Search directory by pharmacy #, name, city, or street...">
+                <span id="directoryResultCount" style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">Showing 0 stores</span>
+            </div>
+
+            <div class="directory-grid" id="storeDirectoryGrid">
+                <div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--text-muted);">
+                    Loading Al-Dawaa Store Directory... Click "Update Pharmacies Now" to sync live from Store Finder.
+                </div>
+            </div>
+            <div id="directoryLoadMoreWrap" style="text-align: center; margin-top: 14px; display: none;">
+                <button onclick="loadMoreDirectoryStores()" class="btn-action" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc;">
+                    Load More Pharmacies ↓
+                </button>
+            </div>
+        </section>
+
         <!-- Manage Custom Approved Branches Section -->
         <section class="card" style="margin-bottom: 24px;">
             <div class="card-header-flex">
@@ -1356,6 +1618,10 @@
                     <span class="modal-detail-value" id="modalBranchHours" style="font-size: 11.5px; max-width: 65%;">—</span>
                 </div>
                 <div class="modal-detail-row">
+                    <span class="modal-detail-label">Categories:</span>
+                    <span class="modal-detail-value" id="modalBranchCategories" style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 68%;">—</span>
+                </div>
+                <div class="modal-detail-row">
                     <span class="modal-detail-label">Coordinates:</span>
                     <span class="modal-detail-value" id="modalBranchCoords" style="font-family: monospace; color: #34d399;">—</span>
                 </div>
@@ -1370,6 +1636,11 @@
                 </button>
             </div>
         </div>
+    </div>
+
+    <div id="dashToast" class="dash-toast">
+        <span id="dashToastIcon">ℹ️</span>
+        <span id="dashToastText"></span>
     </div>
 
     <!-- Application Logic -->
@@ -1405,7 +1676,7 @@
             'المنطقة الغربية': 99,
             'مملكة البحرين': 2
         };
-        const TOTAL_KINGDOM_BRANCHES = 951;
+        let TOTAL_KINGDOM_BRANCHES = 951;
 
         function getRegionTotalBranches(regionName) {
             return REGION_TOTAL_BRANCHES[regionName] || 0;
@@ -1430,20 +1701,42 @@
             return val;
         }
 
+        // Synced Al-Dawaa Store Finder state
+        let syncedStoresMap = {};
+        let syncedStoresList = [];
+        let activeDirectoryCategory = 'ALL';
+        let directorySearchQuery = '';
+        let directoryRenderLimit = 60;
+
         // Branch Lookup with Fallback
         function getBranchDetails(pharmacyNumber) {
             if (!pharmacyNumber) return getDefaultUnknownBranch('—');
             const clean = normalizePharmacyNumber(pharmacyNumber);
+            const synced = syncedStoresMap[clean];
 
             // 1. Check in AL_DAWAA_BRANCHES
+            let baseBranch = null;
             if (window.AL_DAWAA_BRANCHES) {
-                if (window.AL_DAWAA_BRANCHES[clean]) return window.AL_DAWAA_BRANCHES[clean];
-                if (window.AL_DAWAA_BRANCHES[pharmacyNumber]) return window.AL_DAWAA_BRANCHES[pharmacyNumber];
-                if (window.AL_DAWAA_BRANCHES['P' + clean]) return window.AL_DAWAA_BRANCHES['P' + clean];
-                if (window.AL_DAWAA_BRANCHES['p' + clean]) return window.AL_DAWAA_BRANCHES['p' + clean];
+                baseBranch = window.AL_DAWAA_BRANCHES[clean]
+                    || window.AL_DAWAA_BRANCHES[pharmacyNumber]
+                    || window.AL_DAWAA_BRANCHES['P' + clean]
+                    || window.AL_DAWAA_BRANCHES['p' + clean]
+                    || null;
             }
 
-            // 2. Check in Custom Allowed Pharmacies
+            if (baseBranch) {
+                if (synced && synced.services && synced.services.length) {
+                    return { ...baseBranch, services: synced.services, displayName: synced.displayName || baseBranch.title };
+                }
+                return baseBranch;
+            }
+
+            // 2. Check in Synced Store Finder Directory (newly opened / live API branches)
+            if (synced) {
+                return synced;
+            }
+
+            // 3. Check in Custom Allowed Pharmacies
             const custom = customAllowedPharmacies.find(b => normalizePharmacyNumber(b.pharmacy_number) === clean);
             if (custom) {
                 return {
@@ -1456,6 +1749,7 @@
                     hours: 'Not Specified',
                     phone: '—',
                     coords: '',
+                    services: [],
                     map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('صيدلية الدواء ' + clean)}`
                 };
             }
@@ -2212,6 +2506,19 @@
             document.getElementById('modalBranchHours').innerText = branch.hours || 'Standard Hours';
             document.getElementById('modalBranchCoords').innerText = branch.coords || 'Not Available';
 
+            const catContainer = document.getElementById('modalBranchCategories');
+            if (catContainer) {
+                const svcs = branch.services || [];
+                if (svcs.length > 0) {
+                    catContainer.innerHTML = svcs.map(s => {
+                        const is247 = s.code === 'Stores_24hours';
+                        return `<span class="service-badge ${is247 ? 'is-247' : ''}">${s.label || s.name || s.code}</span>`;
+                    }).join('');
+                } else {
+                    catContainer.innerHTML = '<span style="color: var(--text-muted); font-size: 12px;">Standard Pharmacy</span>';
+                }
+            }
+
             const mapBtn = document.getElementById('modalMapBtn');
             mapBtn.href = branch.map_url;
 
@@ -2306,9 +2613,436 @@
             applyFiltersAndRenderTable();
         });
 
+        // =========================================================================
+        // Al-Dawaa Store Finder Live Sync, Weekly Auto-Check & Category Directory
+        // =========================================================================
+        const AL_DAWAA_STORES_API = 'https://stgprevapi.al-dawaa.com/occ/v2/aldawaa/stores';
+        const STORE_CACHE_KEY = 'aldawaa_synced_stores_v1';
+        const LAST_SYNC_KEY = 'aldawaa_last_sync_at';
+        const AUTO_SYNC_PREF_KEY = 'aldawaa_auto_weekly_sync';
+        const WEEKLY_SYNC_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+
+        const STORE_CATEGORIES = [
+            { code: 'ALL', label: 'All Pharmacies', icon: '🌐' },
+            { code: 'Stores_24hours', label: 'Pharmacies 24/7', icon: '🕒' },
+            { code: 'Parcelat', label: 'Parcelat', icon: '📦' },
+            { code: 'Gift Card Store', label: 'Gift Card Store', icon: '🎁' },
+            { code: 'Health_Wellness', label: 'Health & Wellness', icon: '💚' },
+            { code: 'Makkah_Pharm', label: 'Makkah Pharmacies', icon: '🕋' },
+            { code: 'Madinah_Pharm', label: 'Madinah Pharmacies', icon: '🕌' },
+            { code: 'Narcotics & Restricted ', label: 'Narcotics & Restricted', icon: '💊' },
+            { code: 'KIOSK', label: 'KIOSK', icon: '🖥️' },
+            { code: 'InBody Service', label: 'InBody Service', icon: '⚖️' },
+            { code: '__NEW_ONLY__', label: 'New / Custom', icon: '🆕' }
+        ];
+
+        function showDashToast(msg, icon = 'ℹ️', duration = 4500) {
+            const el = document.getElementById('dashToast');
+            const iconEl = document.getElementById('dashToastIcon');
+            const textEl = document.getElementById('dashToastText');
+            if (!el || !textEl) return;
+            iconEl.textContent = icon;
+            textEl.textContent = msg;
+            el.style.display = 'flex';
+            clearTimeout(window._dashToastTimer);
+            window._dashToastTimer = setTimeout(() => { el.style.display = 'none'; }, duration);
+        }
+
+        function scrollToStoreDirectory() {
+            const sec = document.getElementById('storeDirectorySection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function inferRegionFromCityAndCoords(city, lat, lng) {
+            const c = (city || '').toLowerCase();
+            if (/dammam|khobar|dhahran|jubail|qatif|hofuf|ahsa|hasa|hafr|khafji|abqaiq|ras tanura|nairyah|seihat|tarout|safwa|bahrain/.test(c)) return 'المنطقة الشرقية';
+            if (/riyadh|kharj|majmaah|zulfi|dawadmi|qassim|buraidah|unaizah|rass|wadi|aflaj|hawtat|muzahimiyah|diriyah|shakra/.test(c)) return 'المنطقة الوسطى';
+            if (/jeddah|makkah|mecca|madinah|medina|taif|yanbu|rabigh|qunfudhah|badr|khulais|ula/.test(c)) return 'المنطقة الغربية';
+            if (/abha|khamis|jazan|jizan|najran|baha|bisha|sabya|abu arish|mahayil|namas|sharurah/.test(c)) return 'المنطقة الجنوبية';
+            if (/tabuk|hail|sakaka|arar|jouf|qurayyat|turaif|rafha|duba|umluj|wajh/.test(c)) return 'المنطقة الشمالية';
+
+            // Coordinate fallback if city name wasn't matched
+            const la = Number(lat), ln = Number(lng);
+            if (!isNaN(la) && !isNaN(ln) && la > 0 && ln > 0) {
+                if (ln >= 48.0) return 'المنطقة الشرقية';
+                if (la <= 20.5 && ln >= 40.5) return 'المنطقة الجنوبية';
+                if (la >= 26.5 && ln <= 44.0) return 'المنطقة الشمالية';
+                if (ln <= 41.5) return 'المنطقة الغربية';
+                return 'المنطقة الوسطى';
+            }
+            return 'أخرى';
+        }
+
+        function formatApiOpeningHours(openingHours) {
+            const list = openingHours && openingHours.weekDayOpeningList;
+            if (!Array.isArray(list) || !list.length) return 'Standard Hours';
+            return list.map(d => {
+                if (d.closed) return `${d.weekDay}: Closed`;
+                const op = d.openingTime?.formattedHour || '';
+                const cl = d.closingTime?.formattedHour || '';
+                return `${d.weekDay}: ${op} - ${cl}`;
+            }).join(' | ');
+        }
+
+        function mapApiStoreToBranch(s) {
+            const rawNum = s.name || s.address?.firstName || s.address?.line1 || '';
+            const clean = normalizePharmacyNumber(rawNum);
+            const city = s.address?.city?.name || 'Unspecified';
+            const area = s.address?.area?.name || '';
+            const street = (s.address?.streetNameLocal || '').trim();
+            const addrParts = [area, street].filter(Boolean);
+            const address = addrParts.join(' - ') || s.address?.formattedAddress || 'Saudi Arabia';
+            const lat = s.geoPoint?.latitude ?? s.address?.latitude;
+            const lng = s.geoPoint?.longitude ?? s.address?.longitude;
+            const coords = (lat && lng) ? `${Number(lat).toFixed(6)}, ${Number(lng).toFixed(6)}` : '';
+            const map_url = (lat && lng)
+                ? `https://www.google.com/maps/place/${lat},${lng}`
+                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('صيدلية الدواء ' + clean)}`;
+
+            const existing = window.AL_DAWAA_BRANCHES && (window.AL_DAWAA_BRANCHES[clean] || window.AL_DAWAA_BRANCHES['P' + clean] || window.AL_DAWAA_BRANCHES['p' + clean]);
+            const region = existing ? existing.region : inferRegionFromCityAndCoords(city, lat, lng);
+
+            const svcs = Array.isArray(s.services) ? s.services.map(sv => ({
+                code: sv.code,
+                name: sv.name,
+                label: (sv.name || sv.code).replace(/\s*\(\d+\s+stores\)\s*/i, '').trim()
+            })) : [];
+
+            return {
+                num: clean,
+                clean_num: clean,
+                title: s.displayName || `Al-Dawaa Pharmacy #${clean}`,
+                city: existing ? existing.city : city,
+                cityEn: city,
+                region: region,
+                address: existing ? existing.address : address,
+                hours: formatApiOpeningHours(s.openingHours),
+                phone: s.address?.phone || '8002444444',
+                coords: coords || (existing ? existing.coords : ''),
+                map_url: map_url,
+                services: svcs,
+                isNewFromApi: !existing
+            };
+        }
+
+        function rebuildSyncedStoresIndex(list) {
+            syncedStoresList = list || [];
+            syncedStoresMap = {};
+            syncedStoresList.forEach(st => {
+                if (st.clean_num) syncedStoresMap[st.clean_num] = st;
+            });
+            if (syncedStoresList.length > TOTAL_KINGDOM_BRANCHES) {
+                TOTAL_KINGDOM_BRANCHES = syncedStoresList.length;
+                const kcovTotal = document.getElementById('kcov-total-count');
+                if (kcovTotal) kcovTotal.innerText = TOTAL_KINGDOM_BRANCHES;
+            }
+        }
+
+        function loadSyncedStoresCache() {
+            try {
+                const raw = localStorage.getItem(STORE_CACHE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        rebuildSyncedStoresIndex(parsed);
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load store cache:', e);
+            }
+            updateSyncStatusUI();
+            renderStoreDirectory();
+        }
+
+        function updateSyncStatusUI() {
+            const lastSyncAt = Number(localStorage.getItem(LAST_SYNC_KEY) || 0);
+            const lastEl = document.getElementById('lastSyncLabel');
+            const nextEl = document.getElementById('nextSyncLabel');
+            const totalEl = document.getElementById('dirTotalCount');
+            const toggleEl = document.getElementById('weeklyAutoSyncToggle');
+
+            const autoEnabled = localStorage.getItem(AUTO_SYNC_PREF_KEY) !== 'false';
+            if (toggleEl) toggleEl.checked = autoEnabled;
+
+            if (lastEl) {
+                lastEl.textContent = lastSyncAt
+                    ? new Date(lastSyncAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    : 'Not synced yet';
+            }
+            if (nextEl) {
+                if (!autoEnabled) {
+                    nextEl.textContent = 'Auto-Sync Paused';
+                } else if (!lastSyncAt) {
+                    nextEl.textContent = 'Due Now';
+                } else {
+                    const diffMs = (lastSyncAt + WEEKLY_SYNC_INTERVAL_MS) - Date.now();
+                    const daysLeft = Math.max(0, Math.ceil(diffMs / (24 * 60 * 60 * 1000)));
+                    nextEl.textContent = daysLeft === 0 ? 'Due Today' : `In ${daysLeft} day(s)`;
+                }
+            }
+            if (totalEl) {
+                totalEl.textContent = getDirectorySourceList().length.toLocaleString();
+            }
+        }
+
+        function toggleWeeklyAutoSync(enabled) {
+            localStorage.setItem(AUTO_SYNC_PREF_KEY, enabled ? 'true' : 'false');
+            updateSyncStatusUI();
+            showDashToast(enabled ? 'Weekly automatic pharmacy sync enabled ✅' : 'Weekly automatic pharmacy sync paused', enabled ? '✅' : '⏸️');
+        }
+
+        function getDirectorySourceList() {
+            if (syncedStoresList.length > 0) return syncedStoresList;
+            // Fallback to offline AL_DAWAA_BRANCHES + customAllowedPharmacies before first sync
+            const map = {};
+            if (window.AL_DAWAA_BRANCHES) {
+                Object.values(window.AL_DAWAA_BRANCHES).forEach(b => {
+                    const c = normalizePharmacyNumber(b.clean_num || b.num);
+                    if (c && !map[c]) map[c] = { ...b, clean_num: c, services: b.services || [], isNewFromApi: false };
+                });
+            }
+            customAllowedPharmacies.forEach(cp => {
+                const c = normalizePharmacyNumber(cp.pharmacy_number);
+                if (c && !map[c]) {
+                    map[c] = {
+                        num: c, clean_num: c, title: `Pharmacy #${c} (Custom)`,
+                        city: 'Custom Branch', region: 'أخرى',
+                        address: cp.notes || 'Added via Custom Branches',
+                        hours: 'Not Specified', phone: '8002444444', coords: '',
+                        map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('صيدلية الدواء ' + c)}`,
+                        services: [], isNewFromApi: true
+                    };
+                }
+            });
+            return Object.values(map).sort((a, b) => Number(a.clean_num) - Number(b.clean_num));
+        }
+
+        function renderCategoryPills(stores) {
+            const bar = document.getElementById('categoryPillsBar');
+            if (!bar) return;
+
+            const customNums = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
+
+            bar.innerHTML = STORE_CATEGORIES.map(cat => {
+                let count = 0;
+                if (cat.code === 'ALL') {
+                    count = stores.length;
+                } else if (cat.code === '__NEW_ONLY__') {
+                    count = stores.filter(s => s.isNewFromApi || customNums.has(s.clean_num)).length;
+                } else {
+                    count = stores.filter(s => (s.services || []).some(sv => sv.code === cat.code)).length;
+                }
+                const isActive = activeDirectoryCategory === cat.code;
+                return `
+                    <button class="category-pill ${isActive ? 'active' : ''}" onclick="selectDirectoryCategory('${cat.code.replace(/'/g, "\'")}')">
+                        <span>${cat.icon}</span>
+                        <span>${cat.label}</span>
+                        <span class="cat-count">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDirectoryCategory(code) {
+            activeDirectoryCategory = code;
+            directoryRenderLimit = 60;
+            renderStoreDirectory();
+        }
+
+        function onDirectorySearch(val) {
+            directorySearchQuery = val || '';
+            directoryRenderLimit = 60;
+            renderStoreDirectory();
+        }
+
+        function loadMoreDirectoryStores() {
+            directoryRenderLimit += 60;
+            renderStoreDirectory();
+        }
+
+        function renderStoreDirectory() {
+            const grid = document.getElementById('storeDirectoryGrid');
+            const countLabel = document.getElementById('directoryResultCount');
+            const loadMoreWrap = document.getElementById('directoryLoadMoreWrap');
+            if (!grid) return;
+
+            const allStores = getDirectorySourceList();
+            renderCategoryPills(allStores);
+
+            const customNums = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
+            const q = directorySearchQuery.trim().toLowerCase();
+
+            const filtered = allStores.filter(s => {
+                if (activeDirectoryCategory === '__NEW_ONLY__') {
+                    if (!s.isNewFromApi && !customNums.has(s.clean_num)) return false;
+                } else if (activeDirectoryCategory !== 'ALL') {
+                    if (!(s.services || []).some(sv => sv.code === activeDirectoryCategory)) return false;
+                }
+                if (q) {
+                    const hay = `${s.clean_num} ${s.title || ''} ${s.city || ''} ${s.cityEn || ''} ${s.address || ''} ${s.region || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = `Showing ${Math.min(filtered.length, directoryRenderLimit)} of ${filtered.length} pharmacies`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--text-muted);">No pharmacies match this category or search query.</div>`;
+                if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+                return;
+            }
+
+            const slice = filtered.slice(0, directoryRenderLimit);
+            grid.innerHTML = slice.map(s => {
+                const isNew = s.isNewFromApi || customNums.has(s.clean_num);
+                const badges = (s.services || []).slice(0, 3).map(sv => {
+                    const is247 = sv.code === 'Stores_24hours';
+                    return `<span class="service-badge ${is247 ? 'is-247' : ''}">${sv.label}</span>`;
+                }).join('');
+                const newBadge = isNew ? `<span class="service-badge is-new">🆕 New</span>` : '';
+                return `
+                    <div class="store-dir-card" onclick="openBranchModal('${s.clean_num}')">
+                        <div class="store-dir-top">
+                            <span class="store-dir-num">#${s.clean_num}</span>
+                            <span class="store-dir-city">${s.city || '—'}</span>
+                        </div>
+                        <div class="store-dir-addr" title="${(s.address || '').replace(/"/g, '&quot;')}">${s.address || 'Al-Dawaa Pharmacy'}</div>
+                        <div class="service-badges-wrap">
+                            ${newBadge}${badges || '<span class="service-badge">Standard</span>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (loadMoreWrap) {
+                loadMoreWrap.style.display = filtered.length > directoryRenderLimit ? 'block' : 'none';
+            }
+        }
+
+        async function syncAlDawaaStores({ manual = false, silentIfNoNew = false } = {}) {
+            const btn1 = document.getElementById('syncStoresBtn');
+            const btn2 = document.getElementById('syncStoresBtnInner');
+            [btn1, btn2].forEach(b => { if (b) b.classList.add('syncing'); });
+
+            try {
+                if (manual) showDashToast('Connecting to Al-Dawaa Store Finder API...', '🛰️', 10000);
+
+                // Page 0 to get totalPages & totalResults
+                const pageSize = 200;
+                const firstResp = await fetch(`${AL_DAWAA_STORES_API}?fields=FULL&pageSize=${pageSize}&currentPage=0&lang=en&curr=SAR`);
+                if (!firstResp.ok) throw new Error(`API returned ${firstResp.status}`);
+                const firstData = await firstResp.json();
+                const totalPages = firstData.pagination?.totalPages || 1;
+                let rawStores = [...(firstData.stores || [])];
+
+                // Fetch remaining pages in parallel
+                if (totalPages > 1) {
+                    const pagePromises = [];
+                    for (let p = 1; p < totalPages; p++) {
+                        pagePromises.push(
+                            fetch(`${AL_DAWAA_STORES_API}?fields=FULL&pageSize=${pageSize}&currentPage=${p}&lang=en&curr=SAR`)
+                                .then(r => r.ok ? r.json() : { stores: [] })
+                        );
+                    }
+                    const pages = await Promise.all(pagePromises);
+                    pages.forEach(pg => {
+                        if (Array.isArray(pg.stores)) rawStores.push(...pg.stores);
+                    });
+                }
+
+                // Deduplicate & map
+                const mappedByNum = {};
+                rawStores.forEach(s => {
+                    const m = mapApiStoreToBranch(s);
+                    if (m.clean_num && !mappedByNum[m.clean_num]) {
+                        mappedByNum[m.clean_num] = m;
+                    }
+                });
+                const mappedList = Object.values(mappedByNum).sort((a, b) => Number(a.clean_num) - Number(b.clean_num));
+
+                // Save cache & timestamp
+                localStorage.setItem(STORE_CACHE_KEY, JSON.stringify(mappedList));
+                localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
+                rebuildSyncedStoresIndex(mappedList);
+
+                // Find new pharmacies not in AL_DAWAA_BRANCHES and not in Supabase custom_pharmacies
+                const existingCustomSet = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
+                const newlyDiscovered = mappedList.filter(m => {
+                    const inOffline = window.AL_DAWAA_BRANCHES && (
+                        window.AL_DAWAA_BRANCHES[m.clean_num] ||
+                        window.AL_DAWAA_BRANCHES['P' + m.clean_num] ||
+                        window.AL_DAWAA_BRANCHES['p' + m.clean_num]
+                    );
+                    return !inOffline && !existingCustomSet.has(m.clean_num);
+                });
+
+                // Insert newly discovered pharmacies into Supabase custom_pharmacies in batches
+                let addedCount = 0;
+                if (newlyDiscovered.length > 0) {
+                    const batchSize = 25;
+                    for (let i = 0; i < newlyDiscovered.length; i += batchSize) {
+                        const chunk = newlyDiscovered.slice(i, i + batchSize).map(m => {
+                            const cats = (m.services || []).map(sv => sv.label).join(', ');
+                            return {
+                                pharmacy_number: m.clean_num,
+                                notes: `[Auto-Sync] ${m.city} - ${m.address}${cats ? ' | ' + cats : ''}`
+                            };
+                        });
+                        const insResp = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies`, {
+                            method: 'POST',
+                            headers: {
+                                'apikey': SUPABASE_KEY,
+                                'Authorization': `Bearer ${SUPABASE_KEY}`,
+                                'Content-Type': 'application/json',
+                                'Prefer': 'return=minimal'
+                            },
+                            body: JSON.stringify(chunk)
+                        });
+                        if (insResp.ok) addedCount += chunk.length;
+                    }
+                    await fetchCustomPharmacies();
+                    computeAnalytics(allLoginRecords);
+                    renderDonutChart(allLoginRecords);
+                    renderTopCitiesChart(allLoginRecords);
+                    applyFiltersAndRenderTable();
+                }
+
+                updateSyncStatusUI();
+                renderStoreDirectory();
+
+                if (addedCount > 0) {
+                    showDashToast(`Synced ${mappedList.length} Al-Dawaa stores! Added ${addedCount} new pharmacies automatically.`, '🎉', 6500);
+                } else if (!silentIfNoNew) {
+                    showDashToast(`Synced ${mappedList.length} Al-Dawaa stores. All pharmacies are up to date!`, '✅', 4500);
+                }
+            } catch (err) {
+                console.error('Al-Dawaa Store Sync Error:', err);
+                if (!silentIfNoNew) {
+                    showDashToast(`Sync failed: ${err.message}`, '⚠️', 5500);
+                }
+            } finally {
+                [btn1, btn2].forEach(b => { if (b) b.classList.remove('syncing'); });
+            }
+        }
+
+        function checkAndRunWeeklyAutoSync() {
+            const autoEnabled = localStorage.getItem(AUTO_SYNC_PREF_KEY) !== 'false';
+            if (!autoEnabled) return;
+            const lastSyncAt = Number(localStorage.getItem(LAST_SYNC_KEY) || 0);
+            if (!lastSyncAt || (Date.now() - lastSyncAt) >= WEEKLY_SYNC_INTERVAL_MS) {
+                syncAlDawaaStores({ manual: false, silentIfNoNew: true });
+            }
+        }
+
         // Initialize on DOM load
-        document.addEventListener('DOMContentLoaded', () => {
-            fetchData();
+        document.addEventListener('DOMContentLoaded', async () => {
+            loadSyncedStoresCache();
+            await fetchData();
+            renderStoreDirectory();
+            checkAndRunWeeklyAutoSync();
         });
     </script>
 </body>
