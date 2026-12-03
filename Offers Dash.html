@@ -1305,7 +1305,7 @@
                     <div class="kpi-label">Active Branches</div>
                     <div class="kpi-value" style="display: flex; align-items: baseline; gap: 4px;">
                         <span id="kpi-unique-pharmacies">0</span>
-                        <span style="font-size: 15px; color: #94a3b8; font-weight: 600;">/ 951</span>
+                        <span id="kpi-total-branches-den" style="font-size: 15px; color: #94a3b8; font-weight: 600;">/ 951</span>
                     </div>
                     <span class="kpi-badge" id="kpi-kingdom-coverage-badge">🏪 0.0% Kingdom Coverage</span>
                 </div>
@@ -1668,7 +1668,7 @@
         };
 
         // Total registered branches lookup (Kingdom: 951 total branches)
-        const REGION_TOTAL_BRANCHES = {
+        const BASE_REGION_TOTAL_BRANCHES = {
             'المنطقة الشرقية': 371,
             'المنطقة الوسطى': 227,
             'المنطقة الشمالية': 146,
@@ -1676,6 +1676,7 @@
             'المنطقة الغربية': 99,
             'مملكة البحرين': 2
         };
+        let REGION_TOTAL_BRANCHES = { ...BASE_REGION_TOTAL_BRANCHES };
         let TOTAL_KINGDOM_BRANCHES = 951;
 
         function getRegionTotalBranches(regionName) {
@@ -1781,6 +1782,7 @@
                 if (response.ok) {
                     customAllowedPharmacies = await response.json();
                     renderCustomPharmaciesTable();
+                    recalculateRegionAndKingdomTotals();
                 }
             } catch (err) {
                 console.error("Error fetching custom pharmacies:", err);
@@ -1813,7 +1815,7 @@
             const notesInput = document.getElementById('newBranchNotes');
             const alertBox = document.getElementById('addBranchAlert');
             const pNum = numInput.value.trim();
-            const notes = notesInput.value.trim();
+            let notes = notesInput.value.trim();
 
             if (!pNum) {
                 alertBox.style.display = 'block';
@@ -1824,6 +1826,27 @@
             }
 
             try {
+                // Auto-lookup store location from Al-Dawaa API if notes is empty
+                const cleanNew = normalizePharmacyNumber(pNum);
+                if (!notes) {
+                    const localMatch = syncedStoresMap[cleanNew];
+                    if (localMatch) {
+                        const cats = (localMatch.services || []).map(sv => sv.label).join(', ');
+                        notes = `[Auto-Sync] ${localMatch.city} - ${localMatch.address} (${localMatch.region})${cats ? ' | ' + cats : ''}`;
+                    } else {
+                        try {
+                            const lookupResp = await fetch(`${AL_DAWAA_STORES_API}/${encodeURIComponent(cleanNew)}?fields=FULL&lang=en&curr=SAR`);
+                            if (lookupResp.ok) {
+                                const storeData = await lookupResp.json();
+                                const m = mapApiStoreToBranch(storeData);
+                                syncedStoresMap[m.clean_num] = m;
+                                if (!syncedStoresList.some(x => x.clean_num === m.clean_num)) syncedStoresList.push(m);
+                                const cats = (m.services || []).map(sv => sv.label).join(', ');
+                                notes = `[Auto-Sync] ${m.city} - ${m.address} (${m.region})${cats ? ' | ' + cats : ''}`;
+                            }
+                        } catch (e) { }
+                    }
+                }
                 const response = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies`, {
                     method: 'POST',
                     headers: {
@@ -1843,8 +1866,12 @@
                     numInput.value = '';
                     notesInput.value = '';
                     await fetchCustomPharmacies();
+                    recalculateRegionAndKingdomTotals();
                     computeAnalytics(allLoginRecords);
+                    renderDonutChart(allLoginRecords);
+                    renderTopCitiesChart(allLoginRecords);
                     applyFiltersAndRenderTable();
+                    renderStoreDirectory();
                     setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
                 } else {
                     throw new Error('Server returned an error');
@@ -1969,6 +1996,9 @@
 
             // Compute Kingdom Coverage Percentage
             const kingdomCoveragePct = ((uniquePharmacies.size / TOTAL_KINGDOM_BRANCHES) * 100).toFixed(1);
+            const kpiDen = document.getElementById('kpi-total-branches-den');
+            if (kpiDen) kpiDen.innerText = `/ ${TOTAL_KINGDOM_BRANCHES}`;
+
             const kpiBadge = document.getElementById('kpi-kingdom-coverage-badge');
             if (kpiBadge) {
                 kpiBadge.innerHTML = `🏪 <strong>${kingdomCoveragePct}%</strong> Kingdom Coverage (${uniquePharmacies.size}/${TOTAL_KINGDOM_BRANCHES})`;
@@ -1999,40 +2029,21 @@
 
             document.getElementById('pill-count-all').innerText = counts.ALL || 0;
 
-            const pillEast = document.getElementById('pill-count-east');
-            if (pillEast) {
-                const eastU = uniqueInRegion['المنطقة الشرقية'] ? uniqueInRegion['المنطقة الشرقية'].size : (counts['المنطقة الشرقية'] || 0);
-                pillEast.innerText = counts['المنطقة الشرقية'] || 0;
-                pillEast.parentElement.title = `Eastern: ${counts['المنطقة الشرقية'] || 0} logins, ${eastU}/371 branches (${((eastU/371)*100).toFixed(1)}% coverage)`;
-            }
-
-            const pillCentral = document.getElementById('pill-count-central');
-            if (pillCentral) {
-                const centralU = uniqueInRegion['المنطقة الوسطى'] ? uniqueInRegion['المنطقة الوسطى'].size : (counts['المنطقة الوسطى'] || 0);
-                pillCentral.innerText = counts['المنطقة الوسطى'] || 0;
-                pillCentral.parentElement.title = `Central: ${counts['المنطقة الوسطى'] || 0} logins, ${centralU}/227 branches (${((centralU/227)*100).toFixed(1)}% coverage)`;
-            }
-
-            const pillWest = document.getElementById('pill-count-west');
-            if (pillWest) {
-                const westU = uniqueInRegion['المنطقة الغربية'] ? uniqueInRegion['المنطقة الغربية'].size : (counts['المنطقة الغربية'] || 0);
-                pillWest.innerText = counts['المنطقة الغربية'] || 0;
-                pillWest.parentElement.title = `Western: ${counts['المنطقة الغربية'] || 0} logins, ${westU}/99 branches (${((westU/99)*100).toFixed(1)}% coverage)`;
-            }
-
-            const pillNorth = document.getElementById('pill-count-north');
-            if (pillNorth) {
-                const northU = uniqueInRegion['المنطقة الشمالية'] ? uniqueInRegion['المنطقة الشمالية'].size : (counts['المنطقة الشمالية'] || 0);
-                pillNorth.innerText = counts['المنطقة الشمالية'] || 0;
-                pillNorth.parentElement.title = `Northern: ${counts['المنطقة الشمالية'] || 0} logins, ${northU}/146 branches (${((northU/146)*100).toFixed(1)}% coverage)`;
-            }
-
-            const pillSouth = document.getElementById('pill-count-south');
-            if (pillSouth) {
-                const southU = uniqueInRegion['المنطقة الجنوبية'] ? uniqueInRegion['المنطقة الجنوبية'].size : (counts['المنطقة الجنوبية'] || 0);
-                pillSouth.innerText = counts['المنطقة الجنوبية'] || 0;
-                pillSouth.parentElement.title = `Southern: ${counts['المنطقة الجنوبية'] || 0} logins, ${southU}/106 branches (${((southU/106)*100).toFixed(1)}% coverage)`;
-            }
+            const pillMap = [
+                { id: 'pill-count-east', reg: 'المنطقة الشرقية', label: 'Eastern' },
+                { id: 'pill-count-central', reg: 'المنطقة الوسطى', label: 'Central' },
+                { id: 'pill-count-west', reg: 'المنطقة الغربية', label: 'Western' },
+                { id: 'pill-count-north', reg: 'المنطقة الشمالية', label: 'Northern' },
+                { id: 'pill-count-south', reg: 'المنطقة الجنوبية', label: 'Southern' }
+            ];
+            pillMap.forEach(pm => {
+                const el = document.getElementById(pm.id);
+                if (!el) return;
+                const uCount = uniqueInRegion[pm.reg] ? uniqueInRegion[pm.reg].size : (counts[pm.reg] || 0);
+                const regTotal = getRegionTotalBranches(pm.reg) || 1;
+                el.innerText = counts[pm.reg] || 0;
+                el.parentElement.title = `${pm.label}: ${counts[pm.reg] || 0} logins, ${uCount}/${regTotal} branches (${((uCount/regTotal)*100).toFixed(1)}% coverage)`;
+            });
         }
 
         // Render Regional Donut Chart & Regional Branch Coverage
@@ -2122,7 +2133,7 @@
             const kingdomCoveragePct = ((totalActiveUnique / TOTAL_KINGDOM_BRANCHES) * 100).toFixed(1);
             const centerSub = document.getElementById('donutCenterSub');
             if (centerSub) {
-                centerSub.innerText = `${kingdomCoveragePct}% of 951 branches (${totalActiveUnique}/${TOTAL_KINGDOM_BRANCHES})`;
+                centerSub.innerText = `${kingdomCoveragePct}% of ${TOTAL_KINGDOM_BRANCHES} branches (${totalActiveUnique}/${TOTAL_KINGDOM_BRANCHES})`;
             }
 
             // ApexCharts Options for Donut
@@ -2725,17 +2736,68 @@
             };
         }
 
+        function recalculateRegionAndKingdomTotals() {
+            const seen = new Set();
+            const regCounts = {
+                'المنطقة الشرقية': 0,
+                'المنطقة الوسطى': 0,
+                'المنطقة الشمالية': 0,
+                'المنطقة الجنوبية': 0,
+                'المنطقة الغربية': 0,
+                'مملكة البحرين': 0,
+                'أخرى': 0
+            };
+
+            const addBranch = (cleanNum, region) => {
+                if (!cleanNum || seen.has(cleanNum)) return;
+                seen.add(cleanNum);
+                const r = region || 'أخرى';
+                regCounts[r] = (regCounts[r] || 0) + 1;
+            };
+
+            // 1. Count offline AL_DAWAA_BRANCHES
+            if (window.AL_DAWAA_BRANCHES) {
+                Object.values(window.AL_DAWAA_BRANCHES).forEach(b => {
+                    const c = normalizePharmacyNumber(b.clean_num || b.num);
+                    addBranch(c, b.region);
+                });
+            }
+
+            // 2. Count synced stores from Al-Dawaa Store Finder API (with inferred region)
+            syncedStoresList.forEach(st => {
+                addBranch(st.clean_num, st.region);
+            });
+
+            // 3. Count any remaining customAllowedPharmacies not yet in offline/synced
+            customAllowedPharmacies.forEach(cp => {
+                const c = normalizePharmacyNumber(cp.pharmacy_number);
+                if (c && !seen.has(c)) {
+                    const inferred = inferRegionFromCityAndCoords(cp.notes || '', null, null);
+                    addBranch(c, inferred);
+                }
+            });
+
+            if (seen.size > 0) {
+                REGION_TOTAL_BRANCHES = regCounts;
+                TOTAL_KINGDOM_BRANCHES = seen.size;
+            } else {
+                REGION_TOTAL_BRANCHES = { ...BASE_REGION_TOTAL_BRANCHES };
+                TOTAL_KINGDOM_BRANCHES = 951;
+            }
+
+            const kcovTotal = document.getElementById('kcov-total-count');
+            if (kcovTotal) kcovTotal.innerText = TOTAL_KINGDOM_BRANCHES;
+            const kpiDen = document.getElementById('kpi-total-branches-den');
+            if (kpiDen) kpiDen.innerText = `/ ${TOTAL_KINGDOM_BRANCHES}`;
+        }
+
         function rebuildSyncedStoresIndex(list) {
             syncedStoresList = list || [];
             syncedStoresMap = {};
             syncedStoresList.forEach(st => {
                 if (st.clean_num) syncedStoresMap[st.clean_num] = st;
             });
-            if (syncedStoresList.length > TOTAL_KINGDOM_BRANCHES) {
-                TOTAL_KINGDOM_BRANCHES = syncedStoresList.length;
-                const kcovTotal = document.getElementById('kcov-total-count');
-                if (kcovTotal) kcovTotal.innerText = TOTAL_KINGDOM_BRANCHES;
-            }
+            recalculateRegionAndKingdomTotals();
         }
 
         function loadSyncedStoresCache() {
@@ -2988,7 +3050,7 @@
                             const cats = (m.services || []).map(sv => sv.label).join(', ');
                             return {
                                 pharmacy_number: m.clean_num,
-                                notes: `[Auto-Sync] ${m.city} - ${m.address}${cats ? ' | ' + cats : ''}`
+                                notes: `[Auto-Sync] ${m.city} - ${m.address} (${m.region})${cats ? ' | ' + cats : ''}`
                             };
                         });
                         const insResp = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies`, {
@@ -3003,12 +3065,43 @@
                         });
                         if (insResp.ok) addedCount += chunk.length;
                     }
-                    await fetchCustomPharmacies();
-                    computeAnalytics(allLoginRecords);
-                    renderDonutChart(allLoginRecords);
-                    renderTopCitiesChart(allLoginRecords);
-                    applyFiltersAndRenderTable();
                 }
+
+                // Also enrich any manually added custom_pharmacies (e.g. 1516) that now exist in Store Finder API
+                let enrichedCount = 0;
+                const toEnrich = customAllowedPharmacies.filter(cp => {
+                    const c = normalizePharmacyNumber(cp.pharmacy_number);
+                    const apiMatch = mappedByNum[c];
+                    return apiMatch && !(cp.notes || '').startsWith('[Auto-Sync]');
+                });
+                for (const cp of toEnrich) {
+                    const c = normalizePharmacyNumber(cp.pharmacy_number);
+                    const m = mappedByNum[c];
+                    const cats = (m.services || []).map(sv => sv.label).join(', ');
+                    const newNotes = `[Auto-Sync] ${m.city} - ${m.address} (${m.region})${cats ? ' | ' + cats : ''}`;
+                    try {
+                        const patchResp = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies?id=eq.${cp.id}`, {
+                            method: 'PATCH',
+                            headers: {
+                                'apikey': SUPABASE_KEY,
+                                'Authorization': `Bearer ${SUPABASE_KEY}`,
+                                'Content-Type': 'application/json',
+                                'Prefer': 'return=minimal'
+                            },
+                            body: JSON.stringify({ notes: newNotes })
+                        });
+                        if (patchResp.ok) enrichedCount++;
+                    } catch (e) { }
+                }
+
+                if (addedCount > 0 || enrichedCount > 0) {
+                    await fetchCustomPharmacies();
+                }
+                recalculateRegionAndKingdomTotals();
+                computeAnalytics(allLoginRecords);
+                renderDonutChart(allLoginRecords);
+                renderTopCitiesChart(allLoginRecords);
+                applyFiltersAndRenderTable();
 
                 updateSyncStatusUI();
                 renderStoreDirectory();
