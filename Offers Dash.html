@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- PWA Setup -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#f4f7fb">
     <link rel="apple-touch-icon" href="https://github.com/meralmohamed121022-cyber/OFFERSTRANS/blob/main/icon.png?raw=true">
     <link rel="icon" type="image/png" href="https://github.com/meralmohamed121022-cyber/OFFERSTRANS/blob/main/icon.png?raw=true">
 
@@ -25,20 +25,24 @@
 
     <style>
         :root {
-            --bg-body: #0a0f1d;
-            --bg-card: rgba(30, 41, 59, 0.7);
-            --bg-surface: #1e293b;
-            --bg-surface-hover: #334155;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
+            --bg-body: #f4f7fb;
+            --bg-card: #ffffff;
+            --bg-surface: #f8fafc;
+            --bg-surface-hover: #f1f5f9;
+            --text-primary: #0f294a;
+            --text-secondary: #475569;
             --text-muted: #64748b;
-            --primary-color: #3b82f6;
-            --accent-1: #8b5cf6;
-            --accent-2: #ec4899;
-            --accent-green: #10b981;
-            --accent-amber: #f59e0b;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-highlight: rgba(245, 158, 11, 0.3);
+            --primary-color: #0f294a;
+            --navy-dark: #0f294a;
+            --navy-mid: #1e3a8a;
+            --accent-orange: #f97316;
+            --accent-orange-dark: #ea580c;
+            --accent-1: #1e3a8a;
+            --accent-2: #f97316;
+            --accent-green: #059669;
+            --accent-amber: #f97316;
+            --border-color: rgba(15, 41, 74, 0.10);
+            --border-highlight: rgba(249, 115, 22, 0.45);
             --radius-lg: 18px;
             --radius-md: 12px;
             --radius-sm: 8px;
@@ -72,11 +76,10 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: 
-                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 60%),
-                linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(15, 41, 74, 0.05) 0%, transparent 42%),
+                radial-gradient(circle at 90% 85%, rgba(249, 115, 22, 0.06) 0%, transparent 42%),
+                linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
             pointer-events: none;
         }
 
@@ -87,7 +90,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background: radial-gradient(circle, rgba(15, 41, 74, 0.035) 1px, transparent 1px);
             background-size: 32px 32px;
         }
 
@@ -1252,6 +1255,413 @@
             .category-pill { flex-shrink: 0; }
             .dash-toast { left: 12px; right: 12px; bottom: 16px; max-width: none; }
         }
+
+        /* =====================================================================
+           PREMIUM PLUS LIGHT THEME (White + Dark Navy #0f294a + Orange #f97316)
+           ===================================================================== */
+        body {
+            background-color: #f4f7fb !important;
+            color: #0f294a !important;
+        }
+        .dashboard-header, .card, .kpi-card {
+            background: #ffffff !important;
+            border: 1px solid rgba(15, 41, 74, 0.1) !important;
+            box-shadow: 0 6px 24px rgba(15, 41, 74, 0.06) !important;
+            color: #0f294a !important;
+        }
+        .header-logo {
+            background: #ffffff !important;
+            border-color: rgba(249, 115, 22, 0.5) !important;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.2) !important;
+        }
+        .header-text h1 {
+            background: linear-gradient(135deg, #0f294a 35%, #f97316 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        .header-text p, .card-subtitle, .kpi-label {
+            color: #475569 !important;
+        }
+        .card-title, .kpi-value {
+            color: #0f294a !important;
+        }
+        .kpi-badge {
+            background: rgba(15, 41, 74, 0.06) !important;
+            color: #0f294a !important;
+        }
+        .btn-action {
+            color: #ffffff !important;
+        }
+        .btn-refresh {
+            background: linear-gradient(135deg, #0f294a, #1e3a8a) !important;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.22) !important;
+        }
+        .btn-sync-stores {
+            background: linear-gradient(135deg, #f97316, #ea580c) !important;
+            border-color: transparent !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28) !important;
+        }
+        .btn-directory {
+            background: #eef2ff !important;
+            border-color: rgba(15, 41, 74, 0.2) !important;
+            color: #0f294a !important;
+        }
+        .btn-directory:hover {
+            background: #e0e7ff !important;
+        }
+        .btn-export {
+            background: #f8fafc !important;
+            border-color: rgba(15, 41, 74, 0.18) !important;
+            color: #0f294a !important;
+        }
+        .btn-export:hover {
+            background: #f1f5f9 !important;
+            color: #0f294a !important;
+        }
+        .btn-home {
+            background: rgba(249, 115, 22, 0.1) !important;
+            border-color: rgba(249, 115, 22, 0.4) !important;
+            color: #ea580c !important;
+        }
+        .btn-home:hover {
+            background: #f97316 !important;
+            color: #ffffff !important;
+        }
+        .btn-special-hdr {
+            background: rgba(249, 115, 22, 0.1) !important;
+            border: 1px solid rgba(249, 115, 22, 0.35) !important;
+            color: #ea580c !important;
+        }
+        .btn-special-hdr:hover {
+            background: rgba(249, 115, 22, 0.2) !important;
+        }
+
+        /* Network Overview Strip (Top 4 Summary Boxes) */
+        .network-overview-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .net-box {
+            background: #ffffff;
+            border: 1px solid rgba(15, 41, 74, 0.1);
+            border-radius: 14px;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(15, 41, 74, 0.04);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .net-box.clickable { cursor: pointer; }
+        .net-box.clickable:hover {
+            transform: translateY(-2px);
+            border-color: #f97316;
+        }
+        .net-box-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .net-box-val {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #0f294a;
+            font-family: 'Inter', monospace;
+            line-height: 1.15;
+            margin-top: 2px;
+        }
+        .net-box-sub {
+            font-size: 10.5px;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .net-box-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        /* Premium Plus Donut Center Medallion */
+        .donut-center-badge {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 8px 25px rgba(15, 41, 74, 0.10), inset 0 0 0 1px rgba(15, 41, 74, 0.06);
+            padding: 12px;
+        }
+        .donut-center-label {
+            font-size: 9.5px !important;
+            font-weight: 800 !important;
+            color: #64748b !important;
+            letter-spacing: 0.8px !important;
+        }
+        .donut-center-val {
+            font-size: 34px !important;
+            color: #0f294a !important;
+            text-shadow: none !important;
+            margin: 2px 0 !important;
+        }
+        .donut-center-sub {
+            font-size: 10px !important;
+            font-weight: 800 !important;
+            color: #ea580c !important;
+            background: rgba(249, 115, 22, 0.12) !important;
+            border: 1px solid rgba(249, 115, 22, 0.3) !important;
+            padding: 3px 9px !important;
+            max-width: 132px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Kingdom Coverage Banner & Regional List in Light Theme */
+        .kingdom-coverage-banner {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
+            border: 1px solid rgba(15, 41, 74, 0.12) !important;
+        }
+        .kcov-title { color: #0f294a !important; }
+        .kcov-desc { color: #475569 !important; }
+        .kcov-desc strong { color: #ea580c !important; }
+        .kcov-pct-val { color: #0f294a !important; }
+        .kcov-pct-lbl { color: #64748b !important; }
+
+        .region-item {
+            background: #f8fafc !important;
+            border: 1px solid rgba(15, 41, 74, 0.08) !important;
+        }
+        .region-item:hover {
+            background: #fff7ed !important;
+            border-color: rgba(249, 115, 22, 0.35) !important;
+        }
+        .region-item.active {
+            background: #eff6ff !important;
+            border-color: #0f294a !important;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.08) !important;
+        }
+        .region-name-tag { color: #0f294a !important; }
+        .region-count-badge, .coverage-label-group { color: #334155 !important; }
+        .region-bar-bg { background: rgba(15, 41, 74, 0.08) !important; }
+
+        /* City Breakdown Progress List */
+        .city-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .city-region-select {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(15, 41, 74, 0.18);
+            background: #f8fafc;
+            color: #0f294a;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+        .city-mode-btn {
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid rgba(15, 41, 74, 0.15);
+            background: #f8fafc;
+            color: #0f294a;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .city-mode-btn.active {
+            background: #0f294a;
+            color: #ffffff;
+            border-color: #0f294a;
+        }
+        .city-progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-top: 6px;
+        }
+        .city-prog-item {
+            background: #f8fafc;
+            border: 1px solid rgba(15, 41, 74, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .city-prog-item:hover {
+            background: #fff7ed;
+            border-color: rgba(249, 115, 22, 0.35);
+        }
+        .city-prog-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        .city-prog-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f294a;
+        }
+        .city-prog-stats {
+            font-size: 11.5px;
+            color: #475569;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .city-prog-pct {
+            background: rgba(249, 115, 22, 0.14);
+            color: #ea580c;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 11px;
+        }
+        .city-prog-bar-bg {
+            height: 7px;
+            width: 100%;
+            background: rgba(15, 41, 74, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .city-prog-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #0f294a 0%, #f97316 100%);
+            transition: width 0.5s ease;
+        }
+
+        /* Filter Pills, Search, Tables, Store Directory & Modals in Light Theme */
+        .filter-pill, .category-pill {
+            background: #f8fafc !important;
+            border-color: rgba(15, 41, 74, 0.14) !important;
+            color: #0f294a !important;
+        }
+        .filter-pill:hover, .category-pill:hover {
+            background: #fff7ed !important;
+            border-color: #f97316 !important;
+            color: #ea580c !important;
+        }
+        .filter-pill.active, .category-pill.active {
+            background: linear-gradient(135deg, #0f294a, #1e3a8a) !important;
+            border-color: #0f294a !important;
+            color: #ffffff !important;
+        }
+        .filter-pill .pill-badge, .category-pill .cat-count {
+            background: rgba(15, 41, 74, 0.1) !important;
+            color: #0f294a !important;
+        }
+        .filter-pill.active .pill-badge, .category-pill.active .cat-count {
+            background: #f97316 !important;
+            color: #ffffff !important;
+        }
+        .search-input, #newBranchInput, #newBranchNotes, #checkBranchInput {
+            background: #f8fafc !important;
+            border: 1px solid rgba(15, 41, 74, 0.18) !important;
+            color: #0f294a !important;
+        }
+        .search-input::placeholder { color: #64748b !important; }
+        table th {
+            background: #f1f5f9 !important;
+            color: #0f294a !important;
+            border-bottom: 1px solid rgba(15, 41, 74, 0.12) !important;
+        }
+        table td {
+            color: #1e293b !important;
+            border-bottom: 1px solid rgba(15, 41, 74, 0.06) !important;
+        }
+        tbody tr:hover {
+            background: #f8fafc !important;
+        }
+        .sync-status-bar {
+            background: #f8fafc !important;
+            border-color: rgba(15, 41, 74, 0.12) !important;
+        }
+        .sync-status-info { color: #334155 !important; }
+        .auto-sync-toggle {
+            background: #ffffff !important;
+            color: #0f294a !important;
+            border-color: rgba(15, 41, 74, 0.15) !important;
+        }
+        .store-dir-card {
+            background: #f8fafc !important;
+            border-color: rgba(15, 41, 74, 0.1) !important;
+        }
+        .store-dir-card:hover {
+            background: #ffffff !important;
+            border-color: #f97316 !important;
+            box-shadow: 0 6px 18px rgba(15, 41, 74, 0.08) !important;
+        }
+        .store-dir-num { color: #0f294a !important; }
+        .store-dir-city { color: #ea580c !important; }
+        .store-dir-addr { color: #475569 !important; }
+        .service-badge {
+            background: rgba(15, 41, 74, 0.08) !important;
+            color: #0f294a !important;
+            border-color: rgba(15, 41, 74, 0.15) !important;
+        }
+        .service-badge.is-247 {
+            background: rgba(5, 150, 105, 0.12) !important;
+            color: #047857 !important;
+            border-color: rgba(5, 150, 105, 0.25) !important;
+        }
+        .service-badge.is-new {
+            background: rgba(249, 115, 22, 0.14) !important;
+            color: #ea580c !important;
+            border-color: rgba(249, 115, 22, 0.3) !important;
+        }
+        .modal-card {
+            background: #ffffff !important;
+            border: 1px solid rgba(15, 41, 74, 0.15) !important;
+            color: #0f294a !important;
+        }
+        .modal-header h3 { color: #0f294a !important; }
+        .modal-detail-label { color: #64748b !important; }
+        .modal-detail-value { color: #0f294a !important; }
+        .modal-close-btn {
+            background: #f1f5f9 !important;
+            color: #0f294a !important;
+        }
+        .btn-modal-copy {
+            background: #f1f5f9 !important;
+            color: #0f294a !important;
+            border-color: rgba(15, 41, 74, 0.15) !important;
+        }
+        .dash-toast {
+            background: #0f294a !important;
+            color: #ffffff !important;
+            border-color: #f97316 !important;
+        }
+        @media (max-width: 900px) {
+            .network-overview-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 500px) {
+            .network-overview-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .net-box { padding: 10px 11px; }
+            .net-box-val { font-size: 1.2rem; }
+            .donut-center-badge { width: 132px; height: 132px; }
+            .donut-center-val { font-size: 28px !important; }
+        }
     </style>
 </head>
 <body>
@@ -1275,7 +1685,7 @@
                 <button class="btn-action btn-directory" onclick="scrollToStoreDirectory()" title="Browse & search pharmacies by category">
                     <span>🏪</span> Store Directory
                 </button>
-                <button class="btn-action" onclick="viewDeliveryAndBahrain()" style="background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.4); color: #fbbf24;" title="View Delivery (E-) & Bahrain pharmacies separated from main stats">
+                <button class="btn-action btn-special-hdr" onclick="viewDeliveryAndBahrain()" title="View Delivery (E-) & Bahrain branches separated from main stats">
                     <span>🚚</span> Delivery & Bahrain (<span id="hdrSpecialCount">0</span>)
                 </button>
                 <button class="btn-action btn-refresh" onclick="fetchData()">
@@ -1289,6 +1699,42 @@
                 </a>
             </div>
         </header>
+
+        <!-- Full Al-Dawaa Network Overview Strip -->
+        <section class="network-overview-strip" aria-label="Al-Dawaa Network Breakdown">
+            <div class="net-box">
+                <div>
+                    <div class="net-box-lbl">Total Al-Dawaa Network</div>
+                    <div class="net-box-val" id="net-total-all">951</div>
+                    <div class="net-box-sub">All KSA + Delivery + Bahrain</div>
+                </div>
+                <div class="net-box-icon" style="background: rgba(15, 41, 74, 0.1); color: #0f294a;">🏥</div>
+            </div>
+            <div class="net-box">
+                <div>
+                    <div class="net-box-lbl">KSA Retail Pharmacies</div>
+                    <div class="net-box-val" id="net-ksa-retail">949</div>
+                    <div class="net-box-sub">Included in Main Stats</div>
+                </div>
+                <div class="net-box-icon" style="background: rgba(249, 115, 22, 0.12); color: #ea580c;">🏬</div>
+            </div>
+            <div class="net-box clickable" onclick="viewDeliveryDirectory()" title="Click to browse Delivery (E-) hubs">
+                <div>
+                    <div class="net-box-lbl">Delivery Hubs (E-)</div>
+                    <div class="net-box-val" id="net-delivery-e">0</div>
+                    <div class="net-box-sub">Separated • Click to view</div>
+                </div>
+                <div class="net-box-icon" style="background: rgba(15, 41, 74, 0.08); color: #1e3a8a;">🚚</div>
+            </div>
+            <div class="net-box clickable" onclick="viewDeliveryDirectory()" title="Click to browse Bahrain branches">
+                <div>
+                    <div class="net-box-lbl">Bahrain Branches</div>
+                    <div class="net-box-val" id="net-bahrain">2</div>
+                    <div class="net-box-sub">Separated • Click to view</div>
+                </div>
+                <div class="net-box-icon" style="background: rgba(249, 115, 22, 0.12); color: #ea580c;">🇧🇭</div>
+            </div>
+        </section>
 
         <!-- KPI Summary Cards -->
         <section class="kpi-grid">
@@ -1385,15 +1831,28 @@
                 </div>
             </div>
 
-            <!-- Top Active Cities Chart -->
+            <!-- Top Active Cities & Regional City Breakdown -->
             <div class="card">
                 <div class="card-header-flex">
                     <div>
-                        <div class="card-title">📊 Top Active Cities</div>
-                        <div class="card-subtitle">Most active cities ranked by login frequency</div>
+                        <div class="card-title" id="citiesCardTitle">🏙️ Cities Coverage & Breakdown</div>
+                        <div class="card-subtitle" id="citiesCardSubtitle">Select a region to inspect every city's login progress</div>
+                    </div>
+                    <div class="city-controls-row">
+                        <select id="cityBreakdownRegionSelect" class="city-region-select" onchange="onCityRegionDropdownChange(this.value)">
+                            <option value="ALL">All Regions</option>
+                            <option value="المنطقة الشرقية">Eastern (الشرقية)</option>
+                            <option value="المنطقة الوسطى">Central (الوسطى)</option>
+                            <option value="المنطقة الغربية">Western (الغربية)</option>
+                            <option value="المنطقة الشمالية">Northern (الشمالية)</option>
+                            <option value="المنطقة الجنوبية">Southern (الجنوبية)</option>
+                        </select>
+                        <button class="city-mode-btn active" id="cityModeProgBtn" onclick="setCityViewMode('progress')">📋 Progress</button>
+                        <button class="city-mode-btn" id="cityModeChartBtn" onclick="setCityViewMode('chart')">📊 Chart</button>
                     </div>
                 </div>
-                <div id="topCitiesChart" style="min-height: 250px;"></div>
+                <div id="cityProgressContainer" class="city-progress-list"></div>
+                <div id="topCitiesChart" style="min-height: 250px; display: none;"></div>
             </div>
         </section>
 
@@ -1544,8 +2003,8 @@
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
                 <!-- Add Form -->
-                <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
-                    <h3 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: #ffffff;">+ Add New Approved Branch</h3>
+                <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                    <h3 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: #0f294a;">+ Add New Approved Branch</h3>
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         <input type="text" id="newBranchInput" placeholder="Enter pharmacy number (e.g. 550 or P088)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(30, 41, 59, 0.7); color: white; font-size: 13.5px;">
                         <input type="text" id="newBranchNotes" placeholder="Notes / location (e.g. Riyadh - King Fahd Rd)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(30, 41, 59, 0.7); color: white; font-size: 13.5px;">
@@ -1557,8 +2016,8 @@
                 </div>
 
                 <!-- Quick Check -->
-                <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
-                    <h3 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: #ffffff;">🔍 Quick Branch Lookup</h3>
+                <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                    <h3 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: #0f294a;">🔍 Quick Branch Lookup</h3>
                     <input type="text" id="checkBranchInput" oninput="checkBranchLive()" placeholder="Test branch number (e.g. 291, P066, or 1261)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(30, 41, 59, 0.7); color: white; font-size: 13.5px;">
                     <div id="checkBranchResult" style="margin-top: 12px; font-size: 12.5px; min-height: 55px; display: flex; align-items: center;">
                         <span style="color: var(--text-muted);">Enter a branch code to verify location and metadata.</span>
@@ -1905,6 +2364,7 @@
                     computeAnalytics(mainLogs);
                     renderDonutChart(mainLogs);
                     renderTopCitiesChart(mainLogs);
+                renderCityProgressBreakdown();
                     applyFiltersAndRenderTable();
                     renderStoreDirectory();
                     setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
@@ -1932,6 +2392,7 @@
                     computeAnalytics(mainLogs);
                     renderDonutChart(mainLogs);
                     renderTopCitiesChart(mainLogs);
+                renderCityProgressBreakdown();
                     applyFiltersAndRenderTable();
                 }
             } catch (err) {
@@ -2004,6 +2465,7 @@
                 computeAnalytics(mainLogs);
                 renderDonutChart(mainLogs);
                 renderTopCitiesChart(mainLogs);
+                renderCityProgressBreakdown();
                 renderTrendChart(mainLogs);
                 applyFiltersAndRenderTable();
 
@@ -2087,8 +2549,10 @@
             const specialLogsCount = getSpecialLoginRecords().length;
             const pillSpecial = document.getElementById('pill-count-special');
             if (pillSpecial) pillSpecial.innerText = specialLogsCount;
+            const eCnt = Number(document.getElementById('net-delivery-e')?.innerText.replace(/,/g, '') || 0);
+            const bCnt = Number(document.getElementById('net-bahrain')?.innerText.replace(/,/g, '') || 2);
             const hdrSpecial = document.getElementById('hdrSpecialCount');
-            if (hdrSpecial) hdrSpecial.innerText = specialLogsCount;
+            if (hdrSpecial) hdrSpecial.innerText = `${eCnt + bCnt} branches • ${specialLogsCount} logins`;
         }
 
         // Render Regional Donut Chart & Regional Branch Coverage
@@ -2204,7 +2668,7 @@
                 colors: colors,
                 stroke: {
                     show: true,
-                    colors: ['#1e293b'],
+                    colors: ['#ffffff'],
                     width: 3
                 },
                 legend: {
@@ -2225,7 +2689,7 @@
                     }
                 },
                 tooltip: {
-                    theme: 'dark',
+                    theme: 'light',
                     y: {
                         formatter: function(val, { dataPointIndex }) {
                             const regName = labels[dataPointIndex];
@@ -2297,7 +2761,7 @@
                         }
                     }
                 },
-                colors: ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#06b6d4'],
+                colors: ['#0f294a', '#f97316', '#1e3a8a', '#ea580c', '#0284c7', '#059669'],
                 legend: { show: false },
                 dataLabels: {
                     enabled: true,
@@ -2308,18 +2772,18 @@
                 },
                 xaxis: {
                     categories: categories,
-                    labels: { style: { colors: '#94a3b8', fontSize: '11px' } },
+                    labels: { style: { colors: '#475569', fontSize: '11px' } },
                     axisBorder: { show: false },
                     axisTicks: { show: false }
                 },
                 yaxis: {
                     labels: {
-                        style: { colors: '#cbd5e1', fontSize: '12px', fontWeight: 700 },
+                        style: { colors: '#0f294a', fontSize: '12px', fontWeight: 700 },
                         maxWidth: 85
                     }
                 },
                 grid: {
-                    borderColor: 'rgba(255, 255, 255, 0.08)',
+                    borderColor: 'rgba(15, 41, 74, 0.08)',
                     strokeDashArray: 4,
                     padding: { left: 5, right: 15, top: 0, bottom: 0 }
                 },
@@ -2396,19 +2860,19 @@
                 dataLabels: { enabled: false },
                 xaxis: {
                     categories: categories,
-                    labels: { style: { colors: '#94a3b8', fontSize: '11px' } },
+                    labels: { style: { colors: '#475569', fontSize: '11px' } },
                     axisBorder: { show: false },
                     axisTicks: { show: false }
                 },
                 yaxis: {
-                    labels: { style: { colors: '#94a3b8', fontSize: '11px' }, formatter: (val) => Math.floor(val) }
+                    labels: { style: { colors: '#475569', fontSize: '11px' }, formatter: (val) => Math.floor(val) }
                 },
                 grid: {
-                    borderColor: 'rgba(255, 255, 255, 0.08)',
+                    borderColor: 'rgba(15, 41, 74, 0.08)',
                     strokeDashArray: 4,
                     padding: { left: 8, right: 8 }
                 },
-                theme: { mode: 'dark' },
+                theme: { mode: 'light' },
                 tooltip: { theme: 'dark' },
                 responsive: [
                     {
@@ -2429,6 +2893,121 @@
             if (trendChartInstance) trendChartInstance.destroy();
             trendChartInstance = new ApexCharts(document.querySelector("#loginTrendChart"), options);
             trendChartInstance.render();
+        }
+
+        let cityViewMode = 'progress';
+        let selectedCityBreakdownRegion = 'ALL';
+
+        function viewDeliveryDirectory() {
+            selectDirectoryCategory('__SPECIAL_EXCLUDED__');
+            scrollToStoreDirectory();
+        }
+
+        function setCityViewMode(mode) {
+            cityViewMode = mode;
+            const progBtn = document.getElementById('cityModeProgBtn');
+            const chartBtn = document.getElementById('cityModeChartBtn');
+            const progDiv = document.getElementById('cityProgressContainer');
+            const chartDiv = document.getElementById('topCitiesChart');
+            if (progBtn) progBtn.classList.toggle('active', mode === 'progress');
+            if (chartBtn) chartBtn.classList.toggle('active', mode === 'chart');
+            if (progDiv) progDiv.style.display = mode === 'progress' ? 'flex' : 'none';
+            if (chartDiv) chartDiv.style.display = mode === 'chart' ? 'block' : 'none';
+            if (mode === 'chart') {
+                renderTopCitiesChart(getMainLoginRecords());
+            } else {
+                renderCityProgressBreakdown();
+            }
+        }
+
+        function onCityRegionDropdownChange(regionVal) {
+            selectedCityBreakdownRegion = regionVal;
+            renderCityProgressBreakdown();
+        }
+
+        function filterTableByCity(cityName) {
+            const searchEl = document.getElementById('searchInput');
+            if (searchEl) {
+                searchEl.value = cityName;
+                currentSearchQuery = cityName;
+                applyFiltersAndRenderTable();
+                searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderCityProgressBreakdown() {
+            const container = document.getElementById('cityProgressContainer');
+            const titleEl = document.getElementById('citiesCardTitle');
+            const subEl = document.getElementById('citiesCardSubtitle');
+            if (!container) return;
+
+            const regFilter = selectedCityBreakdownRegion || 'ALL';
+            if (titleEl) {
+                titleEl.textContent = regFilter === 'ALL'
+                    ? '🏙️ All Cities Login Coverage'
+                    : `🏙️ Cities in ${REGION_TRANSLATIONS[regFilter] || regFilter}`;
+            }
+
+            // 1. Build total registered retail branches per city (in selected region)
+            const cityTotals = {};
+            const seenBranches = new Set();
+            const dirList = getDirectorySourceList();
+            dirList.forEach(b => {
+                if (isExcludedSpecialBranch(b.clean_num, b)) return;
+                if (seenBranches.has(b.clean_num)) return;
+                seenBranches.add(b.clean_num);
+                if (regFilter !== 'ALL' && b.region !== regFilter) return;
+                const cName = b.city || 'Unspecified';
+                if (cName === 'Unspecified' || cName === 'غير محدد') return;
+                cityTotals[cName] = (cityTotals[cName] || 0) + 1;
+            });
+
+            // 2. Count unique active branches & total logins per city from main login records
+            const cityActive = {};
+            const cityLogins = {};
+            getMainLoginRecords().forEach(log => {
+                const clean = normalizePharmacyNumber(log.pharmacy_number);
+                const info = getBranchDetails(clean);
+                if (regFilter !== 'ALL' && info.region !== regFilter) return;
+                const cName = info.city || 'Unspecified';
+                if (cName === 'Unspecified' || cName === 'غير محدد') return;
+                if (!cityActive[cName]) cityActive[cName] = new Set();
+                cityActive[cName].add(clean);
+                cityLogins[cName] = (cityLogins[cName] || 0) + 1;
+                if (!cityTotals[cName]) cityTotals[cName] = cityActive[cName].size;
+            });
+
+            const allCities = Object.keys(cityTotals).map(cName => {
+                const total = cityTotals[cName] || 0;
+                const active = cityActive[cName] ? cityActive[cName].size : 0;
+                const logins = cityLogins[cName] || 0;
+                const pct = total > 0 ? Math.min(100, (active / total) * 100) : 0;
+                return { cName, total, active, logins, pct };
+            }).sort((a, b) => b.active - a.active || b.pct - a.pct || b.total - a.total);
+
+            if (subEl) {
+                subEl.textContent = `${allCities.length} cities • Click any city to filter login records`;
+            }
+
+            if (allCities.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:24px; color:#64748b;">No city data available for this selection.</div>';
+                return;
+            }
+
+            container.innerHTML = allCities.map(c => `
+                <div class="city-prog-item" onclick="filterTableByCity('${c.cName.replace(/'/g, "\'")}')">
+                    <div class="city-prog-top">
+                        <span class="city-prog-name">${c.cName}</span>
+                        <div class="city-prog-stats">
+                            <span><strong>${c.active}</strong> / ${c.total} branches (${c.logins} logins)</span>
+                            <span class="city-prog-pct">${c.pct.toFixed(1)}%</span>
+                        </div>
+                    </div>
+                    <div class="city-prog-bar-bg">
+                        <div class="city-prog-bar-fill" style="width: ${c.pct.toFixed(1)}%;"></div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         // Region Filter Handler
@@ -2453,6 +3032,13 @@
                 }
             });
 
+            if (regionName !== 'SPECIAL_EXCLUDED') {
+                selectedCityBreakdownRegion = regionName;
+                const sel = document.getElementById('cityBreakdownRegionSelect');
+                if (sel) sel.value = regionName;
+                if (regionName !== 'ALL') setCityViewMode('progress');
+                else renderCityProgressBreakdown();
+            }
             applyFiltersAndRenderTable();
         }
 
@@ -2833,7 +3419,43 @@
                 TOTAL_KINGDOM_BRANCHES = seen.size;
             } else {
                 REGION_TOTAL_BRANCHES = { ...BASE_REGION_TOTAL_BRANCHES };
-                TOTAL_KINGDOM_BRANCHES = 951;
+                TOTAL_KINGDOM_BRANCHES = 949;
+            }
+
+            // Count Delivery (E-) & Bahrain branches separately for Network Overview
+            const eSeen = new Set();
+            const bhSeen = new Set();
+            const inspectSpecial = (c, info) => {
+                if (!c) return;
+                if (/^[eE]/.test(c)) { eSeen.add(c); return; }
+                const reg = String(info?.region || '').toLowerCase();
+                const city = String(info?.city || info?.cityEn || '').toLowerCase();
+                if (/^[bB]/.test(c) || reg.includes('بحرين') || reg.includes('bahrain') || city.includes('bahrain') || city.includes('manama')) {
+                    bhSeen.add(c);
+                }
+            };
+            if (window.AL_DAWAA_BRANCHES) {
+                Object.values(window.AL_DAWAA_BRANCHES).forEach(b => inspectSpecial(normalizePharmacyNumber(b.clean_num || b.num), b));
+            }
+            syncedStoresList.forEach(st => inspectSpecial(st.clean_num, st));
+
+            const eCount = eSeen.size;
+            const bhCount = bhSeen.size || 2;
+            const netTotal = TOTAL_KINGDOM_BRANCHES + eCount + bhCount;
+
+            const elNetAll = document.getElementById('net-total-all');
+            if (elNetAll) elNetAll.innerText = netTotal.toLocaleString();
+            const elNetKsa = document.getElementById('net-ksa-retail');
+            if (elNetKsa) elNetKsa.innerText = TOTAL_KINGDOM_BRANCHES.toLocaleString();
+            const elNetE = document.getElementById('net-delivery-e');
+            if (elNetE) elNetE.innerText = eCount.toLocaleString();
+            const elNetBh = document.getElementById('net-bahrain');
+            if (elNetBh) elNetBh.innerText = bhCount.toLocaleString();
+
+            const hdrSpec = document.getElementById('hdrSpecialCount');
+            if (hdrSpec) {
+                const specLogins = typeof getSpecialLoginRecords === 'function' ? getSpecialLoginRecords().length : 0;
+                hdrSpec.innerText = `${eCount + bhCount} branches • ${specLogins} logins`;
             }
 
             const kcovTotal = document.getElementById('kcov-total-count');
@@ -3165,6 +3787,7 @@
                 computeAnalytics(mainLogs);
                 renderDonutChart(mainLogs);
                 renderTopCitiesChart(mainLogs);
+                renderCityProgressBreakdown();
                 applyFiltersAndRenderTable();
 
                 updateSyncStatusUI();
