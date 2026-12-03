@@ -3781,6 +3781,22 @@
                         }
                     });
                 }
+                // Also include manually added customAllowedPharmacies (e.g. 1334 if not yet published online)
+                customAllowedPharmacies.forEach(cp => {
+                    const c = normalizePharmacyNumber(cp.pharmacy_number);
+                    if (c && !seen.has(c)) {
+                        seen.add(c);
+                        const inferred = inferRegionFromCityAndCoords(cp.notes || '', null, null);
+                        merged.push({
+                            num: c, clean_num: c, title: `Pharmacy #${c} (Custom)`,
+                            city: 'Custom Branch', region: inferred,
+                            address: cp.notes || 'Manually added branch via admin portal',
+                            hours: 'Not Specified', phone: '8002444444', coords: '',
+                            map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('صيدلية الدواء ' + c)}`,
+                            services: [], isNewFromApi: true
+                        });
+                    }
+                });
                 return merged;
             }
             // Fallback to offline AL_DAWAA_BRANCHES + customAllowedPharmacies before first sync
