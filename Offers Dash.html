@@ -1275,6 +1275,9 @@
                 <button class="btn-action btn-directory" onclick="scrollToStoreDirectory()" title="Browse & search pharmacies by category">
                     <span>🏪</span> Store Directory
                 </button>
+                <button class="btn-action" onclick="viewDeliveryAndBahrain()" style="background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.4); color: #fbbf24;" title="View Delivery (E-) & Bahrain pharmacies separated from main stats">
+                    <span>🚚</span> Delivery & Bahrain (<span id="hdrSpecialCount">0</span>)
+                </button>
                 <button class="btn-action btn-refresh" onclick="fetchData()">
                     <span>🔄</span> Refresh Data
                 </button>
@@ -1438,6 +1441,9 @@
                 </div>
                 <div class="filter-pill" onclick="setRegionFilter('المنطقة الجنوبية', this)">
                     Southern <span style="font-size: 11px; opacity: 0.8;">(الجنوبية)</span> <span class="pill-badge" id="pill-count-south">0</span>
+                </div>
+                <div class="filter-pill" id="specialExcludedPill" onclick="setRegionFilter('SPECIAL_EXCLUDED', this)" style="border-color: rgba(245, 158, 11, 0.45); color: #fbbf24;">
+                    🚚 Delivery (E-) & Bahrain <span class="pill-badge" id="pill-count-special" style="background: rgba(245, 158, 11, 0.22); color: #fbbf24;">0</span>
                 </div>
             </div>
 
@@ -1693,6 +1699,34 @@
         let trendChartInstance = null;
         let activeModalBranch = null;
 
+        // Identify Delivery (E-prefix) & Bahrain branches to keep them separated from main KSA retail stats
+        function isExcludedSpecialBranch(pharmacyNumber, branchInfo) {
+            const raw = String(pharmacyNumber || '').trim();
+            const clean = normalizePharmacyNumber(raw);
+            if (/^[pP]?[eE]/.test(raw) || /^[eE]/.test(clean)) return true;
+            if (/^[pP]?[bB]/.test(raw) || /^[bB]/.test(clean)) return true;
+            const info = branchInfo || (typeof getBranchDetails === 'function' ? getBranchDetails(raw) : null);
+            const reg = String(info?.region || '').toLowerCase();
+            const city = String(info?.city || info?.cityEn || '').toLowerCase();
+            if (reg.includes('بحرين') || reg.includes('bahrain') || city.includes('bahrain') || city.includes('manama')) return true;
+            return false;
+        }
+
+        function getMainLoginRecords() {
+            return allLoginRecords.filter(log => !isExcludedSpecialBranch(log.pharmacy_number));
+        }
+
+        function getSpecialLoginRecords() {
+            return allLoginRecords.filter(log => isExcludedSpecialBranch(log.pharmacy_number));
+        }
+
+        function viewDeliveryAndBahrain() {
+            const pill = document.getElementById('specialExcludedPill');
+            setRegionFilter('SPECIAL_EXCLUDED', pill);
+            const pillsBar = document.getElementById('filterPillsBar');
+            if (pillsBar) pillsBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         // Normalize branch numbers
         function normalizePharmacyNumber(num) {
             if (!num) return '';
@@ -1867,9 +1901,10 @@
                     notesInput.value = '';
                     await fetchCustomPharmacies();
                     recalculateRegionAndKingdomTotals();
-                    computeAnalytics(allLoginRecords);
-                    renderDonutChart(allLoginRecords);
-                    renderTopCitiesChart(allLoginRecords);
+                    const mainLogs = getMainLoginRecords();
+                    computeAnalytics(mainLogs);
+                    renderDonutChart(mainLogs);
+                    renderTopCitiesChart(mainLogs);
                     applyFiltersAndRenderTable();
                     renderStoreDirectory();
                     setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
@@ -1893,7 +1928,10 @@
                 });
                 if (response.ok) {
                     await fetchCustomPharmacies();
-                    computeAnalytics(allLoginRecords);
+                    const mainLogs = getMainLoginRecords();
+                    computeAnalytics(mainLogs);
+                    renderDonutChart(mainLogs);
+                    renderTopCitiesChart(mainLogs);
                     applyFiltersAndRenderTable();
                 }
             } catch (err) {
@@ -1961,11 +1999,12 @@
 
                 allLoginRecords = await response.json();
 
-                // Compute and render
-                computeAnalytics(allLoginRecords);
-                renderDonutChart(allLoginRecords);
-                renderTopCitiesChart(allLoginRecords);
-                renderTrendChart(allLoginRecords);
+                // Compute and render (excluding Delivery E- and Bahrain from main stats)
+                const mainLogs = getMainLoginRecords();
+                computeAnalytics(mainLogs);
+                renderDonutChart(mainLogs);
+                renderTopCitiesChart(mainLogs);
+                renderTrendChart(mainLogs);
                 applyFiltersAndRenderTable();
 
             } catch (err) {
@@ -2044,6 +2083,12 @@
                 el.innerText = counts[pm.reg] || 0;
                 el.parentElement.title = `${pm.label}: ${counts[pm.reg] || 0} logins, ${uCount}/${regTotal} branches (${((uCount/regTotal)*100).toFixed(1)}% coverage)`;
             });
+
+            const specialLogsCount = getSpecialLoginRecords().length;
+            const pillSpecial = document.getElementById('pill-count-special');
+            if (pillSpecial) pillSpecial.innerText = specialLogsCount;
+            const hdrSpecial = document.getElementById('hdrSpecialCount');
+            if (hdrSpecial) hdrSpecial.innerText = specialLogsCount;
         }
 
         // Render Regional Donut Chart & Regional Branch Coverage
@@ -2418,13 +2463,17 @@
 
         // Filter and Render Table
         function applyFiltersAndRenderTable() {
-            let filtered = allLoginRecords;
-
-            if (currentSelectedRegion !== 'ALL') {
-                filtered = filtered.filter(log => {
-                    const info = getBranchDetails(log.pharmacy_number);
-                    return info.region === currentSelectedRegion;
-                });
+            let filtered;
+            if (currentSelectedRegion === 'SPECIAL_EXCLUDED') {
+                filtered = getSpecialLoginRecords();
+            } else {
+                filtered = getMainLoginRecords();
+                if (currentSelectedRegion !== 'ALL') {
+                    filtered = filtered.filter(log => {
+                        const info = getBranchDetails(log.pharmacy_number);
+                        return info.region === currentSelectedRegion;
+                    });
+                }
             }
 
             if (currentSearchQuery.trim() !== '') {
@@ -2644,7 +2693,8 @@
             { code: 'Narcotics & Restricted ', label: 'Narcotics & Restricted', icon: '💊' },
             { code: 'KIOSK', label: 'KIOSK', icon: '🖥️' },
             { code: 'InBody Service', label: 'InBody Service', icon: '⚖️' },
-            { code: '__NEW_ONLY__', label: 'New / Custom', icon: '🆕' }
+            { code: '__NEW_ONLY__', label: 'New / Custom', icon: '🆕' },
+            { code: '__SPECIAL_EXCLUDED__', label: 'Delivery (E-) & Bahrain', icon: '🚚' }
         ];
 
         function showDashToast(msg, icon = 'ℹ️', duration = 4500) {
@@ -2748,8 +2798,9 @@
                 'أخرى': 0
             };
 
-            const addBranch = (cleanNum, region) => {
+            const addBranch = (cleanNum, region, infoObj) => {
                 if (!cleanNum || seen.has(cleanNum)) return;
+                if (isExcludedSpecialBranch(cleanNum, infoObj || { region })) return;
                 seen.add(cleanNum);
                 const r = region || 'أخرى';
                 regCounts[r] = (regCounts[r] || 0) + 1;
@@ -2759,13 +2810,13 @@
             if (window.AL_DAWAA_BRANCHES) {
                 Object.values(window.AL_DAWAA_BRANCHES).forEach(b => {
                     const c = normalizePharmacyNumber(b.clean_num || b.num);
-                    addBranch(c, b.region);
+                    addBranch(c, b.region, b);
                 });
             }
 
             // 2. Count synced stores from Al-Dawaa Store Finder API (with inferred region)
             syncedStoresList.forEach(st => {
-                addBranch(st.clean_num, st.region);
+                addBranch(st.clean_num, st.region, st);
             });
 
             // 3. Count any remaining customAllowedPharmacies not yet in offline/synced
@@ -2843,7 +2894,7 @@
                 }
             }
             if (totalEl) {
-                totalEl.textContent = getDirectorySourceList().length.toLocaleString();
+                totalEl.textContent = getDirectorySourceList().filter(s => !isExcludedSpecialBranch(s.clean_num, s)).length.toLocaleString();
             }
         }
 
@@ -2885,14 +2936,19 @@
 
             const customNums = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
 
+            const mainStores = stores.filter(s => !isExcludedSpecialBranch(s.clean_num, s));
+            const specialStores = stores.filter(s => isExcludedSpecialBranch(s.clean_num, s));
+
             bar.innerHTML = STORE_CATEGORIES.map(cat => {
                 let count = 0;
                 if (cat.code === 'ALL') {
-                    count = stores.length;
+                    count = mainStores.length;
+                } else if (cat.code === '__SPECIAL_EXCLUDED__') {
+                    count = specialStores.length;
                 } else if (cat.code === '__NEW_ONLY__') {
-                    count = stores.filter(s => s.isNewFromApi || customNums.has(s.clean_num)).length;
+                    count = mainStores.filter(s => s.isNewFromApi || customNums.has(s.clean_num)).length;
                 } else {
-                    count = stores.filter(s => (s.services || []).some(sv => sv.code === cat.code)).length;
+                    count = mainStores.filter(s => (s.services || []).some(sv => sv.code === cat.code)).length;
                 }
                 const isActive = activeDirectoryCategory === cat.code;
                 return `
@@ -2935,10 +2991,16 @@
             const q = directorySearchQuery.trim().toLowerCase();
 
             const filtered = allStores.filter(s => {
-                if (activeDirectoryCategory === '__NEW_ONLY__') {
-                    if (!s.isNewFromApi && !customNums.has(s.clean_num)) return false;
-                } else if (activeDirectoryCategory !== 'ALL') {
-                    if (!(s.services || []).some(sv => sv.code === activeDirectoryCategory)) return false;
+                const isSpec = isExcludedSpecialBranch(s.clean_num, s);
+                if (activeDirectoryCategory === '__SPECIAL_EXCLUDED__') {
+                    if (!isSpec) return false;
+                } else {
+                    if (isSpec) return false;
+                    if (activeDirectoryCategory === '__NEW_ONLY__') {
+                        if (!s.isNewFromApi && !customNums.has(s.clean_num)) return false;
+                    } else if (activeDirectoryCategory !== 'ALL') {
+                        if (!(s.services || []).some(sv => sv.code === activeDirectoryCategory)) return false;
+                    }
                 }
                 if (q) {
                     const hay = `${s.clean_num} ${s.title || ''} ${s.city || ''} ${s.cityEn || ''} ${s.address || ''} ${s.region || ''}`.toLowerCase();
@@ -3033,6 +3095,7 @@
                 // Find new pharmacies not in AL_DAWAA_BRANCHES and not in Supabase custom_pharmacies
                 const existingCustomSet = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
                 const newlyDiscovered = mappedList.filter(m => {
+                    if (isExcludedSpecialBranch(m.clean_num, m)) return false;
                     const inOffline = window.AL_DAWAA_BRANCHES && (
                         window.AL_DAWAA_BRANCHES[m.clean_num] ||
                         window.AL_DAWAA_BRANCHES['P' + m.clean_num] ||
@@ -3098,9 +3161,10 @@
                     await fetchCustomPharmacies();
                 }
                 recalculateRegionAndKingdomTotals();
-                computeAnalytics(allLoginRecords);
-                renderDonutChart(allLoginRecords);
-                renderTopCitiesChart(allLoginRecords);
+                const mainLogs = getMainLoginRecords();
+                computeAnalytics(mainLogs);
+                renderDonutChart(mainLogs);
+                renderTopCitiesChart(mainLogs);
                 applyFiltersAndRenderTable();
 
                 updateSyncStatusUI();
