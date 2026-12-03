@@ -1662,6 +1662,83 @@
             .donut-center-badge { width: 132px; height: 132px; }
             .donut-center-val { font-size: 28px !important; }
         }
+
+        /* Fix Light Theme Contrast for Region Counts, Table & Badges */
+        .region-count-badge strong, .coverage-label-group strong {
+            color: #0f294a !important;
+            font-weight: 800 !important;
+        }
+        .table-container {
+            background: #ffffff !important;
+            border: 1px solid rgba(15, 41, 74, 0.12) !important;
+        }
+        .branch-num-badge {
+            background: #eff6ff !important;
+            color: #0f294a !important;
+            border: 1px solid rgba(15, 41, 74, 0.18) !important;
+        }
+        .city-badge {
+            background: #fff7ed !important;
+            color: #c2410c !important;
+            border: 1px solid rgba(249, 115, 22, 0.25) !important;
+        }
+        .btn-map-loc {
+            background: #ecfdf5 !important;
+            color: #047857 !important;
+            border: 1px solid rgba(5, 150, 105, 0.25) !important;
+        }
+        .btn-map-loc:hover {
+            background: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        /* Expressive Colored Circles for Top Network & KPI Numbers */
+        .kpi-num-circle {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', monospace;
+            font-weight: 900;
+            font-size: 1.15rem;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            box-shadow: 0 6px 16px rgba(15, 41, 74, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            flex-shrink: 0;
+        }
+        .kpi-num-circle.sm {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            font-size: 1.05rem;
+        }
+        .circle-navy { background: linear-gradient(135deg, #0f294a, #1e3a8a); box-shadow: 0 6px 16px rgba(15, 41, 74, 0.28); }
+        .circle-orange { background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 6px 16px rgba(249, 115, 22, 0.32); }
+        .circle-blue { background: linear-gradient(135deg, #0284c7, #2563eb); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.30); }
+        .circle-red { background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28); }
+        .circle-green { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28); }
+        .circle-purple { background: linear-gradient(135deg, #4f46e5, #7c3aed); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28); }
+
+        .kpi-circle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .kpi-den-label {
+            font-size: 13px;
+            font-weight: 800;
+            color: #475569;
+            font-family: 'Inter', monospace;
+        }
+        @media (max-width: 500px) {
+            .kpi-num-circle { width: 50px; height: 50px; min-width: 50px; font-size: 1rem; }
+            .kpi-num-circle.sm { width: 44px; height: 44px; min-width: 44px; font-size: 0.95rem; }
+        }
     </style>
 </head>
 <body>
@@ -1704,85 +1781,67 @@
         <section class="network-overview-strip" aria-label="Al-Dawaa Network Breakdown">
             <div class="net-box">
                 <div>
-                    <div class="net-box-lbl">Total Al-Dawaa Network</div>
-                    <div class="net-box-val" id="net-total-all">951</div>
+                    <div class="net-box-lbl">🏥 Total Network</div>
                     <div class="net-box-sub">All KSA + Delivery + Bahrain</div>
                 </div>
-                <div class="net-box-icon" style="background: rgba(15, 41, 74, 0.1); color: #0f294a;">🏥</div>
+                <div class="kpi-num-circle sm circle-navy" id="net-total-all">951</div>
             </div>
             <div class="net-box">
                 <div>
-                    <div class="net-box-lbl">KSA Retail Pharmacies</div>
-                    <div class="net-box-val" id="net-ksa-retail">949</div>
+                    <div class="net-box-lbl">🏬 KSA Retail</div>
                     <div class="net-box-sub">Included in Main Stats</div>
                 </div>
-                <div class="net-box-icon" style="background: rgba(249, 115, 22, 0.12); color: #ea580c;">🏬</div>
+                <div class="kpi-num-circle sm circle-orange" id="net-ksa-retail">949</div>
             </div>
-            <div class="net-box clickable" onclick="viewDeliveryDirectory()" title="Click to browse Delivery (E-) hubs">
+            <div class="net-box clickable" onclick="viewDeliveryOnlyDirectory()" title="Click to browse Delivery (E-) hubs">
                 <div>
-                    <div class="net-box-lbl">Delivery Hubs (E-)</div>
-                    <div class="net-box-val" id="net-delivery-e">0</div>
+                    <div class="net-box-lbl">🚚 Delivery (E-)</div>
                     <div class="net-box-sub">Separated • Click to view</div>
                 </div>
-                <div class="net-box-icon" style="background: rgba(15, 41, 74, 0.08); color: #1e3a8a;">🚚</div>
+                <div class="kpi-num-circle sm circle-blue" id="net-delivery-e">0</div>
             </div>
-            <div class="net-box clickable" onclick="viewDeliveryDirectory()" title="Click to browse Bahrain branches">
+            <div class="net-box clickable" onclick="viewBahrainOnlyDirectory()" title="Click to browse Bahrain branches">
                 <div>
-                    <div class="net-box-lbl">Bahrain Branches</div>
-                    <div class="net-box-val" id="net-bahrain">2</div>
+                    <div class="net-box-lbl">🇧🇭 Bahrain</div>
                     <div class="net-box-sub">Separated • Click to view</div>
                 </div>
-                <div class="net-box-icon" style="background: rgba(249, 115, 22, 0.12); color: #ea580c;">🇧🇭</div>
+                <div class="kpi-num-circle sm circle-red" id="net-bahrain">2</div>
             </div>
         </section>
 
         <!-- KPI Summary Cards -->
         <section class="kpi-grid">
-            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #3b82f6, #60a5fa);">
+            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #0f294a, #2563eb);">
                 <div class="kpi-info">
-                    <div class="kpi-label">Total Logins</div>
-                    <div class="kpi-value" id="kpi-total-logins">0</div>
+                    <div class="kpi-label">📊 Total Logins</div>
                     <span class="kpi-badge">⚡ Total Events</span>
                 </div>
-                <div class="kpi-icon-box" style="--icon-bg: rgba(59, 130, 246, 0.15); --icon-border: rgba(59, 130, 246, 0.3);">
-                    📊
-                </div>
+                <div class="kpi-num-circle circle-blue" id="kpi-total-logins">0</div>
             </div>
 
-            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #8b5cf6, #c084fc);">
+            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #4f46e5, #7c3aed);">
                 <div class="kpi-info">
-                    <div class="kpi-label">Active Branches</div>
-                    <div class="kpi-value" style="display: flex; align-items: baseline; gap: 4px;">
-                        <span id="kpi-unique-pharmacies">0</span>
-                        <span id="kpi-total-branches-den" style="font-size: 15px; color: #94a3b8; font-weight: 600;">/ 951</span>
-                    </div>
-                    <span class="kpi-badge" id="kpi-kingdom-coverage-badge">🏪 0.0% Kingdom Coverage</span>
+                    <div class="kpi-label">🏬 Active Branches</div>
+                    <div class="kpi-den-label" id="kpi-total-branches-den">/ 951</div>
+                    <span class="kpi-badge" id="kpi-kingdom-coverage-badge">🏪 0.0% Coverage</span>
                 </div>
-                <div class="kpi-icon-box" style="--icon-bg: rgba(139, 92, 246, 0.15); --icon-border: rgba(139, 92, 246, 0.3);">
-                    🏬
-                </div>
+                <div class="kpi-num-circle circle-purple" id="kpi-unique-pharmacies">0</div>
             </div>
 
-            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #10b981, #34d399);">
+            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #059669, #10b981);">
                 <div class="kpi-info">
-                    <div class="kpi-label">Active Regions</div>
-                    <div class="kpi-value" id="kpi-active-regions">0</div>
+                    <div class="kpi-label">🧭 Active Regions</div>
                     <span class="kpi-badge">🗺️ Kingdom Coverage</span>
                 </div>
-                <div class="kpi-icon-box" style="--icon-bg: rgba(16, 185, 129, 0.15); --icon-border: rgba(16, 185, 129, 0.3);">
-                    🧭
-                </div>
+                <div class="kpi-num-circle circle-green" id="kpi-active-regions">0</div>
             </div>
 
-            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #f59e0b, #fbbf24);">
+            <div class="kpi-card" style="--card-accent: linear-gradient(90deg, #f97316, #ea580c);">
                 <div class="kpi-info">
-                    <div class="kpi-label">Active Cities</div>
-                    <div class="kpi-value" id="kpi-active-cities">0</div>
-                    <span class="kpi-badge">🏙️ Active Municipalities</span>
+                    <div class="kpi-label">📍 Active Cities</div>
+                    <span class="kpi-badge">🏙️ Municipalities</span>
                 </div>
-                <div class="kpi-icon-box" style="--icon-bg: rgba(245, 158, 11, 0.15); --icon-border: rgba(245, 158, 11, 0.3);">
-                    📍
-                </div>
+                <div class="kpi-num-circle circle-orange" id="kpi-active-cities">0</div>
             </div>
         </section>
 
@@ -1847,6 +1906,9 @@
                             <option value="المنطقة الشمالية">Northern (الشمالية)</option>
                             <option value="المنطقة الجنوبية">Southern (الجنوبية)</option>
                         </select>
+                        <button class="city-mode-btn" id="cityLimitTop5Btn" onclick="setCityLimitMode('top5')">🏆 Top 5</button>
+                        <button class="city-mode-btn" id="cityLimitTop10Btn" onclick="setCityLimitMode('top10')">🔟 Top 10</button>
+                        <button class="city-mode-btn active" id="cityLimitAllBtn" onclick="setCityLimitMode('all')">📍 All / Region</button>
                         <button class="city-mode-btn active" id="cityModeProgBtn" onclick="setCityViewMode('progress')">📋 Progress</button>
                         <button class="city-mode-btn" id="cityModeChartBtn" onclick="setCityViewMode('chart')">📊 Chart</button>
                     </div>
@@ -2182,8 +2244,8 @@
         function viewDeliveryAndBahrain() {
             const pill = document.getElementById('specialExcludedPill');
             setRegionFilter('SPECIAL_EXCLUDED', pill);
-            const pillsBar = document.getElementById('filterPillsBar');
-            if (pillsBar) pillsBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            selectDirectoryCategory('__SPECIAL_EXCLUDED__');
+            scrollToStoreDirectory();
         }
 
         // Normalize branch numbers
@@ -2642,7 +2704,7 @@
             const kingdomCoveragePct = ((totalActiveUnique / TOTAL_KINGDOM_BRANCHES) * 100).toFixed(1);
             const centerSub = document.getElementById('donutCenterSub');
             if (centerSub) {
-                centerSub.innerText = `${kingdomCoveragePct}% of ${TOTAL_KINGDOM_BRANCHES} branches (${totalActiveUnique}/${TOTAL_KINGDOM_BRANCHES})`;
+                centerSub.innerText = `${kingdomCoveragePct}% • ${totalActiveUnique}/${TOTAL_KINGDOM_BRANCHES}`;
             }
 
             // ApexCharts Options for Donut
@@ -2722,18 +2784,23 @@
             donutChartInstance.render();
         }
 
-        // Render Top Active Cities Horizontal Bar Chart
+        // Render Top Active Cities Horizontal Bar Chart (respects selected region & Top 5 / Top 10 / All)
         function renderTopCitiesChart(data) {
+            const regFilter = selectedCityBreakdownRegion || 'ALL';
             const cityCounts = {};
             data.forEach(log => {
                 const info = getBranchDetails(log.pharmacy_number);
+                if (regFilter !== 'ALL' && info.region !== regFilter) return;
                 const city = info.city || 'Unspecified';
                 if (city !== 'Unspecified' && city !== 'غير محدد') {
                     cityCounts[city] = (cityCounts[city] || 0) + 1;
                 }
             });
 
-            const sortedCities = Object.entries(cityCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            let sortedCities = Object.entries(cityCounts).sort((a, b) => b[1] - a[1]);
+            if (cityLimitMode === 'top5') sortedCities = sortedCities.slice(0, 5);
+            else if (cityLimitMode === 'top10') sortedCities = sortedCities.slice(0, 10);
+            else if (regFilter === 'ALL') sortedCities = sortedCities.slice(0, 15);
             const categories = sortedCities.map(c => c[0]);
             const counts = sortedCities.map(c => c[1]);
 
@@ -2744,7 +2811,7 @@
                 }],
                 chart: {
                     type: 'bar',
-                    height: 250,
+                    height: Math.max(250, sortedCities.length * 34),
                     width: '100%',
                     fontFamily: 'Inter, Cairo, sans-serif',
                     toolbar: { show: false },
@@ -2896,11 +2963,32 @@
         }
 
         let cityViewMode = 'progress';
+        let cityLimitMode = 'all'; // 'top5', 'top10', 'all'
         let selectedCityBreakdownRegion = 'ALL';
 
         function viewDeliveryDirectory() {
             selectDirectoryCategory('__SPECIAL_EXCLUDED__');
             scrollToStoreDirectory();
+        }
+        function viewDeliveryOnlyDirectory() {
+            selectDirectoryCategory('__DELIVERY_ONLY__');
+            scrollToStoreDirectory();
+        }
+        function viewBahrainOnlyDirectory() {
+            selectDirectoryCategory('__BAHRAIN_ONLY__');
+            scrollToStoreDirectory();
+        }
+
+        function setCityLimitMode(limitMode) {
+            cityLimitMode = limitMode;
+            const b5 = document.getElementById('cityLimitTop5Btn');
+            const b10 = document.getElementById('cityLimitTop10Btn');
+            const bAll = document.getElementById('cityLimitAllBtn');
+            if (b5) b5.classList.toggle('active', limitMode === 'top5');
+            if (b10) b10.classList.toggle('active', limitMode === 'top10');
+            if (bAll) bAll.classList.toggle('active', limitMode === 'all');
+            renderCityProgressBreakdown();
+            if (cityViewMode === 'chart') renderTopCitiesChart(getMainLoginRecords());
         }
 
         function setCityViewMode(mode) {
@@ -2923,6 +3011,7 @@
         function onCityRegionDropdownChange(regionVal) {
             selectedCityBreakdownRegion = regionVal;
             renderCityProgressBreakdown();
+            if (cityViewMode === 'chart') renderTopCitiesChart(getMainLoginRecords());
         }
 
         function filterTableByCity(cityName) {
@@ -2983,7 +3072,8 @@
                 const logins = cityLogins[cName] || 0;
                 const pct = total > 0 ? Math.min(100, (active / total) * 100) : 0;
                 return { cName, total, active, logins, pct };
-            }).sort((a, b) => b.active - a.active || b.pct - a.pct || b.total - a.total);
+            }).sort((a, b) => b.logins - a.logins || b.active - a.active || b.pct - a.pct || b.total - a.total);
+            const displayCities = cityLimitMode === 'top5' ? allCities.slice(0, 5) : (cityLimitMode === 'top10' ? allCities.slice(0, 10) : allCities);
 
             if (subEl) {
                 subEl.textContent = `${allCities.length} cities • Click any city to filter login records`;
@@ -2994,7 +3084,7 @@
                 return;
             }
 
-            container.innerHTML = allCities.map(c => `
+            container.innerHTML = displayCities.map(c => `
                 <div class="city-prog-item" onclick="filterTableByCity('${c.cName.replace(/'/g, "\'")}')">
                     <div class="city-prog-top">
                         <span class="city-prog-name">${c.cName}</span>
@@ -3036,8 +3126,12 @@
                 selectedCityBreakdownRegion = regionName;
                 const sel = document.getElementById('cityBreakdownRegionSelect');
                 if (sel) sel.value = regionName;
-                if (regionName !== 'ALL') setCityViewMode('progress');
-                else renderCityProgressBreakdown();
+                if (regionName !== 'ALL') {
+                    setCityLimitMode('all');
+                } else {
+                    renderCityProgressBreakdown();
+                    if (cityViewMode === 'chart') renderTopCitiesChart(getMainLoginRecords());
+                }
             }
             applyFiltersAndRenderTable();
         }
@@ -3280,7 +3374,9 @@
             { code: 'KIOSK', label: 'KIOSK', icon: '🖥️' },
             { code: 'InBody Service', label: 'InBody Service', icon: '⚖️' },
             { code: '__NEW_ONLY__', label: 'New / Custom', icon: '🆕' },
-            { code: '__SPECIAL_EXCLUDED__', label: 'Delivery (E-) & Bahrain', icon: '🚚' }
+            { code: '__SPECIAL_EXCLUDED__', label: 'Delivery (E-) & Bahrain', icon: '🚚' },
+            { code: '__DELIVERY_ONLY__', label: 'Delivery Hubs (E-)', icon: '📦' },
+            { code: '__BAHRAIN_ONLY__', label: 'Bahrain Branches', icon: '🇧🇭' }
         ];
 
         function showDashToast(msg, icon = 'ℹ️', duration = 4500) {
@@ -3526,8 +3622,32 @@
             showDashToast(enabled ? 'Weekly automatic pharmacy sync enabled ✅' : 'Weekly automatic pharmacy sync paused', enabled ? '✅' : '⏸️');
         }
 
+        function isDeliveryEBranch(cleanNum) {
+            return /^[eE]/.test(String(cleanNum || ''));
+        }
+        function isBahrainBranch(cleanNum, info) {
+            const c = String(cleanNum || '');
+            const reg = String(info?.region || '').toLowerCase();
+            const city = String(info?.city || info?.cityEn || '').toLowerCase();
+            return /^[bB]/.test(c) || reg.includes('بحرين') || reg.includes('bahrain') || city.includes('bahrain') || city.includes('manama');
+        }
+
         function getDirectorySourceList() {
-            if (syncedStoresList.length > 0) return syncedStoresList;
+            if (syncedStoresList.length > 0) {
+                // Ensure offline Bahrain branches (B001, B002) are also included in the directory list
+                const merged = [...syncedStoresList];
+                const seen = new Set(merged.map(x => x.clean_num));
+                if (window.AL_DAWAA_BRANCHES) {
+                    Object.values(window.AL_DAWAA_BRANCHES).forEach(b => {
+                        const c = normalizePharmacyNumber(b.clean_num || b.num);
+                        if (c && !seen.has(c) && isBahrainBranch(c, b)) {
+                            seen.add(c);
+                            merged.push({ ...b, clean_num: c, services: b.services || [], isNewFromApi: false });
+                        }
+                    });
+                }
+                return merged;
+            }
             // Fallback to offline AL_DAWAA_BRANCHES + customAllowedPharmacies before first sync
             const map = {};
             if (window.AL_DAWAA_BRANCHES) {
@@ -3567,6 +3687,10 @@
                     count = mainStores.length;
                 } else if (cat.code === '__SPECIAL_EXCLUDED__') {
                     count = specialStores.length;
+                } else if (cat.code === '__DELIVERY_ONLY__') {
+                    count = specialStores.filter(s => isDeliveryEBranch(s.clean_num)).length;
+                } else if (cat.code === '__BAHRAIN_ONLY__') {
+                    count = specialStores.filter(s => isBahrainBranch(s.clean_num, s)).length;
                 } else if (cat.code === '__NEW_ONLY__') {
                     count = mainStores.filter(s => s.isNewFromApi || customNums.has(s.clean_num)).length;
                 } else {
@@ -3616,6 +3740,10 @@
                 const isSpec = isExcludedSpecialBranch(s.clean_num, s);
                 if (activeDirectoryCategory === '__SPECIAL_EXCLUDED__') {
                     if (!isSpec) return false;
+                } else if (activeDirectoryCategory === '__DELIVERY_ONLY__') {
+                    if (!isDeliveryEBranch(s.clean_num)) return false;
+                } else if (activeDirectoryCategory === '__BAHRAIN_ONLY__') {
+                    if (!isBahrainBranch(s.clean_num, s)) return false;
                 } else {
                     if (isSpec) return false;
                     if (activeDirectoryCategory === '__NEW_ONLY__') {
