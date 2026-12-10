@@ -142,7 +142,11 @@
                 <button onclick="location.reload()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs font-bold transition-colors">رفع ملف آخر</button>
             </div>
             </div>
-            <div class="flex gap-2 mt-4 md:mt-0">
+            <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
+                <button type="button" onclick="openPaperDemoModal()"
+                    class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-2 px-4 rounded-xl shadow-lg transition-all flex items-center gap-2 text-sm cursor-pointer">
+                    🖨️ ديمو ورقة الطباعة (21×29.5 سم)
+                </button>
                 <a href="https://monosystem.vercel.app/" target="_blank"
                     class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-xl shadow-lg transition-all flex items-center gap-2 text-sm">
                     Go to Website
@@ -2703,6 +2707,273 @@ else if (/^\d+$/.test(sheetName)) {
             }
             if (typeof updateFinalOutput === 'function') updateFinalOutput();
             closeCustomDateModal();
+        }
+    </script>
+
+    <!-- 🖨️ Paper Print Preview Demo Modal (21cm x 29.5cm Exact Dimensions & Colors) -->
+    <div id="paperDemoModal" onclick="if (event.target === this) closePaperDemoModal();"
+        style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.88); z-index:99999; justify-content:center; align-items:center; padding:14px; box-sizing:border-box;">
+        <div style="background:#0f172a; border:2px solid #f59e0b; border-radius:18px; width:96vw; max-width:1280px; max-height:94vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.6);">
+            <!-- Top Bar -->
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 18px; background:#1e293b; border-bottom:1px solid rgba(245,158,11,0.3);">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-size:20px;">🖨️</span>
+                    <div>
+                        <div style="color:#fbbf24; font-weight:900; font-size:15px;">ديمو معاينة الطباعة على الورقة الفعلية (21 × 29.5 سم)</div>
+                        <div style="color:#94a3b8; font-size:11px;">الأبعاد: 3 أعمدة × 7 سم عرض | المنطقة الصفراء: 8 سم (فوق) و 8.2 سم (تحت)</div>
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                    <select id="demoModeSelect" onchange="renderPaperDemo()" style="background:#0f172a; color:#fff; border:1px solid #475569; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold;">
+                        <option value="mix">🎯 عرض مختلط (فردي + 3 دوائر)</option>
+                        <option value="single">🔵 دائرة واحدة كبيرة (44mm)</option>
+                        <option value="multi">🟢 3 دوائر مجمّعة (متقاربة)</option>
+                        <option value="live">📊 من عروض الجدول الحالي</option>
+                    </select>
+                    <label style="color:#e2e8f0; font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer; background:#0f172a; padding:5px 10px; border-radius:8px; border:1px solid #334155;">
+                        <input type="checkbox" id="demoArbahiToggle" checked onchange="renderPaperDemo()"> أرباحي + توفير
+                    </label>
+                    <label style="color:#e2e8f0; font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer; background:#0f172a; padding:5px 10px; border-radius:8px; border:1px solid #334155;">
+                        <input type="checkbox" id="demoRulerToggle" checked onchange="renderPaperDemo()"> خطوط القص (7سم)
+                    </label>
+                    <select id="demoZoomSelect" onchange="updatePaperDemoZoom()" style="background:#0f172a; color:#fbbf24; border:1px solid #475569; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold;">
+                        <option value="0.58">🔍 58% (الصفحة كاملة)</option>
+                        <option value="0.78">🔍 78% (متوسط)</option>
+                        <option value="1">🔍 100% (الحجم الفعلي)</option>
+                    </select>
+                    <button type="button" onclick="closePaperDemoModal()" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.5); color:#fca5a5; width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
+                </div>
+            </div>
+
+            <!-- Live Customizer Strip -->
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 18px; background:#0f172a; border-bottom:1px solid #1e293b; font-size:12px;">
+                <span style="color:#fbbf24; font-weight:bold;">✏️ تجربة سريعة:</span>
+                <input id="demoPriceInput" type="text" value="59.95" placeholder="السعر أو %" oninput="renderPaperDemo()" style="width:90px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; text-align:center;">
+                <input id="demoOfferArInput" type="text" value="اشتري حبة بسعر 59.95 ريال" placeholder="نص العرض بالعربي" oninput="renderPaperDemo()" style="width:200px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; direction:rtl;">
+                <input id="demoProdArInput" type="text" value="اس في ار مزيل عرق بخاخ 50مل" placeholder="اسم المنتج" oninput="renderPaperDemo()" style="width:200px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; direction:rtl;">
+                <input id="demoCodeInput" type="text" value="222679" placeholder="الكود السداسي" oninput="renderPaperDemo()" style="width:90px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; text-align:center;">
+            </div>
+
+            <!-- Paper Viewport -->
+            <div id="paperDemoViewport" style="flex:1; overflow:auto; padding:20px; display:flex; justify-content:center; align-items:flex-start; background:#1e293b;">
+                <div id="paperDemoZoomWrap" style="transform-origin:top center; transition:transform 0.2s ease;">
+                    <div id="paperDemoSheet" dir="ltr" style="width:210mm; height:295mm; background:#ffffff; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.65); overflow:hidden; font-family:'Cairo',sans-serif;">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPaperDemoModal() {
+            const modal = document.getElementById('paperDemoModal');
+            if (!modal) return;
+            modal.style.display = 'flex';
+            renderPaperDemo();
+            updatePaperDemoZoom();
+        }
+        function closePaperDemoModal() {
+            const modal = document.getElementById('paperDemoModal');
+            if (modal) modal.style.display = 'none';
+        }
+        function updatePaperDemoZoom() {
+            const zoom = parseFloat(document.getElementById('demoZoomSelect')?.value || '0.58');
+            const wrap = document.getElementById('paperDemoZoomWrap');
+            if (!wrap) return;
+            wrap.style.transform = `scale(${zoom})`;
+            wrap.style.marginBottom = `calc(-295mm * ${1 - zoom})`;
+        }
+        function buildDemoRedHeader(showCutLines) {
+            let cols = '';
+            for (let c = 0; c < 3; c++) {
+                const borderR = (showCutLines && c < 2) ? 'border-right:1.5px dashed rgba(255,255,255,0.55);' : '';
+                cols += `
+                    <div style="width:70mm; height:100%; display:flex; align-items:center; ${borderR} box-sizing:border-box;">
+                        <div style="width:50%; text-align:center; color:#ffffff; font-weight:900; font-size:13pt; line-height:1.15; border-right:1px solid rgba(255,255,255,0.35);">Special<br>Offer</div>
+                        <div style="width:50%; text-align:center; color:#ffffff; font-weight:900; font-size:15pt; line-height:1.2;">عرض<br>خاص</div>
+                    </div>
+                `;
+            }
+            return cols;
+        }
+        function buildDemoCircleInner(priceOrText, subText, isMulti) {
+            const RIYAL_SVG = "https://www.sama.gov.sa/ar-sa/Currency/Documents/Saudi_Riyal_Symbol-2.svg";
+            const clean = String(priceOrText || '59.95').trim();
+            if (clean.includes('%')) {
+                const pct = clean.replace(/[^\d]/g, '') || '40';
+                return `
+                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
+                        <div dir="ltr" style="display:flex;align-items:flex-start;line-height:0.85;">
+                            <span style="font-family:Arial,sans-serif;font-weight:900;font-size:${isMulti ? '34pt' : '54pt'};color:#000;letter-spacing:-3px;">${pct}</span>
+                            <div style="display:flex;flex-direction:column;margin-left:2px;margin-top:4px;">
+                                <span style="font-weight:900;font-size:${isMulti ? '12pt' : '17pt'};color:#000;line-height:0.8;">%</span>
+                                <span style="font-weight:900;font-size:${isMulti ? '6pt' : '8pt'};color:#111;margin-top:2px;">OFF</span>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+            const parts = clean.split('.');
+            const main = parts[0] || '59';
+            const dec = (parts[1] && parts[1] !== '00') ? parts[1].substring(0, 2) : '';
+            const digits = main.length;
+            const fSize = isMulti ? (digits >= 3 ? '33pt' : '48pt') : (digits >= 3 ? '44pt' : (digits === 2 ? '64pt' : '70pt'));
+            const dSize = isMulti ? '5.5pt' : (digits >= 3 ? '10.5pt' : '13pt');
+            const rW = isMulti ? '6pt' : '15px';
+            return `
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:${isMulti ? (digits >= 3 ? '27%' : '22%') : (digits >= 3 ? '23%' : '20%')} 4% ${isMulti ? '8%' : '11%'} 4%;box-sizing:border-box;height:100%;">
+                    <div dir="ltr" style="display:flex;align-items:flex-start;justify-content:center;line-height:0.82;">
+                        <span style="font-family:Arial,sans-serif;font-weight:900;font-size:${fSize};color:#000;letter-spacing:${digits >= 3 ? '-2px' : '-3px'};">${main}</span>
+                        <div style="display:flex;flex-direction:column;align-items:flex-start;margin-left:2px;margin-top:3px;">
+                            <img src="${RIYAL_SVG}" style="width:${rW};height:${rW};margin-bottom:1px;" alt="SAR">
+                            ${dec ? `<span style="font-family:Arial,sans-serif;font-weight:900;font-size:${dSize};color:#222;line-height:1;">.${dec}</span>` : ''}
+                        </div>
+                    </div>
+                    <div dir="rtl" style="background:#000;color:#fff;font-size:${isMulti ? '7.5pt' : '10pt'};font-weight:900;white-space:nowrap;padding:${isMulti ? '1px 7px' : '2px 11px'};border-radius:12px;line-height:1.2;margin-top:${isMulti ? '6px' : '4px'};">${subText || 'الحبة'}</div>
+                </div>`;
+        }
+        function buildDemoCardHTML(item, isArbahi, showCutLines, isLastCol) {
+            const RIYAL_SVG = "https://www.sama.gov.sa/ar-sa/Currency/Documents/Saudi_Riyal_Symbol-2.svg";
+            const barcodeUrl = `https://bwipjs-api.metafloor.com/?bcid=code128&text=${item.code}&includetext=false&scale=3&height=10`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://www.al-dawaa.com/en/p/${item.code}`;
+            const borderR = (showCutLines && !isLastCol) ? 'border-right:1.5px dashed rgba(0,0,0,0.35);' : '';
+            let visual = '';
+            if (item.multi) {
+                const circles = item.multi.slice(0, 3);
+                const themes = [
+                    `<circle cx="50" cy="50" r="46.5" fill="#ffffff" stroke="#000000" stroke-width="6"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="#000000" stroke-width="1.4" stroke-dasharray="2.5,1.5" opacity="0.85"/>`,
+                    `<circle cx="50" cy="50" r="46.5" fill="#f1f5f9" stroke="#000000" stroke-width="6" stroke-dasharray="6,2.5"/><circle cx="50" cy="50" r="41" fill="none" stroke="#000000" stroke-width="1.8" opacity="0.9"/>`,
+                    `<circle cx="50" cy="50" r="46.5" fill="#fef9c3" stroke="#000000" stroke-width="7"/><circle cx="50" cy="50" r="40.5" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="3,1.5"/>`
+                ];
+                visual = `
+                    <div style="position:relative; width:50mm; height:40mm; margin:1mm auto 1mm auto; overflow:visible;">
+                        ${circles.map((c, idx) => {
+                            const pos = idx === 0
+                                ? 'top:-2.8mm; left:50%; transform:translateX(-50%) scale(0.75); transform-origin:top center; z-index:4;'
+                                : (idx === 1
+                                    ? 'bottom:-0.5mm; right:-1mm; transform:scale(0.75); transform-origin:bottom right; z-index:3;'
+                                    : 'bottom:-0.5mm; left:-1mm; transform:scale(0.75); transform-origin:bottom left; z-index:3;');
+                            return `
+                                <div style="position:absolute; width:34mm; height:34mm; border-radius:50%; overflow:hidden; ${pos} background:#fff;">
+                                    <svg width="100%" height="100%" viewBox="0 0 100 100" style="position:absolute;top:0;left:0;z-index:1;">${themes[idx % 3]}</svg>
+                                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:88%;height:88%;display:flex;align-items:center;justify-content:center;">
+                                        ${buildDemoCircleInner(c.price, c.sub, true)}
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            } else {
+                visual = `
+                    <div style="position:relative; display:flex; justify-content:center; align-items:center; width:100%; margin:1mm 0 1.5mm 0;">
+                        <div style="position:relative; width:44mm; height:44mm; overflow:hidden; z-index:2;">
+                            <svg width="100%" height="100%" viewBox="0 0 100 100" style="position:absolute;top:0;left:0;z-index:1;">
+                                <circle cx="50" cy="50" r="46.5" fill="none" stroke="#000000" stroke-width="6"/>
+                                <circle cx="50" cy="50" r="41.5" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2.5,1.5" opacity="0.8"/>
+                            </svg>
+                            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:88%;height:88%;display:flex;align-items:center;justify-content:center;">
+                                ${buildDemoCircleInner(item.price, item.sub, false)}
+                            </div>
+                        </div>
+                        <div style="position:absolute; left:calc(50% + 22.5mm); top:50%; transform:translateY(-50%); height:32mm; z-index:3; display:flex; align-items:center; gap:0.8mm;">
+                            <div style="position:relative; width:8mm; height:30mm; display:flex; align-items:center; justify-content:center;">
+                                <div style="position:absolute; top:50%; left:50%; width:30mm; height:8mm; transform:translate(-50%,-50%) rotate(90deg);">
+                                    <img src="${barcodeUrl}" style="width:100%; height:100%; object-fit:fill; mix-blend-mode:multiply;" />
+                                </div>
+                            </div>
+                            ${isArbahi ? `<div style="display:flex;align-items:center;justify-content:center;height:30mm;width:3.5mm;"><div dir="ltr" style="transform:rotate(-90deg);white-space:nowrap;font-family:monospace;font-size:7.2pt;font-weight:900;color:#000;">${item.code}</div></div>` : ''}
+                        </div>
+                    </div>`;
+            }
+            return `
+                <div style="width:70mm; box-sizing:border-box; padding:0.5mm 1.5mm; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; ${borderR}">
+                    ${visual}
+                    <div style="border:2px solid #000; border-radius:5px; padding:${item.multi ? '1.5px 5px' : '2.5px 8px'}; font-size:${item.multi ? '7pt' : '9.5pt'}; font-weight:900; direction:rtl; line-height:1.2; max-width:98%; margin-bottom:2px; color:#000;">
+                        ${item.offerAr}
+                    </div>
+                    ${isArbahi ? `<div style="background:#000;color:#ffd600;border-radius:3px;padding:1px 6px;font-size:7.5pt;font-weight:900;display:inline-flex;align-items:center;gap:3px;margin-bottom:2px;">توفير حتى 45 <img src="${RIYAL_SVG}" style="width:9px;height:9px;filter:invert(1);"></div>` : ''}
+                    <div style="height:1px; background:rgba(0,0,0,0.2); width:85%; margin:2px auto;"></div>
+                    <div dir="rtl" style="font-weight:800; font-size:9pt; color:#000; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2;">${item.prodAr}</div>
+                    <div dir="ltr" style="font-weight:700; font-size:7pt; color:#222; text-transform:uppercase; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; margin-bottom:2px;">${item.prodEn}</div>
+                    ${isArbahi ? `
+                        <div dir="ltr" style="display:flex; justify-content:center; align-items:center; gap:5px; margin-top:1px;">
+                            <div style="background:rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.2); border-radius:3px; padding:1px 5px; font-size:7pt; font-family:monospace; font-weight:900; color:#111;">CODE: ${item.code}</div>
+                            <span style="font-weight:900; font-size:8.5pt; color:#1e3a8a; letter-spacing:0.3px;">أرباحي ARBAHI</span>
+                        </div>
+                    ` : `
+                        <div style="background:#fff; padding:2px; border-radius:3px; border:1px solid #000; display:inline-flex; margin-top:2px;">
+                            <img src="${qrUrl}" style="width:22px; height:22px; display:block;" />
+                        </div>
+                    `}
+                </div>`;
+        }
+        function renderPaperDemo() {
+            const sheet = document.getElementById('paperDemoSheet');
+            if (!sheet) return;
+            const mode = document.getElementById('demoModeSelect')?.value || 'mix';
+            const isArbahi = !!document.getElementById('demoArbahiToggle')?.checked;
+            const showCut = !!document.getElementById('demoRulerToggle')?.checked;
+
+            const customPrice = document.getElementById('demoPriceInput')?.value || '59.95';
+            const customOfferAr = document.getElementById('demoOfferArInput')?.value || 'اشتري حبة بسعر 59.95 ريال';
+            const customProdAr = document.getElementById('demoProdArInput')?.value || 'اس في ار مزيل عرق بخاخ 50مل';
+            const customCode = document.getElementById('demoCodeInput')?.value || '222679';
+
+            const singleSample = { price: customPrice, sub: 'الحبة', offerAr: customOfferAr, prodAr: customProdAr, prodEn: 'SVR SPIRIAL DEODORANT SPRAY 50ML', code: customCode };
+            const pctSample = { price: '40%', sub: 'الحبة', offerAr: 'خصم 40% على هذا الصنف', prodAr: 'فيشي مزيل عرق للرجال 50مل', prodEn: 'VICHY DEODORANT ROLL ON 50ML', code: '208743' };
+            const multiSample = {
+                multi: [{ price: '144.95', sub: 'حبات 3' }, { price: '99.95', sub: 'الحبتين' }, { price: '59.95', sub: 'الحبة' }],
+                offerAr: '3 حبات 144.95 • حبتين 99.95 • حبة 59.95',
+                prodAr: customProdAr,
+                prodEn: 'SVR SPIRIAL EXT INTENS TREAT',
+                code: customCode
+            };
+
+            let items = [];
+            if (mode === 'single') {
+                items = [singleSample, pctSample, { ...singleSample, price: '99.95', sub: 'الحبتين', offerAr: 'اشتري حبتين بسعر 99.95 ريال' }, singleSample, pctSample, singleSample];
+            } else if (mode === 'multi') {
+                items = Array(6).fill(multiSample);
+            } else if (mode === 'live') {
+                const rows = Array.from(document.querySelectorAll('#resultsBody tr')).slice(0, 6);
+                if (rows.length > 0) {
+                    items = rows.map(r => {
+                        const codes = (r.getAttribute('data-codes') || customCode).split(/\s+/);
+                        const ar = r.querySelector('.col-ar-input')?.value || r.innerText.split('\n')[0] || customOfferAr;
+                        const m = ar.match(/(\d+(?:\.\d+)?|\d+\s*%)/);
+                        return { price: m ? m[1] : customPrice, sub: 'الحبة', offerAr: ar.substring(0, 42), prodAr: customProdAr, prodEn: 'LIVE TABLE OFFER', code: codes[0] || customCode };
+                    });
+                }
+                while (items.length < 6) items.push(singleSample);
+            } else {
+                items = [singleSample, multiSample, pctSample, multiSample, singleSample, multiSample];
+            }
+
+            sheet.innerHTML = `
+                <!-- Top White Margin 2.7cm (27mm) -->
+                <div style="height:27mm; width:100%; background:#ffffff; position:relative;">
+                    ${showCut ? `<div style="position:absolute;top:2mm;left:50%;transform:translateX(-50%);font-size:9pt;font-weight:bold;color:#475569;background:#f1f5f9;padding:1px 8px;border-radius:4px;">21 cm × 29.5 cm (3 أعمدة × 7 cm)</div>` : ''}
+                </div>
+                <!-- Top Red Header 3.8cm (38mm) -->
+                <div style="height:38mm; width:100%; background:#ef1c24; display:flex;">
+                    ${buildDemoRedHeader(showCut)}
+                </div>
+                <!-- Top Yellow Printable Area 8cm (80mm) - Bottom-up alignment (2mm margin) -->
+                <div style="height:80mm; width:100%; background:#ffdf00; display:flex; align-items:flex-end; padding-bottom:2mm; box-sizing:border-box;">
+                    ${[0, 1, 2].map(i => buildDemoCardHTML(items[i], isArbahi, showCut, i === 2)).join('')}
+                </div>
+                <!-- Middle White Gap 0.5cm (5mm) -->
+                <div style="height:5mm; width:100%; background:#ffffff;"></div>
+                <!-- Bottom White Margin 2.7cm (27mm) -->
+                <div style="height:27mm; width:100%; background:#ffffff;"></div>
+                <!-- Bottom Red Header 3.6cm (36mm) -->
+                <div style="height:36mm; width:100%; background:#ef1c24; display:flex;">
+                    ${buildDemoRedHeader(showCut)}
+                </div>
+                <!-- Bottom Yellow Printable Area 8.2cm (82mm) - Bottom-up alignment (2mm margin from page bottom) -->
+                <div style="height:82mm; width:100%; background:#ffdf00; display:flex; align-items:flex-end; padding-bottom:2mm; box-sizing:border-box;">
+                    ${[3, 4, 5].map(i => buildDemoCardHTML(items[i], isArbahi, showCut, i === 5)).join('')}
+                </div>
+            `;
         }
     </script>
 
