@@ -2817,11 +2817,11 @@ else if (/^\d+$/.test(sheetName)) {
             const main = parts[0] || '59';
             const dec = (parts[1] && parts[1] !== '00') ? parts[1].substring(0, 2) : '';
             const digits = main.length;
-            const fSize = isMulti ? (digits >= 3 ? '36pt' : '50pt') : (digits >= 3 ? '40pt' : (digits === 2 ? '58pt' : '64pt'));
-            const dSize = isMulti ? '5.5pt' : (digits >= 3 ? '10.5pt' : '13pt');
-            const rW = isMulti ? '6pt' : '15px';
+            const fSize = isMulti ? (digits >= 3 ? '36pt' : '50pt') : (digits >= 3 ? '40pt' : (digits === 2 ? '56pt' : '62pt'));
+            const dSize = isMulti ? '5.5pt' : (digits >= 3 ? '9.5pt' : '12pt');
+            const rW = isMulti ? '6pt' : '13px';
             return `
-                <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:${isMulti ? (digits >= 3 ? '27%' : '22%') : (digits >= 3 ? '23%' : '20%')} 4% ${isMulti ? '8%' : '11%'} 4%;box-sizing:border-box;height:100%;">
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:${isMulti ? (digits >= 3 ? '27%' : '22%') : (digits >= 3 ? '22%' : '18%')} ${isMulti ? '4%' : '6%'} ${isMulti ? '8%' : '13%'} ${isMulti ? '4%' : '6%'};box-sizing:border-box;height:100%;">
                     <div dir="ltr" style="display:flex;align-items:flex-start;justify-content:center;line-height:0.82;">
                         <span style="font-family:Arial,sans-serif;font-weight:900;font-size:${fSize};color:#000;letter-spacing:${digits >= 3 ? '-2px' : '-3px'};">${main}</span>
                         <div style="display:flex;flex-direction:column;align-items:flex-start;margin-left:2px;margin-top:3px;">
@@ -2865,7 +2865,7 @@ else if (/^\d+$/.test(sheetName)) {
             } else {
                 visual = `
                     <div style="position:relative; display:flex; justify-content:center; align-items:center; width:100%; margin:1mm 0 1.5mm 0;">
-                        <div style="position:relative; width:40mm; height:40mm; overflow:hidden; z-index:2;">
+                        <div style="position:relative; width:43mm; height:43mm; overflow:hidden; z-index:2;">
                             <svg width="100%" height="100%" viewBox="0 0 100 100" style="position:absolute;top:0;left:0;z-index:1;">
                                 <circle cx="50" cy="50" r="46.5" fill="none" stroke="#000000" stroke-width="6"/>
                                 <circle cx="50" cy="50" r="41.5" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2.5,1.5" opacity="0.8"/>
@@ -2874,7 +2874,7 @@ else if (/^\d+$/.test(sheetName)) {
                                 ${buildDemoCircleInner(item.price, item.sub, false)}
                             </div>
                         </div>
-                        <div style="position:absolute; left:calc(50% + 20.5mm); top:50%; transform:translateY(-50%); height:30mm; z-index:3; display:flex; align-items:center; gap:0.8mm;">
+                        <div style="position:absolute; left:calc(50% + 22mm); top:50%; transform:translateY(-50%); height:30mm; z-index:3; display:flex; align-items:center; gap:0.8mm;">
                             <div style="position:relative; width:8mm; height:30mm; display:flex; align-items:center; justify-content:center;">
                                 <div style="position:absolute; top:50%; left:50%; width:30mm; height:8mm; transform:translate(-50%,-50%) rotate(90deg);">
                                     <img src="${barcodeUrl}" style="width:100%; height:100%; object-fit:fill; mix-blend-mode:multiply;" />
