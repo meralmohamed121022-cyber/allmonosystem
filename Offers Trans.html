@@ -2817,7 +2817,7 @@ else if (/^\d+$/.test(sheetName)) {
             const main = parts[0] || '59';
             const dec = (parts[1] && parts[1] !== '00') ? parts[1].substring(0, 2) : '';
             const digits = main.length;
-            const fSize = isMulti ? (digits >= 3 ? '36pt' : '50pt') : (digits >= 3 ? '44pt' : (digits === 2 ? '64pt' : '70pt'));
+            const fSize = isMulti ? (digits >= 3 ? '36pt' : '50pt') : (digits >= 3 ? '40pt' : (digits === 2 ? '58pt' : '64pt'));
             const dSize = isMulti ? '5.5pt' : (digits >= 3 ? '10.5pt' : '13pt');
             const rW = isMulti ? '6pt' : '15px';
             return `
@@ -2865,7 +2865,7 @@ else if (/^\d+$/.test(sheetName)) {
             } else {
                 visual = `
                     <div style="position:relative; display:flex; justify-content:center; align-items:center; width:100%; margin:1mm 0 1.5mm 0;">
-                        <div style="position:relative; width:44mm; height:44mm; overflow:hidden; z-index:2;">
+                        <div style="position:relative; width:40mm; height:40mm; overflow:hidden; z-index:2;">
                             <svg width="100%" height="100%" viewBox="0 0 100 100" style="position:absolute;top:0;left:0;z-index:1;">
                                 <circle cx="50" cy="50" r="46.5" fill="none" stroke="#000000" stroke-width="6"/>
                                 <circle cx="50" cy="50" r="41.5" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2.5,1.5" opacity="0.8"/>
@@ -2874,7 +2874,7 @@ else if (/^\d+$/.test(sheetName)) {
                                 ${buildDemoCircleInner(item.price, item.sub, false)}
                             </div>
                         </div>
-                        <div style="position:absolute; left:calc(50% + 22.5mm); top:50%; transform:translateY(-50%); height:32mm; z-index:3; display:flex; align-items:center; gap:0.8mm;">
+                        <div style="position:absolute; left:calc(50% + 20.5mm); top:50%; transform:translateY(-50%); height:30mm; z-index:3; display:flex; align-items:center; gap:0.8mm;">
                             <div style="position:relative; width:8mm; height:30mm; display:flex; align-items:center; justify-content:center;">
                                 <div style="position:absolute; top:50%; left:50%; width:30mm; height:8mm; transform:translate(-50%,-50%) rotate(90deg);">
                                     <img src="${barcodeUrl}" style="width:100%; height:100%; object-fit:fill; mix-blend-mode:multiply;" />
@@ -2887,21 +2887,24 @@ else if (/^\d+$/.test(sheetName)) {
             return `
                 <div style="width:70mm; box-sizing:border-box; padding:0.5mm 1.5mm; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; ${borderR}">
                     ${visual}
-                    <div style="border:2px solid #000; border-radius:5px; padding:${item.multi ? '1.5px 5px' : '2.5px 8px'}; font-size:${item.multi ? '7pt' : '9.5pt'}; font-weight:900; direction:rtl; line-height:1.2; max-width:98%; margin-bottom:2px; color:#000;">
+                    <div style="border:2px solid #000; border-radius:5px; padding:${item.multi ? '1.5px 5px' : '2px 7px'}; font-size:${item.multi ? '7pt' : '9pt'}; font-weight:900; direction:rtl; line-height:1.2; max-width:98%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:1.5px; color:#000;">
                         ${item.offerAr}
                     </div>
-                    ${isArbahi ? `<div style="background:#000;color:#ffd600;border-radius:3px;padding:1px 6px;font-size:7.5pt;font-weight:900;display:inline-flex;align-items:center;gap:3px;margin-bottom:2px;">توفير حتى 45 <img src="${RIYAL_SVG}" style="width:9px;height:9px;filter:invert(1);"></div>` : ''}
-                    <div style="height:1px; background:rgba(0,0,0,0.2); width:85%; margin:2px auto;"></div>
-                    <div dir="rtl" style="font-weight:800; font-size:9pt; color:#000; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2;">${item.prodAr}</div>
-                    <div dir="ltr" style="font-weight:700; font-size:7pt; color:#222; text-transform:uppercase; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; margin-bottom:2px;">${item.prodEn}</div>
+                    ${isArbahi ? `<div style="background:#000;color:#ffd600;border-radius:3px;padding:1px 6px;font-size:7.5pt;font-weight:900;display:inline-flex;align-items:center;gap:3px;margin-bottom:1.5px;">توفير حتى 45 <img src="${RIYAL_SVG}" style="width:9px;height:9px;filter:invert(1);"></div>` : ''}
+                    <div style="height:1px; background:rgba(0,0,0,0.2); width:85%; margin:1.5px auto;"></div>
+                    <div dir="rtl" style="font-weight:800; font-size:9pt; color:#000; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15;">${item.prodAr}</div>
+                    <div dir="ltr" style="font-weight:700; font-size:7pt; color:#222; text-transform:uppercase; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15; margin-bottom:1.5px;">${item.prodEn}</div>
                     ${isArbahi ? `
                         <div dir="ltr" style="display:flex; justify-content:center; align-items:center; gap:5px; margin-top:1px;">
                             <div style="background:rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.2); border-radius:3px; padding:1px 5px; font-size:7pt; font-family:monospace; font-weight:900; color:#111;">CODE: ${item.code}</div>
                             <span style="font-weight:900; font-size:8.5pt; color:#1e3a8a; letter-spacing:0.3px;">أرباحي ARBAHI</span>
                         </div>
                     ` : `
-                        <div style="background:#fff; padding:2px; border-radius:3px; border:1px solid #000; display:inline-flex; margin-top:2px;">
-                            <img src="${qrUrl}" style="width:22px; height:22px; display:block;" />
+                        <div dir="ltr" style="display:flex; justify-content:center; align-items:center; gap:5px; margin-top:1.5px;">
+                            <div style="background:rgba(0,0,0,0.06); border:1px solid rgba(0,0,0,0.14); border-radius:3px; padding:1px 5px; font-size:6.5pt; font-family:monospace; font-weight:700; color:#333; max-width:44mm; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">REF: ${item.code} • ACNE TT-MED</div>
+                            <div style="background:#fff; padding:1.5px; border-radius:3px; border:1px solid #000; display:inline-flex; flex-shrink:0;">
+                                <img src="${qrUrl}" style="width:22px; height:22px; display:block;" />
+                            </div>
                         </div>
                     `}
                 </div>`;
