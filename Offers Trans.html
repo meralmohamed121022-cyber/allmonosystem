@@ -296,7 +296,13 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-4 text-center md:text-left">
                 <h2 class="text-lg md:text-xl font-bold">Review Extracted Offers (You can edit values directly)
                     </h2>
-                <span id="statsBadge" class="bg-blue-100 text-blue-800 text-sm font-bold px-3 py-1 rounded-full shrink-0"></span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="openSelectedDemoBtn" type="button" onclick="openDemoForCheckedRows()" style="display:none;"
+                        class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs md:text-sm font-black px-3 py-1.5 rounded-full shadow-lg transition-all cursor-pointer">
+                        🖨️ ديمو المحدد (<span id="selectedDemoCount">0</span>)
+                    </button>
+                    <span id="statsBadge" class="bg-blue-100 text-blue-800 text-sm font-bold px-3 py-1 rounded-full shrink-0"></span>
+                </div>
             </div>
 
             
@@ -2401,7 +2407,11 @@ else if (/^\d+$/.test(sheetName)) {
                 tr.innerHTML = `
                     <td class="px-2 py-2 md:px-4 md:py-4">
                         <div class="flex flex-col gap-1">
-                            <button onclick="confirmDeleteRow(this)" class="text-red-500 hover:text-red-700 bg-red-50 p-1.5 rounded text-xs font-bold">Delete</button>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" class="row-demo-select-cb accent-amber-500 w-4 h-4 cursor-pointer" title="تحديد هذا الصف للديمو" onchange="updateDemoSelectionCount()">
+                                <button type="button" onclick="openDemoForSingleRow(this.closest('tr'))" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded text-[10px] font-black cursor-pointer" title="عرض ديمو لهذا الصف">👁️ ديمو</button>
+                            </div>
+                            <button onclick="confirmDeleteRow(this)" class="text-red-500 hover:text-red-700 bg-red-50 p-1 rounded text-xs font-bold">Delete</button>
                             <button type="button" onclick="openCustomDateModal(this.closest('tr'))" class="row-date-btn ${hasCustomDateBadge ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 text-amber-300'} hover:bg-amber-400 hover:text-slate-950 px-1.5 py-1 rounded text-[10px] font-bold transition-all cursor-pointer" title="تحديد تاريخ بداية ونهاية مخصص لهذا الصف أو لأكواد معينة بداخله">
                                 📅 ${hasCustomDateBadge ? 'مخصّص ✓' : 'تاريخ'}
                             </button>
@@ -2745,13 +2755,41 @@ else if (/^\d+$/.test(sheetName)) {
                 </div>
             </div>
 
-            <!-- Live Customizer Strip -->
+            <!-- Live Customizer & Table Offer Selector Strip -->
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 18px; background:#0f172a; border-bottom:1px solid #1e293b; font-size:12px;">
                 <span style="color:#fbbf24; font-weight:bold;">✏️ تجربة سريعة:</span>
-                <input id="demoPriceInput" type="text" value="59.95" placeholder="السعر أو %" oninput="renderPaperDemo()" style="width:90px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; text-align:center;">
-                <input id="demoOfferArInput" type="text" value="اشتري حبة بسعر 59.95 ريال" placeholder="نص العرض بالعربي" oninput="renderPaperDemo()" style="width:200px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; direction:rtl;">
-                <input id="demoProdArInput" type="text" value="اس في ار مزيل عرق بخاخ 50مل" placeholder="اسم المنتج" oninput="renderPaperDemo()" style="width:200px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; direction:rtl;">
-                <input id="demoCodeInput" type="text" value="222679" placeholder="الكود السداسي" oninput="renderPaperDemo()" style="width:90px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; text-align:center;">
+                <input id="demoPriceInput" type="text" value="59.95" placeholder="السعر أو %" oninput="renderPaperDemo()" style="width:80px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; text-align:center;">
+                <input id="demoOfferArInput" type="text" value="اشتري حبة بسعر 59.95 ريال" placeholder="نص العرض بالعربي" oninput="renderPaperDemo()" style="width:180px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; direction:rtl;">
+                <input id="demoProdArInput" type="text" value="اس في ار مزيل عرق بخاخ 50مل" placeholder="اسم المنتج" oninput="renderPaperDemo()" style="width:180px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; direction:rtl;">
+                <input id="demoCodeInput" type="text" value="222679" placeholder="الكود" oninput="renderPaperDemo()" style="width:80px; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:6px; padding:4px 8px; text-align:center;">
+                <select id="demoRowScopeSelect" onchange="demoCurrentPage=1; renderPaperDemo();" style="background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:6px; padding:4px 8px; font-weight:bold;">
+                    <option value="per_offer">🃏 كارت لكل عرض محدد</option>
+                    <option value="first_6">📦 أول 6 أكواد فقط</option>
+                    <option value="all_codes">📑 كل الأكواد (مع الصفحات)</option>
+                </select>
+                <label style="color:#cbd5e1; display:flex; align-items:center; gap:4px; cursor:pointer; background:#1e293b; padding:4px 8px; border-radius:6px; border:1px solid #334155;">
+                    <input type="checkbox" id="demoAutoComboToggle" checked onchange="demoCurrentPage=1; renderPaperDemo();"> دمج الأكواد المشتركة (كومبو)
+                </label>
+                <button type="button" onclick="toggleDemoRowsPanel()" style="background:#334155; color:#fbbf24; border:1px solid #475569; border-radius:6px; padding:4px 10px; font-weight:bold; cursor:pointer;">
+                    📋 اختيار العروض (<span id="demoRowsPickedCount">0</span>)
+                </button>
+                <div id="demoPaginationBar" style="display:none; align-items:center; gap:6px; margin-right:auto;">
+                    <button type="button" onclick="changeDemoPage(-1)" style="background:#334155; color:#fff; border:none; border-radius:5px; padding:3px 8px; cursor:pointer;">◀ السابق</button>
+                    <span id="demoPageLabel" style="color:#fbbf24; font-weight:bold;">1 / 1</span>
+                    <button type="button" onclick="changeDemoPage(1)" style="background:#334155; color:#fff; border:none; border-radius:5px; padding:3px 8px; cursor:pointer;">التالي ▶</button>
+                </div>
+            </div>
+
+            <!-- Collapsible Table Offers Picker -->
+            <div id="demoOfferRowsPanel" style="display:none; background:#111827; border-bottom:1px solid #334155; padding:10px 18px; max-height:170px; overflow-y:auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="color:#fbbf24; font-size:12px; font-weight:bold;">اختر صفوف العروض من الجدول لعرضها على الورقة:</span>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" onclick="setAllDemoRows(true)" style="background:#10b981; color:#fff; border:none; border-radius:5px; padding:2px 8px; font-size:11px; font-weight:bold; cursor:pointer;">تحديد الكل</button>
+                        <button type="button" onclick="setAllDemoRows(false)" style="background:#ef4444; color:#fff; border:none; border-radius:5px; padding:2px 8px; font-size:11px; font-weight:bold; cursor:pointer;">إلغاء الكل</button>
+                    </div>
+                </div>
+                <div id="demoOfferRowsList" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
             </div>
 
             <!-- Paper Viewport -->
@@ -2766,10 +2804,135 @@ else if (/^\d+$/.test(sheetName)) {
     </div>
 
     <script>
-        function openPaperDemoModal() {
+        let demoSelectedRowIndices = [];
+        let demoCurrentPage = 1;
+
+        function updateDemoSelectionCount() {
+            const cbs = Array.from(document.querySelectorAll('#previewBody .row-demo-select-cb'));
+            const checkedCount = cbs.filter(cb => cb.checked).length;
+            const btn = document.getElementById('openSelectedDemoBtn');
+            const cnt = document.getElementById('selectedDemoCount');
+            if (cnt) cnt.innerText = checkedCount;
+            if (btn) btn.style.display = checkedCount > 0 ? 'inline-flex' : 'none';
+        }
+        function openDemoForSingleRow(tr) {
+            const rows = Array.from(document.querySelectorAll('#previewBody tr'));
+            const idx = rows.indexOf(tr);
+            if (idx >= 0) {
+                demoSelectedRowIndices = [idx];
+                demoCurrentPage = 1;
+                const modeSel = document.getElementById('demoModeSelect');
+                if (modeSel) modeSel.value = 'live';
+                const scopeSel = document.getElementById('demoRowScopeSelect');
+                if (scopeSel) scopeSel.value = 'all_codes';
+            }
+            openPaperDemoModal(true);
+        }
+        function openDemoForCheckedRows() {
+            const rows = Array.from(document.querySelectorAll('#previewBody tr'));
+            demoSelectedRowIndices = [];
+            rows.forEach((r, idx) => {
+                const cb = r.querySelector('.row-demo-select-cb');
+                if (cb && cb.checked) demoSelectedRowIndices.push(idx);
+            });
+            demoCurrentPage = 1;
+            const modeSel = document.getElementById('demoModeSelect');
+            if (modeSel) modeSel.value = 'live';
+            openPaperDemoModal(true);
+        }
+        function toggleDemoRowsPanel() {
+            const panel = document.getElementById('demoOfferRowsPanel');
+            if (!panel) return;
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+        function setAllDemoRows(selectAll) {
+            const rows = Array.from(document.querySelectorAll('#previewBody tr'));
+            demoSelectedRowIndices = selectAll ? rows.map((_, i) => i) : [];
+            demoCurrentPage = 1;
+            populateDemoOfferRowsList();
+            renderPaperDemo();
+        }
+        function populateDemoOfferRowsList() {
+            const listEl = document.getElementById('demoOfferRowsList');
+            const countEl = document.getElementById('demoRowsPickedCount');
+            if (!listEl) return;
+            const rows = Array.from(document.querySelectorAll('#previewBody tr'));
+            if (rows.length === 0) {
+                listEl.innerHTML = '<span style="color:#94a3b8; font-size:12px;">لا توجد عروض محمّلة في الجدول بعد (ارفع ملف إكسل أو اعرض العروض الحالية أولاً).</span>';
+                if (countEl) countEl.innerText = '0';
+                return;
+            }
+            if (demoSelectedRowIndices.length === 0) {
+                // Default to all rows if none explicitly picked yet
+                demoSelectedRowIndices = rows.map((_, i) => i);
+            }
+            if (countEl) countEl.innerText = demoSelectedRowIndices.length;
+            listEl.innerHTML = rows.map((r, idx) => {
+                const ar = (r.querySelector('.col-ar')?.innerText || '').trim();
+                const en = (r.querySelector('.offer-en-input')?.value || '').trim();
+                const codes = (r.querySelector('.col-codes-container')?.getAttribute('data-codes') || '').split(/\s+/).filter(Boolean);
+                const checked = demoSelectedRowIndices.includes(idx) ? 'checked' : '';
+                const isArb = r.getAttribute('data-arbahi') === 'true';
+                return `
+                    <label style="display:inline-flex; align-items:center; gap:5px; background:#1e293b; border:1px solid ${checked ? '#f59e0b' : '#334155'}; border-radius:8px; padding:4px 8px; cursor:pointer; font-size:11px; color:#e2e8f0;">
+                        <input type="checkbox" ${checked} onchange="toggleDemoRowIndex(${idx}, this.checked)" style="accent-color:#f59e0b;">
+                        <span style="font-weight:bold; color:#fbbf24;">${ar || en || ('عرض ' + (idx + 1))}</span>
+                        <span style="color:#94a3b8;">(${codes.length} كود)</span>
+                        ${isArb ? '<span style="color:#22d3ee;">⭐</span>' : ''}
+                    </label>`;
+            }).join('');
+        }
+        function toggleDemoRowIndex(idx, isChecked) {
+            if (isChecked) {
+                if (!demoSelectedRowIndices.includes(idx)) demoSelectedRowIndices.push(idx);
+            } else {
+                demoSelectedRowIndices = demoSelectedRowIndices.filter(i => i !== idx);
+            }
+            demoSelectedRowIndices.sort((a, b) => a - b);
+            demoCurrentPage = 1;
+            const modeSel = document.getElementById('demoModeSelect');
+            if (modeSel) modeSel.value = 'live';
+            const countEl = document.getElementById('demoRowsPickedCount');
+            if (countEl) countEl.innerText = demoSelectedRowIndices.length;
+            renderPaperDemo();
+        }
+        function changeDemoPage(delta) {
+            demoCurrentPage += delta;
+            if (demoCurrentPage < 1) demoCurrentPage = 1;
+            renderPaperDemo();
+        }
+        function extractDemoPriceAndSub(offerEN, offerAR) {
+            const full = `${offerEN || ''} ${offerAR || ''}`.trim();
+            const safe = full.toLowerCase();
+            let sub = 'الحبة';
+            if (/2nd|second|sec|الثانية/i.test(full)) sub = 'الحبة الثانية';
+            else if (/2\s*pcs?|buy\s*2|حبتين|الحبتين/i.test(full)) sub = 'الحبتين';
+            else {
+                const pm = full.match(/(\d+)\s*(?:pcs?|حبات)/i);
+                if (pm && parseInt(pm[1]) > 2) sub = `حبات ${pm[1]}`;
+            }
+            const pctM = safe.match(/(\d{1,3})\s*%/);
+            if (pctM) return { price: `${pctM[1]}%`, sub };
+            const prM = safe.match(/(?:@|for|at|sar|rs|ريال|بـ)\s*(\d+(?:\.\d+)?)/i) || safe.match(/(\d+(?:\.\d+)?)\s*(?:sar|rs|ريال)/i);
+            if (prM) return { price: prM[1], sub };
+            const anyNum = safe.match(/(\d+(?:\.\d+)?)/);
+            return { price: anyNum ? anyNum[1] : '59.95', sub };
+        }
+        function openPaperDemoModal(preserveSelection = false) {
             const modal = document.getElementById('paperDemoModal');
             if (!modal) return;
             modal.style.display = 'flex';
+            if (!preserveSelection) {
+                const rows = Array.from(document.querySelectorAll('#previewBody tr'));
+                const checkedIdx = [];
+                rows.forEach((r, i) => { if (r.querySelector('.row-demo-select-cb')?.checked) checkedIdx.push(i); });
+                if (checkedIdx.length > 0) {
+                    demoSelectedRowIndices = checkedIdx;
+                    const modeSel = document.getElementById('demoModeSelect');
+                    if (modeSel) modeSel.value = 'live';
+                }
+            }
+            populateDemoOfferRowsList();
             renderPaperDemo();
             updatePaperDemoZoom();
         }
@@ -2932,20 +3095,70 @@ else if (/^\d+$/.test(sheetName)) {
             };
 
             let items = [];
+            const pagBar = document.getElementById('demoPaginationBar');
+            if (pagBar) pagBar.style.display = 'none';
+
             if (mode === 'single') {
                 items = [singleSample, pctSample, { ...singleSample, price: '99.95', sub: 'الحبتين', offerAr: 'اشتري حبتين بسعر 99.95 ريال' }, singleSample, pctSample, singleSample];
             } else if (mode === 'multi') {
                 items = Array(6).fill(multiSample);
             } else if (mode === 'live') {
-                const rows = Array.from(document.querySelectorAll('#resultsBody tr')).slice(0, 6);
-                if (rows.length > 0) {
-                    items = rows.map(r => {
-                        const codes = (r.getAttribute('data-codes') || customCode).split(/\s+/);
-                        const ar = r.querySelector('.col-ar-input')?.value || r.innerText.split('\n')[0] || customOfferAr;
-                        const m = ar.match(/(\d+(?:\.\d+)?|\d+\s*%)/);
-                        return { price: m ? m[1] : customPrice, sub: 'الحبة', offerAr: ar.substring(0, 42), prodAr: customProdAr, prodEn: 'LIVE TABLE OFFER', code: codes[0] || customCode };
-                    });
+                const allRows = Array.from(document.querySelectorAll('#previewBody tr'));
+                const targetRows = (demoSelectedRowIndices.length > 0)
+                    ? demoSelectedRowIndices.map(i => allRows[i]).filter(Boolean)
+                    : allRows;
+                const scope = document.getElementById('demoRowScopeSelect')?.value || 'per_offer';
+                const autoCombo = !!document.getElementById('demoAutoComboToggle')?.checked;
+
+                if (targetRows.length > 0) {
+                    if (scope === 'per_offer') {
+                        items = targetRows.map(r => {
+                            const ar = (r.querySelector('.col-ar')?.innerText || '').trim() || customOfferAr;
+                            const en = (r.querySelector('.offer-en-input')?.value || '').trim();
+                            const codes = (r.querySelector('.col-codes-container')?.getAttribute('data-codes') || customCode).split(/\s+/).filter(Boolean);
+                            const parsed = extractDemoPriceAndSub(en, ar);
+                            return { price: parsed.price, sub: parsed.sub, offerAr: ar, prodAr: customProdAr, prodEn: en || 'OFFER PREVIEW', code: codes[0] || customCode };
+                        });
+                    } else {
+                        // Build per-code map across selected rows
+                        const codeMap = new Map();
+                        targetRows.forEach(r => {
+                            const ar = (r.querySelector('.col-ar')?.innerText || '').trim() || customOfferAr;
+                            const en = (r.querySelector('.offer-en-input')?.value || '').trim();
+                            const codes = (r.querySelector('.col-codes-container')?.getAttribute('data-codes') || '').split(/\s+/).filter(Boolean);
+                            const parsed = extractDemoPriceAndSub(en, ar);
+                            codes.forEach(c => {
+                                if (!codeMap.has(c)) codeMap.set(c, []);
+                                codeMap.get(c).push({ ar, en, price: parsed.price, sub: parsed.sub });
+                            });
+                        });
+                        codeMap.forEach((offersForCode, code) => {
+                            if (autoCombo && offersForCode.length > 1) {
+                                items.push({
+                                    multi: offersForCode.slice(0, 3).map(o => ({ price: o.price, sub: o.sub })),
+                                    offerAr: offersForCode.slice(0, 3).map(o => o.ar.replace(/اشتري\s*/g, '').replace(/بسعر\s*/g, '')).join(' • '),
+                                    prodAr: customProdAr,
+                                    prodEn: 'MULTI-OFFER COMBO',
+                                    code
+                                });
+                            } else {
+                                offersForCode.forEach(o => {
+                                    items.push({ price: o.price, sub: o.sub, offerAr: o.ar, prodAr: customProdAr, prodEn: o.en || 'OFFER PREVIEW', code });
+                                });
+                            }
+                        });
+                        if (scope === 'first_6') items = items.slice(0, 6);
+                    }
                 }
+                const totalPages = Math.max(1, Math.ceil(items.length / 6));
+                if (demoCurrentPage > totalPages) demoCurrentPage = totalPages;
+                if (totalPages > 1 && pagBar) {
+                    pagBar.style.display = 'flex';
+                    const lbl = document.getElementById('demoPageLabel');
+                    if (lbl) lbl.innerText = `${demoCurrentPage} / ${totalPages}`;
+                }
+                const startIdx = (demoCurrentPage - 1) * 6;
+                items = items.slice(startIdx, startIdx + 6);
                 while (items.length < 6) items.push(singleSample);
             } else {
                 items = [singleSample, multiSample, pctSample, multiSample, singleSample, multiSample];
