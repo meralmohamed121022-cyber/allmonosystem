@@ -3212,7 +3212,13 @@ else if (/^\d+$/.test(sheetName)) {
 
         function printPaperDemo() {
             renderPaperDemo();
-            window.print();
+            const zw = document.getElementById('paperDemoZoomWrap');
+            const prevTransform = zw ? zw.style.transform : '';
+            if (zw) zw.style.transform = 'none';
+            setTimeout(() => {
+                window.print();
+                if (zw) zw.style.transform = prevTransform;
+            }, 60);
         }
     </script>
     <style>
@@ -3223,7 +3229,7 @@ else if (/^\d+$/.test(sheetName)) {
                 padding: 0 !important;
                 background: #ffffff !important;
                 width: 210mm !important;
-                height: 295mm !important;
+                height: 297mm !important;
                 overflow: hidden !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
@@ -3231,12 +3237,15 @@ else if (/^\d+$/.test(sheetName)) {
             body > *:not(#paperDemoModal) { display: none !important; }
             #paperDemoModal {
                 position: static !important;
+                inset: auto !important;
                 display: block !important;
                 background: transparent !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 width: 210mm !important;
-                height: 295mm !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
             }
             #paperDemoModal > div {
                 border: none !important;
@@ -3244,8 +3253,11 @@ else if (/^\d+$/.test(sheetName)) {
                 box-shadow: none !important;
                 background: transparent !important;
                 width: 210mm !important;
+                height: auto !important;
                 max-width: none !important;
                 max-height: none !important;
+                overflow: visible !important;
+                display: block !important;
             }
             #paperDemoModal > div > div:not(#paperDemoViewport) { display: none !important; }
             #paperDemoViewport {
@@ -3254,15 +3266,24 @@ else if (/^\d+$/.test(sheetName)) {
                 background: transparent !important;
                 overflow: visible !important;
                 display: block !important;
+                height: auto !important;
+                max-height: none !important;
             }
             #paperDemoZoomWrap {
                 transform: none !important;
                 width: 210mm !important;
-                height: 295mm !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
             }
             #paperDemoSheet {
                 box-shadow: none !important;
                 margin: 0 !important;
+                width: 210mm !important;
+                height: 295mm !important;
+                overflow: hidden !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
