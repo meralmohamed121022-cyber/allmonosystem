@@ -2746,11 +2746,20 @@ else if (/^\d+$/.test(sheetName)) {
                     <label style="color:#e2e8f0; font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer; background:#0f172a; padding:5px 10px; border-radius:8px; border:1px solid #334155;">
                         <input type="checkbox" id="demoRulerToggle" checked onchange="renderPaperDemo()"> خطوط القص (7سم)
                     </label>
+                    <label style="color:#fde047; font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer; background:#0f172a; padding:5px 10px; border-radius:8px; border:1px solid #334155;" title="فعّلها عند الطباعة على ورق أبيض، وأوقفها عند الطباعة على ورق العروض الأصفر الجاهز">
+                        <input type="checkbox" id="demoBgToggle" checked onchange="renderPaperDemo()"> خلفية صفراء/حمراء
+                    </label>
+                    <label style="color:#cbd5e1; font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer; background:#0f172a; padding:5px 10px; border-radius:8px; border:1px solid #334155;" title="استبدال الأسود الصافي بلون أسود مركب (#141418)">
+                        <input type="checkbox" id="demoRichBlackToggle" onchange="renderPaperDemo()"> أسود مركّب
+                    </label>
                     <select id="demoZoomSelect" onchange="updatePaperDemoZoom()" style="background:#0f172a; color:#fbbf24; border:1px solid #475569; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold;">
                         <option value="0.58">🔍 58% (الصفحة كاملة)</option>
                         <option value="0.78">🔍 78% (متوسط)</option>
                         <option value="1">🔍 100% (الحجم الفعلي)</option>
                     </select>
+                    <button type="button" onclick="printPaperDemo()" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a; border:none; border-radius:8px; padding:6px 14px; font-size:12px; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                        🖨️ طباعة الديمو
+                    </button>
                     <button type="button" onclick="closePaperDemoModal()" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.5); color:#fca5a5; width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
                 </div>
             </div>
@@ -3164,17 +3173,22 @@ else if (/^\d+$/.test(sheetName)) {
                 items = [singleSample, multiSample, pctSample, multiSample, singleSample, multiSample];
             }
 
-            sheet.innerHTML = `
+            const showBg = document.getElementById('demoBgToggle') ? document.getElementById('demoBgToggle').checked : true;
+            const useRichBlack = document.getElementById('demoRichBlackToggle') ? document.getElementById('demoRichBlackToggle').checked : false;
+            const redBg = showBg ? '#ef1c24' : 'transparent';
+            const yellowBg = showBg ? '#ffdf00' : 'transparent';
+
+            let html = `
                 <!-- Top White Margin 2.7cm (27mm) -->
                 <div style="height:27mm; width:100%; background:#ffffff; position:relative;">
                     ${showCut ? `<div style="position:absolute;top:2mm;left:50%;transform:translateX(-50%);font-size:9pt;font-weight:bold;color:#475569;background:#f1f5f9;padding:1px 8px;border-radius:4px;">21 cm × 29.5 cm (3 أعمدة × 7 cm)</div>` : ''}
                 </div>
                 <!-- Top Red Header 3.8cm (38mm) -->
-                <div style="height:38mm; width:100%; background:#ef1c24; display:flex;">
-                    ${buildDemoRedHeader(showCut)}
+                <div style="height:38mm; width:100%; background:${redBg}; display:flex;">
+                    ${showBg ? buildDemoRedHeader(showCut) : ''}
                 </div>
                 <!-- Top Yellow Printable Area 8cm (80mm) - Bottom-up alignment (2mm margin) -->
-                <div style="height:80mm; width:100%; background:#ffdf00; display:flex; align-items:flex-end; padding-bottom:2mm; box-sizing:border-box;">
+                <div style="height:80mm; width:100%; background:${yellowBg}; display:flex; align-items:flex-end; padding-bottom:2mm; box-sizing:border-box;">
                     ${[0, 1, 2].map(i => buildDemoCardHTML(items[i], isArbahi, showCut, i === 2)).join('')}
                 </div>
                 <!-- Middle White Gap 0.5cm (5mm) -->
@@ -3182,16 +3196,78 @@ else if (/^\d+$/.test(sheetName)) {
                 <!-- Bottom White Margin 2.7cm (27mm) -->
                 <div style="height:27mm; width:100%; background:#ffffff;"></div>
                 <!-- Bottom Red Header 3.6cm (36mm) -->
-                <div style="height:36mm; width:100%; background:#ef1c24; display:flex;">
-                    ${buildDemoRedHeader(showCut)}
+                <div style="height:36mm; width:100%; background:${redBg}; display:flex;">
+                    ${showBg ? buildDemoRedHeader(showCut) : ''}
                 </div>
                 <!-- Bottom Yellow Printable Area 8.2cm (82mm) - Bottom-up alignment (2mm margin from page bottom) -->
-                <div style="height:82mm; width:100%; background:#ffdf00; display:flex; align-items:flex-end; padding-bottom:2mm; box-sizing:border-box;">
+                <div style="height:82mm; width:100%; background:${yellowBg}; display:flex; align-items:flex-end; padding-bottom:2mm; box-sizing:border-box;">
                     ${[3, 4, 5].map(i => buildDemoCardHTML(items[i], isArbahi, showCut, i === 5)).join('')}
                 </div>
             `;
+            if (useRichBlack) {
+                html = html.replace(/#000000|#111827|#000(?![0-9a-fA-F])/g, '#141418');
+            }
+            sheet.innerHTML = html;
+        }
+
+        function printPaperDemo() {
+            renderPaperDemo();
+            window.print();
         }
     </script>
+    <style>
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                width: 210mm !important;
+                height: 295mm !important;
+                overflow: hidden !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body > *:not(#paperDemoModal) { display: none !important; }
+            #paperDemoModal {
+                position: static !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 210mm !important;
+                height: 295mm !important;
+            }
+            #paperDemoModal > div {
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                width: 210mm !important;
+                max-width: none !important;
+                max-height: none !important;
+            }
+            #paperDemoModal > div > div:not(#paperDemoViewport) { display: none !important; }
+            #paperDemoViewport {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            #paperDemoZoomWrap {
+                transform: none !important;
+                width: 210mm !important;
+                height: 295mm !important;
+            }
+            #paperDemoSheet {
+                box-shadow: none !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
 
 </body>
 
