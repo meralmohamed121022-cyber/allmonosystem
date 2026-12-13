@@ -441,13 +441,13 @@
                 <table class="w-full text-sm text-left text-slate-500">
                     <thead class="text-xs text-slate-700 uppercase bg-slate-50">
                         <tr>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b">Action</th>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b">Sheet Name</th>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b text-center">أرباحي (Arbahi)</th>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b">Offer (Arabic)</th>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b">Offer (English)</th>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b">Codes</th>
-                            <th class="px-2 py-2 md:px-4 md:py-3 border-b">CSS Style</th>
+                            <th class="px-3 py-3 border-b whitespace-nowrap">Action</th>
+                            <th class="px-3 py-3 border-b whitespace-nowrap" style="min-width:160px;">Sheet Name</th>
+                            <th class="px-3 py-3 border-b text-center whitespace-nowrap">أرباحي (Arbahi)</th>
+                            <th class="px-3 py-3 border-b whitespace-nowrap" style="min-width:220px;">Offer (Arabic)</th>
+                            <th class="px-3 py-3 border-b whitespace-nowrap" style="min-width:250px;">Offer (English)</th>
+                            <th class="px-3 py-3 border-b whitespace-nowrap" style="min-width:150px;">Codes</th>
+                            <th class="px-3 py-3 border-b whitespace-nowrap" style="min-width:120px;">CSS Style</th>
                         </tr>
                     </thead>
                     <tbody id="previewBody" class="divide-y divide-slate-200 bg-white">
@@ -2431,9 +2431,12 @@ else if (/^\d+$/.test(sheetName)) {
                             <span class="text-[11px] font-bold ${isArbahiChecked ? 'text-cyan-400' : 'text-slate-400'} arbahi-badge-label">${isArbahiChecked ? '⭐ أرباحي' : 'عادي'}</span>
                         </label>
                     </td>
-                    <td class="px-2 py-2 md:px-4 md:py-4 font-bold text-white col-ar" dir="auto" contenteditable="true" style="outline: none; border-bottom: 1px dashed rgba(255,255,255,0.3);">${offer.offerTypeAR}</td>
-                    <td class="px-2 py-2 md:px-4 md:py-4 font-medium col-en" dir="ltr">
-                        <input list="offerTypesList" class="offer-en-input w-full bg-slate-900/40 border border-slate-600 rounded px-2 py-1 text-white text-xs md:text-sm focus:border-blue-400 focus:outline-none" value="${offer.offerType || ''}" placeholder="Select or type offer...">
+                    <td class="px-3 py-3 font-bold text-white col-ar" dir="auto" contenteditable="true" style="min-width:220px; outline:none; border-bottom:1px dashed rgba(255,255,255,0.3); line-height:1.5;">${offer.offerTypeAR}</td>
+                    <td class="px-3 py-3 font-medium col-en" dir="ltr" style="min-width:250px;">
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <input list="offerTypesList" class="offer-en-input flex-1 bg-slate-900/60 border border-slate-500 rounded-lg px-3 py-2 text-white text-sm focus:border-blue-400 focus:outline-none" style="min-width:190px;" value="${offer.offerType || ''}" placeholder="Select or type offer...">
+                            <button type="button" onclick="const inp=this.previousElementSibling; inp.value=''; inp.focus(); inp.dispatchEvent(new Event('input',{bubbles:true}));" title="مسح النص" style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.45);color:#fca5a5;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:bold;cursor:pointer;">✕</button>
+                        </div>
                     </td>
                     <td class="px-2 py-2 md:px-4 md:py-4 col-codes-container" data-codes="${offer.codes.join(' ')}">
                         <div class="flex flex-wrap gap-1 items-center">
