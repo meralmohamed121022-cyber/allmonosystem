@@ -1897,23 +1897,27 @@
                 <button class="btn-action btn-directory" onclick="scrollToStoreDirectory()" title="Browse & search pharmacies by category">
                     <span>🏪</span> Store Directory
                 </button>
-                <button class="btn-action btn-special-hdr" onclick="viewDeliveryAndBahrain()" title="View Delivery (E-) & Bahrain branches separated from main stats">
-                    <span>🚚</span> Delivery & Bahrain (<span id="hdrSpecialCount">0</span>)
-                </button>
                 <button class="btn-action btn-refresh" onclick="fetchData()">
                     <span>🔄</span> Refresh Data
                 </button>
                 <button class="btn-action btn-export" onclick="exportDataToCSV()">
                     <span>📥</span> Export CSV
                 </button>
-                <a href="index.html" class="btn-action btn-home">
-                    <span>←</span> Systems Menu
-                </a>
             </div>
         </header>
 
+        <!-- Quick Section Navigation Bar -->
+        <nav class="quick-nav-bar" aria-label="Quick Section Navigation" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 10px 14px; background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);">
+            <button type="button" onclick="scrollToDashSection('networkStatsSection')" class="category-pill" style="margin:0; font-size:12px;">🏥 Network & Stats</button>
+            <button type="button" onclick="scrollToDashSection('chartsMainSection')" class="category-pill" style="margin:0; font-size:12px;">🍩 Regions & Cities</button>
+            <button type="button" onclick="scrollToDashSection('trendSection')" class="category-pill" style="margin:0; font-size:12px;">📈 7-Day Trend</button>
+            <button type="button" onclick="scrollToDashSection('loginRecordsSection')" class="category-pill" style="margin:0; font-size:12px;">📋 Live Logins</button>
+            <button type="button" onclick="scrollToDashSection('storeDirectorySection')" class="category-pill" style="margin:0; font-size:12px;">🏪 Store Directory</button>
+            <button type="button" onclick="scrollToDashSection('customBranchesSection')" class="category-pill" style="margin:0; font-size:12px;">✍️ Manual Branches</button>
+        </nav>
+
         <!-- Full Al-Dawaa Network Overview Strip -->
-        <section class="network-overview-strip" aria-label="Al-Dawaa Network Breakdown">
+        <section class="network-overview-strip" id="networkStatsSection" aria-label="Al-Dawaa Network Breakdown">
             <div class="net-box">
                 <div>
                     <div class="net-box-lbl">🏥 Total Network</div>
@@ -1981,7 +1985,7 @@
         </section>
 
         <!-- Charts Main Row -->
-        <section class="charts-row-main">
+        <section class="charts-row-main" id="chartsMainSection">
             <!-- Regional Donut Chart -->
             <div class="card">
                 <div class="card-header-flex">
@@ -2054,7 +2058,7 @@
         </section>
 
         <!-- 7-Day Login Trend Chart -->
-        <section class="charts-row-secondary">
+        <section class="charts-row-secondary" id="trendSection">
             <div class="card">
                 <div class="card-header-flex">
                     <div>
@@ -2067,7 +2071,7 @@
         </section>
 
         <!-- Live Login Records Table Section -->
-        <section class="card" style="margin-bottom: 24px;">
+        <section class="card" id="loginRecordsSection" style="margin-bottom: 24px;">
             <div class="card-header-flex">
                 <div>
                     <div class="card-title">📋 Live Login Records</div>
@@ -2190,10 +2194,10 @@
         </section>
 
         <!-- Manage Custom Approved Branches Section -->
-        <section class="card" style="margin-bottom: 24px;">
+        <section class="card" id="customBranchesSection" style="margin-bottom: 24px;">
             <div class="card-header-flex">
                 <div>
-                    <div class="card-title">⚙️ Custom Approved Branches Management</div>
+                    <div class="card-title">⚙️ Custom Approved Branches Management <span id="manualBranchesCountBadge" style="font-size: 12px; background: rgba(16, 185, 129, 0.15); color: #059669; padding: 2px 10px; border-radius: 999px; margin-left: 6px;">0 Manual</span></div>
                     <div class="card-subtitle">Authorize and annotate special branches not yet in the official database</div>
                 </div>
             </div>
@@ -2203,8 +2207,36 @@
                 <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
                     <h3 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: #0f294a;">+ Add New Approved Branch</h3>
                     <div style="display: flex; flex-direction: column; gap: 10px;">
-                        <input type="text" id="newBranchInput" placeholder="Enter pharmacy number (e.g. 550 or P088)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(30, 41, 59, 0.7); color: white; font-size: 13.5px;">
-                        <input type="text" id="newBranchNotes" placeholder="Notes / location (e.g. Riyadh - King Fahd Rd)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(30, 41, 59, 0.7); color: white; font-size: 13.5px;">
+                        <input type="text" id="newBranchInput" placeholder="Enter pharmacy number (e.g. 550 or P088)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: #ffffff; color: #0f294a; font-size: 13.5px;">
+
+                        <!-- Region (List or Manual) -->
+                        <div>
+                            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">المنطقة (Region):</label>
+                            <select id="newBranchRegionSelect" onchange="onManualLocationSelectChange('region')" style="width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: #ffffff; color: #0f294a; font-size: 13px; font-weight: 600;">
+                                <option value="">-- اختر المنطقة (أو اكتب يدوياً) --</option>
+                            </select>
+                            <input type="text" id="newBranchRegionManual" placeholder="اكتب اسم المنطقة يدوياً..." style="display: none; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 10px; border-radius: 8px; border: 1.5px solid #3b82f6; background: #ffffff; color: #0f294a; font-size: 13px;">
+                        </div>
+
+                        <!-- Governorate (List or Manual) -->
+                        <div>
+                            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">المحافظة (Governorate):</label>
+                            <select id="newBranchGovSelect" onchange="onManualLocationSelectChange('gov')" style="width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: #ffffff; color: #0f294a; font-size: 13px; font-weight: 600;">
+                                <option value="">-- اختر المحافظة (أو اكتب يدوياً) --</option>
+                            </select>
+                            <input type="text" id="newBranchGovManual" placeholder="اكتب اسم المحافظة يدوياً..." style="display: none; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 10px; border-radius: 8px; border: 1.5px solid #3b82f6; background: #ffffff; color: #0f294a; font-size: 13px;">
+                        </div>
+
+                        <!-- City (List or Manual) -->
+                        <div>
+                            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">المدينة (City):</label>
+                            <select id="newBranchCitySelect" onchange="onManualLocationSelectChange('city')" style="width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: #ffffff; color: #0f294a; font-size: 13px; font-weight: 600;">
+                                <option value="">-- اختر المدينة (أو اكتب يدوياً) --</option>
+                            </select>
+                            <input type="text" id="newBranchCityManual" placeholder="اكتب اسم المدينة يدوياً..." style="display: none; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 10px; border-radius: 8px; border: 1.5px solid #3b82f6; background: #ffffff; color: #0f294a; font-size: 13px;">
+                        </div>
+
+                        <input type="text" id="newBranchNotes" placeholder="Additional notes / street (optional)..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: #ffffff; color: #0f294a; font-size: 13.5px;">
                         <button onclick="handleAddNewBranch()" style="margin-top: 4px; padding: 11px 16px; border-radius: 8px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: white; font-weight: 700; font-size: 13px; cursor: pointer;">
                             + Authorize Branch
                         </button>
@@ -2289,10 +2321,43 @@
                 </div>
             </div>
 
+            <!-- Inline Edit Location / Address Panel -->
+            <div id="modalEditLocationBox" style="display: none; background: #f8fafc; border: 1.5px solid #3b82f6; border-radius: 12px; padding: 12px 14px; margin-top: 12px; flex-direction: column; gap: 8px;">
+                <div style="font-size: 12.5px; font-weight: 800; color: #1d4ed8; margin-bottom: 2px;">✏️ Edit Pharmacy Location & Address</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div>
+                        <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Region (المنطقة)</label>
+                        <select id="modalEditRegionSelect" onchange="onModalLocationSelectChange('region')" style="width: 100%; box-sizing: border-box; padding: 7px 8px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 12px; font-weight: 600;"></select>
+                        <input type="text" id="modalEditRegionManual" placeholder="اكتب المنطقة يدوياً..." style="display: none; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 7px 9px; border-radius: 7px; border: 1.5px solid #3b82f6; background: #fff; color: #0f172a; font-size: 12px;">
+                    </div>
+                    <div>
+                        <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Governorate (المحافظة)</label>
+                        <select id="modalEditGovSelect" onchange="onModalLocationSelectChange('gov')" style="width: 100%; box-sizing: border-box; padding: 7px 8px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 12px; font-weight: 600;"></select>
+                        <input type="text" id="modalEditGovManual" placeholder="اكتب المحافظة يدوياً..." style="display: none; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 7px 9px; border-radius: 7px; border: 1.5px solid #3b82f6; background: #fff; color: #0f172a; font-size: 12px;">
+                    </div>
+                </div>
+                <div>
+                    <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">City (المدينة)</label>
+                    <select id="modalEditCitySelect" onchange="onModalLocationSelectChange('city')" style="width: 100%; box-sizing: border-box; padding: 7px 8px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 12px; font-weight: 600;"></select>
+                    <input type="text" id="modalEditCityManual" placeholder="اكتب المدينة يدوياً..." style="display: none; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 7px 9px; border-radius: 7px; border: 1.5px solid #3b82f6; background: #fff; color: #0f172a; font-size: 12px;">
+                </div>
+                <div>
+                    <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Detailed Address / Notes</label>
+                    <input type="text" id="modalEditAddressInput" placeholder="Street, district, or notes..." style="width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 12.5px;">
+                </div>
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 2px;">
+                    <button type="button" onclick="toggleBranchModalEdit(false)" style="padding: 6px 12px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer;">Cancel</button>
+                    <button type="button" onclick="saveBranchModalEdit()" style="padding: 6px 14px; border-radius: 7px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;">💾 Save Changes</button>
+                </div>
+            </div>
+
             <div class="modal-actions">
                 <a href="#" target="_blank" id="modalMapBtn" class="btn-modal-map">
                     <span>📍</span> Open in Google Maps ↗
                 </a>
+                <button type="button" class="btn-modal-copy" onclick="toggleBranchModalEdit()">
+                    ✏️ Edit Location
+                </button>
                 <button class="btn-modal-copy" onclick="copyBranchAddress()">
                     📋 Copy Address
                 </button>
@@ -2399,6 +2464,27 @@
         let directorySearchQuery = '';
         let directoryRenderLimit = 60;
 
+        function isTrulyManualPharmacy(cp) {
+            return Boolean(cp && !String(cp.notes || '').trim().startsWith('[Auto-Sync]'));
+        }
+
+        function parseCustomBranchLocation(notes) {
+            const raw = String(notes || '').trim();
+            let city = 'Custom Branch';
+            let region = inferRegionFromCityAndCoords(raw, null, null);
+            const parenMatch = raw.match(/\(([^)]+)\)/);
+            if (parenMatch && parenMatch[1]) {
+                const candidateReg = parenMatch[1].trim();
+                if (candidateReg) region = candidateReg;
+            }
+            const beforeParen = raw.split('(')[0].split('|')[0].replace(/^\[[^\]]+\]\s*/, '').trim();
+            if (beforeParen) {
+                const firstPart = beforeParen.split('-')[0].trim();
+                if (firstPart) city = firstPart;
+            }
+            return { city, region };
+        }
+
         // Branch Lookup with Fallback
         function getBranchDetails(pharmacyNumber) {
             if (!pharmacyNumber) return getDefaultUnknownBranch('—');
@@ -2415,27 +2501,42 @@
                     || null;
             }
 
+            const applyManualOverride = (branchObj) => {
+                const manualOverride = customAllowedPharmacies.find(
+                    b => normalizePharmacyNumber(b.pharmacy_number) === clean && isTrulyManualPharmacy(b)
+                );
+                if (!manualOverride) return branchObj;
+                const parsedLoc = parseCustomBranchLocation(manualOverride.notes);
+                return {
+                    ...branchObj,
+                    city: parsedLoc.city !== 'Custom Branch' ? parsedLoc.city : branchObj.city,
+                    region: parsedLoc.region || branchObj.region,
+                    address: manualOverride.notes || branchObj.address
+                };
+            };
+
             if (baseBranch) {
-                if (synced && synced.services && synced.services.length) {
-                    return { ...baseBranch, services: synced.services, displayName: synced.displayName || baseBranch.title };
-                }
-                return baseBranch;
+                const merged = (synced && synced.services && synced.services.length)
+                    ? { ...baseBranch, services: synced.services, displayName: synced.displayName || baseBranch.title }
+                    : baseBranch;
+                return applyManualOverride(merged);
             }
 
             // 2. Check in Synced Store Finder Directory (newly opened / live API branches)
             if (synced) {
-                return synced;
+                return applyManualOverride(synced);
             }
 
             // 3. Check in Custom Allowed Pharmacies
             const custom = customAllowedPharmacies.find(b => normalizePharmacyNumber(b.pharmacy_number) === clean);
             if (custom) {
+                const parsedLoc = parseCustomBranchLocation(custom.notes);
                 return {
                     num: clean,
                     clean_num: clean,
                     title: `Pharmacy #${clean} (Custom)`,
-                    city: 'Custom Branch',
-                    region: 'أخرى',
+                    city: parsedLoc.city,
+                    region: parsedLoc.region,
                     address: custom.notes || 'Manually added branch via admin portal',
                     hours: 'Not Specified',
                     phone: '—',
@@ -2480,24 +2581,137 @@
         }
 
         function renderCustomPharmaciesTable() {
+            const manualList = customAllowedPharmacies.filter(isTrulyManualPharmacy);
+            const autoList = customAllowedPharmacies.filter(cp => !isTrulyManualPharmacy(cp));
+            const countBadge = document.getElementById('manualBranchesCountBadge');
+            if (countBadge) countBadge.textContent = `${manualList.length} Manual • ${autoList.length} Auto-Sync`;
+
             const tbody = document.getElementById('custom-branches-body');
             if (!customAllowedPharmacies.length) {
                 tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 16px;">No custom branches registered.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = customAllowedPharmacies.map(item => `
+            const ordered = [...manualList, ...autoList];
+            tbody.innerHTML = ordered.map(item => {
+                const isMan = isTrulyManualPharmacy(item);
+                const tag = isMan
+                    ? `<span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;">✍️ يدوي</span>`
+                    : `<span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;">🛰️ Auto-Sync</span>`;
+                return `
                 <tr>
-                    <td style="font-family: monospace; font-weight: bold; color: #60a5fa;">#${item.pharmacy_number}</td>
+                    <td style="font-family: monospace; font-weight: bold; color: #60a5fa;">#${item.pharmacy_number} ${tag}</td>
                     <td>${item.notes || '<span style="color:var(--text-muted)">—</span>'}</td>
                     <td style="color: var(--text-secondary); font-size: 12px;">${new Date(item.added_at).toLocaleDateString()}</td>
-                    <td style="text-align: right;">
+                    <td style="text-align: right; white-space: nowrap;">
+                        <button onclick="openEditBranchModal('${item.pharmacy_number}')" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #3b82f6; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 600; margin-right: 4px;">
+                            ✏️ Edit
+                        </button>
                         <button onclick="deleteCustomBranch('${item.id}')" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 600;">
                             Delete
                         </button>
                     </td>
                 </tr>
-            `).join('');
+            `;
+            }).join('');
+        }
+
+        function getSelectedOrManualLocValue(kind) {
+            const sel = document.getElementById(
+                kind === 'region' ? 'newBranchRegionSelect' : (kind === 'gov' ? 'newBranchGovSelect' : 'newBranchCitySelect')
+            );
+            const man = document.getElementById(
+                kind === 'region' ? 'newBranchRegionManual' : (kind === 'gov' ? 'newBranchGovManual' : 'newBranchCityManual')
+            );
+            if (!sel) return '';
+            if (sel.value === '__MANUAL__') return man ? man.value.trim() : '';
+            return sel.value.trim();
+        }
+
+        function onManualLocationSelectChange(kind) {
+            const sel = document.getElementById(
+                kind === 'region' ? 'newBranchRegionSelect' : (kind === 'gov' ? 'newBranchGovSelect' : 'newBranchCitySelect')
+            );
+            const man = document.getElementById(
+                kind === 'region' ? 'newBranchRegionManual' : (kind === 'gov' ? 'newBranchGovManual' : 'newBranchCityManual')
+            );
+            if (sel && man) {
+                const isManual = (sel.value === '__MANUAL__');
+                man.style.display = isManual ? 'block' : 'none';
+                if (isManual) man.focus();
+            }
+            if (kind === 'region') {
+                populateManualLocationDropdowns(true);
+            }
+        }
+
+        function populateManualLocationDropdowns(keepRegionSelection = false, ids = {
+            reg: 'newBranchRegionSelect', gov: 'newBranchGovSelect', city: 'newBranchCitySelect'
+        }) {
+            const regSel = document.getElementById(ids.reg);
+            const govSel = document.getElementById(ids.gov);
+            const citySel = document.getElementById(ids.city);
+            if (!regSel || !govSel || !citySel) return;
+
+            const allSources = [];
+            if (window.AL_DAWAA_BRANCHES) allSources.push(...Object.values(window.AL_DAWAA_BRANCHES));
+            if (Array.isArray(syncedStoresList)) allSources.push(...syncedStoresList);
+
+            const regionsSet = new Set(['المنطقة الشرقية', 'المنطقة الوسطى', 'المنطقة الغربية', 'المنطقة الشمالية', 'المنطقة الجنوبية', 'مملكة البحرين', 'أخرى']);
+            const govsByRegion = {
+                'المنطقة الشرقية': ['الدمام', 'الخبر', 'الظهران', 'الأحساء', 'الجبيل', 'القطيف', 'حفر الباطن', 'الخفجي', 'بقيق', 'رأس تنورة', 'النعيرية'],
+                'المنطقة الوسطى': ['الرياض', 'الخرج', 'بريدة', 'عنيزة', 'الرس', 'المجمعة', 'الزلفي', 'الدوادمي', 'وادي الدواسر', 'شقراء', 'الأفلاج', 'حوطة بني تميم'],
+                'المنطقة الغربية': ['جدة', 'مكة المكرمة', 'المدينة المنورة', 'الطائف', 'ينبع', 'رابغ', 'القنفذة', 'الليث', 'العلا'],
+                'المنطقة الشمالية': ['تبوك', 'حائل', 'سكاكا', 'عرعر', 'القريات', 'طريف', 'رفحاء', 'دومة الجندل'],
+                'المنطقة الجنوبية': ['أبها', 'خميس مشيط', 'جازان', 'نجران', 'الباحة', 'بيشة', 'محايل عسير', 'صبيا', 'أبو عريش', 'شرورة'],
+                'مملكة البحرين': ['المنامة', 'المحرق', 'الرفاع'],
+                'أخرى': []
+            };
+            const citiesSet = new Set();
+            const govsSet = new Set();
+
+            const prevRegion = regSel.value;
+            const activeRegion = (keepRegionSelection && prevRegion && prevRegion !== '__MANUAL__') ? prevRegion : '';
+
+            allSources.forEach(b => {
+                if (!b) return;
+                const r = String(b.region || '').trim();
+                const g = String(b.governorate || b.province || '').trim();
+                const c = String(b.city || b.cityEn || '').trim();
+                if (r) regionsSet.add(r);
+                if (!activeRegion || r === activeRegion) {
+                    if (g) govsSet.add(g);
+                    if (c && c !== 'Unspecified' && c !== 'Custom Branch') citiesSet.add(c);
+                }
+            });
+
+            if (activeRegion && govsByRegion[activeRegion]) {
+                govsByRegion[activeRegion].forEach(g => govsSet.add(g));
+            } else {
+                Object.values(govsByRegion).flat().forEach(g => govsSet.add(g));
+            }
+
+            if (!keepRegionSelection) {
+                const sortedRegs = Array.from(regionsSet).filter(Boolean);
+                regSel.innerHTML = `<option value="">-- اختر المنطقة (أو اكتب يدوياً) --</option>`
+                    + sortedRegs.map(r => `<option value="${r.replace(/"/g, '&quot;')}">${r}</option>`).join('')
+                    + `<option value="__MANUAL__">✍️ كتابة يدوية (Custom)...</option>`;
+                if (prevRegion) regSel.value = prevRegion;
+            }
+
+            const prevGov = govSel.value;
+            const sortedGovs = Array.from(govsSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'ar'));
+            govSel.innerHTML = `<option value="">-- اختر المحافظة (أو اكتب يدوياً) --</option>`
+                + sortedGovs.map(g => `<option value="${g.replace(/"/g, '&quot;')}">${g}</option>`).join('')
+                + `<option value="__MANUAL__">✍️ كتابة يدوية (Custom)...</option>`;
+            if (prevGov && (prevGov === '__MANUAL__' || sortedGovs.includes(prevGov))) govSel.value = prevGov;
+
+            const prevCity = citySel.value;
+            const sortedCities = Array.from(citiesSet).filter(Boolean).sort((a, b) => a.localeCompare(b));
+            citySel.innerHTML = `<option value="">-- اختر المدينة (أو اكتب يدوياً) --</option>`
+                + sortedCities.map(c => `<option value="${c.replace(/"/g, '&quot;')}">${c}</option>`).join('')
+                + `<option value="__MANUAL__">✍️ كتابة يدوية (Custom)...</option>`;
+            if (prevCity && (prevCity === '__MANUAL__' || sortedCities.includes(prevCity))) citySel.value = prevCity;
         }
 
         async function handleAddNewBranch() {
@@ -2505,7 +2719,18 @@
             const notesInput = document.getElementById('newBranchNotes');
             const alertBox = document.getElementById('addBranchAlert');
             const pNum = numInput.value.trim();
-            let notes = notesInput.value.trim();
+            const selRegion = getSelectedOrManualLocValue('region');
+            const selGov = getSelectedOrManualLocValue('gov');
+            const selCity = getSelectedOrManualLocValue('city');
+            const extraNotes = notesInput.value.trim();
+
+            const locParts = [selCity, selGov].filter(Boolean).join(' - ');
+            let notes = '';
+            if (locParts || selRegion) {
+                notes = `${locParts || 'Custom'}${selRegion ? ' (' + selRegion + ')' : ''}${extraNotes ? ' | ' + extraNotes : ''}`;
+            } else {
+                notes = extraNotes;
+            }
 
             if (!pNum) {
                 alertBox.style.display = 'block';
@@ -2522,7 +2747,7 @@
                     const localMatch = syncedStoresMap[cleanNew];
                     if (localMatch) {
                         const cats = (localMatch.services || []).map(sv => sv.label).join(', ');
-                        notes = `[Auto-Sync] ${localMatch.city} - ${localMatch.address} (${localMatch.region})${cats ? ' | ' + cats : ''}`;
+                        notes = `[Manual] ${localMatch.city} - ${localMatch.address} (${localMatch.region})${cats ? ' | ' + cats : ''}`;
                     } else {
                         try {
                             const lookupResp = await fetch(`${AL_DAWAA_STORES_API}/${encodeURIComponent(cleanNew)}?fields=FULL&lang=en&curr=SAR`);
@@ -2532,7 +2757,7 @@
                                 syncedStoresMap[m.clean_num] = m;
                                 if (!syncedStoresList.some(x => x.clean_num === m.clean_num)) syncedStoresList.push(m);
                                 const cats = (m.services || []).map(sv => sv.label).join(', ');
-                                notes = `[Auto-Sync] ${m.city} - ${m.address} (${m.region})${cats ? ' | ' + cats : ''}`;
+                                notes = `[Manual] ${m.city} - ${m.address} (${m.region})${cats ? ' | ' + cats : ''}`;
                             }
                         } catch (e) { }
                     }
@@ -2555,6 +2780,14 @@
                     alertBox.innerText = `Branch #${pNum} added successfully!`;
                     numInput.value = '';
                     notesInput.value = '';
+                    ['newBranchRegionSelect', 'newBranchGovSelect', 'newBranchCitySelect'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.value = '';
+                    });
+                    ['newBranchRegionManual', 'newBranchGovManual', 'newBranchCityManual'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) { el.value = ''; el.style.display = 'none'; }
+                    });
                     await fetchCustomPharmacies();
                     recalculateRegionAndKingdomTotals();
                     const mainLogs = getMainLoginRecords();
@@ -2610,10 +2843,13 @@
 
             if (branch && branch.city !== 'Unspecified') {
                 resultBox.innerHTML = `
-                    <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); padding: 10px 14px; border-radius: 8px; width: 100%;">
-                        <div style="font-weight: 700; color: #34d399;">✓ Registered in Database</div>
-                        <div style="color: #ffffff; margin-top: 2px;">${branch.title} - ${branch.city} (${branch.region})</div>
-                        <div style="color: var(--text-secondary); font-size: 11.5px; margin-top: 3px;">${branch.address}</div>
+                    <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); padding: 10px 14px; border-radius: 8px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div>
+                            <div style="font-weight: 700; color: #34d399;">✓ Registered in Database</div>
+                            <div style="color: #0f294a; font-weight: 700; margin-top: 2px;">${branch.title} - ${branch.city} (${branch.region})</div>
+                            <div style="color: var(--text-secondary); font-size: 11.5px; margin-top: 3px;">${branch.address}</div>
+                        </div>
+                        <button type="button" onclick="openEditBranchModal('${branch.clean_num || clean}')" style="flex-shrink: 0; background: #2563eb; color: #fff; border: none; border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">✏️ Edit</button>
                     </div>
                 `;
             } else {
@@ -2656,6 +2892,7 @@
                 if (!response.ok) throw new Error('Failed to fetch data');
 
                 allLoginRecords = await response.json();
+                recalculateRegionAndKingdomTotals();
 
                 // Compute and render (excluding Delivery E- and Bahrain from main stats)
                 const mainLogs = getMainLoginRecords();
@@ -3397,7 +3634,140 @@
             const mapBtn = document.getElementById('modalMapBtn');
             mapBtn.href = branch.map_url;
 
+            const editBox = document.getElementById('modalEditLocationBox');
+            if (editBox) editBox.style.display = 'none';
+
             document.getElementById('branchModal').style.display = 'flex';
+        }
+
+        function openEditBranchModal(pNum) {
+            openBranchModal(pNum);
+            toggleBranchModalEdit(true);
+        }
+
+        function onModalLocationSelectChange(kind) {
+            const map = {
+                region: ['modalEditRegionSelect', 'modalEditRegionManual'],
+                gov: ['modalEditGovSelect', 'modalEditGovManual'],
+                city: ['modalEditCitySelect', 'modalEditCityManual']
+            };
+            const [selId, manId] = map[kind] || [];
+            const sel = document.getElementById(selId);
+            const man = document.getElementById(manId);
+            if (sel && man) {
+                const isManual = (sel.value === '__MANUAL__');
+                man.style.display = isManual ? 'block' : 'none';
+                if (isManual) man.focus();
+            }
+            if (kind === 'region') {
+                populateManualLocationDropdowns(true, {
+                    reg: 'modalEditRegionSelect', gov: 'modalEditGovSelect', city: 'modalEditCitySelect'
+                });
+            }
+        }
+
+        function setSelectOrManualValue(selId, manId, val) {
+            const sel = document.getElementById(selId);
+            const man = document.getElementById(manId);
+            if (!sel) return;
+            const cleanVal = String(val || '').trim();
+            if (!cleanVal) {
+                sel.value = '';
+                if (man) { man.value = ''; man.style.display = 'none'; }
+                return;
+            }
+            const hasOpt = Array.from(sel.options).some(o => o.value === cleanVal);
+            if (hasOpt) {
+                sel.value = cleanVal;
+                if (man) { man.value = ''; man.style.display = 'none'; }
+            } else {
+                sel.value = '__MANUAL__';
+                if (man) { man.value = cleanVal; man.style.display = 'block'; }
+            }
+        }
+
+        function getSelectOrManualValue(selId, manId) {
+            const sel = document.getElementById(selId);
+            const man = document.getElementById(manId);
+            if (!sel) return '';
+            if (sel.value === '__MANUAL__') return man ? man.value.trim() : '';
+            return sel.value.trim();
+        }
+
+        function toggleBranchModalEdit(forceShow) {
+            const box = document.getElementById('modalEditLocationBox');
+            if (!box || !activeModalBranch) return;
+            const show = (typeof forceShow === 'boolean') ? forceShow : (box.style.display === 'none' || !box.style.display);
+            box.style.display = show ? 'flex' : 'none';
+            if (show) {
+                const modalIds = { reg: 'modalEditRegionSelect', gov: 'modalEditGovSelect', city: 'modalEditCitySelect' };
+                populateManualLocationDropdowns(false, modalIds);
+                setSelectOrManualValue('modalEditRegionSelect', 'modalEditRegionManual', activeModalBranch.region || '');
+                populateManualLocationDropdowns(true, modalIds);
+                const cityVal = (activeModalBranch.city && activeModalBranch.city !== 'Unspecified' && activeModalBranch.city !== 'Custom Branch') ? activeModalBranch.city : '';
+                setSelectOrManualValue('modalEditCitySelect', 'modalEditCityManual', cityVal);
+                setSelectOrManualValue('modalEditGovSelect', 'modalEditGovManual', '');
+                document.getElementById('modalEditAddressInput').value = activeModalBranch.address || '';
+                setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
+            }
+        }
+
+        async function saveBranchModalEdit() {
+            if (!activeModalBranch) return;
+            const clean = normalizePharmacyNumber(activeModalBranch.clean_num || activeModalBranch.num);
+            const newRegion = getSelectOrManualValue('modalEditRegionSelect', 'modalEditRegionManual') || activeModalBranch.region || 'أخرى';
+            const newGov = getSelectOrManualValue('modalEditGovSelect', 'modalEditGovManual');
+            const newCity = getSelectOrManualValue('modalEditCitySelect', 'modalEditCityManual') || newGov || 'Custom Branch';
+            const newAddr = document.getElementById('modalEditAddressInput').value.trim();
+
+            const locParts = [newCity, newGov && newGov !== newCity ? newGov : ''].filter(Boolean).join(' - ');
+            const formattedNotes = `${locParts}${newRegion ? ' (' + newRegion + ')' : ''}${newAddr ? ' | ' + newAddr : ''}`;
+            const existingCustom = customAllowedPharmacies.find(cp => normalizePharmacyNumber(cp.pharmacy_number) === clean);
+
+            try {
+                let resp;
+                if (existingCustom) {
+                    resp = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies?id=eq.${existingCustom.id}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`,
+                            'Content-Type': 'application/json',
+                            'Prefer': 'return=minimal'
+                        },
+                        body: JSON.stringify({ notes: formattedNotes })
+                    });
+                } else {
+                    resp = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies`, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`,
+                            'Content-Type': 'application/json',
+                            'Prefer': 'return=minimal'
+                        },
+                        body: JSON.stringify({ pharmacy_number: clean, notes: formattedNotes })
+                    });
+                }
+                if (!resp.ok) throw new Error('Database update failed');
+
+                await fetchCustomPharmacies();
+                recalculateRegionAndKingdomTotals();
+                const mainLogs = getMainLoginRecords();
+                computeAnalytics(mainLogs);
+                renderDonutChart(mainLogs);
+                renderTopCitiesChart(mainLogs);
+                renderCityProgressBreakdown();
+                applyFiltersAndRenderTable();
+                renderStoreDirectory();
+                checkBranchLive();
+
+                openBranchModal(clean);
+                showDashToast(`Updated Branch #${clean} location & address ✅`, '✅', 3500);
+            } catch (err) {
+                console.error('Save branch edit error:', err);
+                showDashToast('❌ Failed to save branch changes', '⚠️', 4000);
+            }
         }
 
         function closeBranchModal() {
@@ -3509,6 +3879,7 @@
             { code: 'KIOSK', label: 'KIOSK', icon: '🖥️' },
             { code: 'InBody Service', label: 'InBody Service', icon: '⚖️' },
             { code: '__NEW_ONLY__', label: 'New / Custom', icon: '🆕' },
+            { code: '__MANUAL_ONLY__', label: 'Added Manually (يدوي)', icon: '✍️' },
             { code: '__SPECIAL_EXCLUDED__', label: 'Delivery (E-) & Bahrain', icon: '🚚' },
             { code: '__DELIVERY_ONLY__', label: 'Delivery Hubs (E-)', icon: '📦' },
             { code: '__BAHRAIN_ONLY__', label: 'Bahrain Branches', icon: '🇧🇭' }
@@ -3526,9 +3897,13 @@
             window._dashToastTimer = setTimeout(() => { el.style.display = 'none'; }, duration);
         }
 
-        function scrollToStoreDirectory() {
-            const sec = document.getElementById('storeDirectorySection');
+        function scrollToDashSection(sectionId) {
+            const sec = document.getElementById(sectionId);
             if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function scrollToStoreDirectory() {
+            scrollToDashSection('storeDirectorySection');
         }
 
         function inferRegionFromCityAndCoords(city, lat, lng) {
@@ -3599,12 +3974,32 @@
                 coords: coords || (existing ? existing.coords : ''),
                 map_url: map_url,
                 services: svcs,
-                isNewFromApi: !existing
+                isNewFromApi: !existing,
+                isClosedAllWeek: Boolean(s.openingHours?.weekDayOpeningList?.length > 0 && s.openingHours.weekDayOpeningList.every(d => d.closed))
             };
         }
 
+        const KNOWN_CLOSED_RETAIL_NUMS = new Set([
+            '50', '705', '994', '11', '166', '1097', '263', '643', '1118', '243',
+            '1129', '848', '1154', '268', '1260', '855', '1239', '1041', '398', '13',
+            '1071', '466', '438', '431', '144', '1137', '1330', '1186'
+        ]);
+
         function recalculateRegionAndKingdomTotals() {
             const seen = new Set();
+            const loggedInCleanNums = new Set(
+                (allLoginRecords || []).map(l => normalizePharmacyNumber(l.pharmacy_number)).filter(Boolean)
+            );
+            const closedBranchNums = new Set(KNOWN_CLOSED_RETAIL_NUMS);
+            (syncedStoresList || []).forEach(st => {
+                if (!st || !st.clean_num) return;
+                if (st.isClosedAllWeek === true) {
+                    closedBranchNums.add(st.clean_num);
+                } else if (st.isClosedAllWeek === false) {
+                    closedBranchNums.delete(st.clean_num);
+                }
+            });
+
             const regCounts = {
                 'المنطقة الشرقية': 0,
                 'المنطقة الوسطى': 0,
@@ -3618,10 +4013,18 @@
             const addBranch = (cleanNum, region, infoObj) => {
                 if (!cleanNum || seen.has(cleanNum)) return;
                 if (isExcludedSpecialBranch(cleanNum, infoObj || { region })) return;
+                const isSpecialLetterBranch = /^[mnv]/i.test(cleanNum);
+                // استبعاد الفروع المغلقة أو التي تبدأ بـ M / N / V من حسابات النسب ما لم يقم أحد بتسجيل الدخول بها
+                if ((closedBranchNums.has(cleanNum) || isSpecialLetterBranch) && !loggedInCleanNums.has(cleanNum)) {
+                    excludedForStatsSet.add(cleanNum);
+                    return;
+                }
+                excludedForStatsSet.delete(cleanNum);
                 seen.add(cleanNum);
                 const r = region || 'أخرى';
                 regCounts[r] = (regCounts[r] || 0) + 1;
             };
+            const excludedForStatsSet = new Set();
 
             // 1. Count offline AL_DAWAA_BRANCHES
             if (window.AL_DAWAA_BRANCHES) {
@@ -3672,7 +4075,7 @@
 
             const eCount = eSeen.size;
             const bhCount = bhSeen.size || 2;
-            const netTotal = TOTAL_KINGDOM_BRANCHES + eCount + bhCount;
+            const netTotal = TOTAL_KINGDOM_BRANCHES + excludedForStatsSet.size + eCount + bhCount;
 
             const elNetAll = document.getElementById('net-total-all');
             if (elNetAll) elNetAll.innerText = netTotal.toLocaleString();
@@ -3702,6 +4105,7 @@
                 if (st.clean_num) syncedStoresMap[st.clean_num] = st;
             });
             recalculateRegionAndKingdomTotals();
+            populateManualLocationDropdowns(true);
         }
 
         function loadSyncedStoresCache() {
@@ -3781,15 +4185,15 @@
                         }
                     });
                 }
-                // Also include manually added customAllowedPharmacies (e.g. 1334 if not yet published online)
+                // Also include manually added customAllowedPharmacies (even if not published on Al-Dawaa Store Finder)
                 customAllowedPharmacies.forEach(cp => {
                     const c = normalizePharmacyNumber(cp.pharmacy_number);
                     if (c && !seen.has(c)) {
                         seen.add(c);
-                        const inferred = inferRegionFromCityAndCoords(cp.notes || '', null, null);
+                        const parsedLoc = parseCustomBranchLocation(cp.notes);
                         merged.push({
                             num: c, clean_num: c, title: `Pharmacy #${c} (Custom)`,
-                            city: 'Custom Branch', region: inferred,
+                            city: parsedLoc.city, region: parsedLoc.region,
                             address: cp.notes || 'Manually added branch via admin portal',
                             hours: 'Not Specified', phone: '8002444444', coords: '',
                             map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('صيدلية الدواء ' + c)}`,
@@ -3810,9 +4214,10 @@
             customAllowedPharmacies.forEach(cp => {
                 const c = normalizePharmacyNumber(cp.pharmacy_number);
                 if (c && !map[c]) {
+                    const parsedLoc = parseCustomBranchLocation(cp.notes);
                     map[c] = {
                         num: c, clean_num: c, title: `Pharmacy #${c} (Custom)`,
-                        city: 'Custom Branch', region: 'أخرى',
+                        city: parsedLoc.city, region: parsedLoc.region,
                         address: cp.notes || 'Added via Custom Branches',
                         hours: 'Not Specified', phone: '8002444444', coords: '',
                         map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('صيدلية الدواء ' + c)}`,
@@ -3828,6 +4233,7 @@
             if (!bar) return;
 
             const customNums = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
+            const manualNums = new Set(customAllowedPharmacies.filter(isTrulyManualPharmacy).map(c => normalizePharmacyNumber(c.pharmacy_number)));
 
             const mainStores = stores.filter(s => !isExcludedSpecialBranch(s.clean_num, s));
             const specialStores = stores.filter(s => isExcludedSpecialBranch(s.clean_num, s));
@@ -3844,6 +4250,8 @@
                     count = specialStores.filter(s => isBahrainBranch(s.clean_num, s)).length;
                 } else if (cat.code === '__NEW_ONLY__') {
                     count = mainStores.filter(s => s.isNewFromApi || customNums.has(s.clean_num)).length;
+                } else if (cat.code === '__MANUAL_ONLY__') {
+                    count = stores.filter(s => manualNums.has(s.clean_num)).length;
                 } else {
                     count = mainStores.filter(s => (s.services || []).some(sv => sv.code === cat.code)).length;
                 }
@@ -3885,6 +4293,7 @@
             renderCategoryPills(allStores);
 
             const customNums = new Set(customAllowedPharmacies.map(c => normalizePharmacyNumber(c.pharmacy_number)));
+            const manualNums = new Set(customAllowedPharmacies.filter(isTrulyManualPharmacy).map(c => normalizePharmacyNumber(c.pharmacy_number)));
             const q = directorySearchQuery.trim().toLowerCase();
 
             const filtered = allStores.filter(s => {
@@ -3895,6 +4304,8 @@
                     if (!isDeliveryEBranch(s.clean_num)) return false;
                 } else if (activeDirectoryCategory === '__BAHRAIN_ONLY__') {
                     if (!isBahrainBranch(s.clean_num, s)) return false;
+                } else if (activeDirectoryCategory === '__MANUAL_ONLY__') {
+                    if (!manualNums.has(s.clean_num)) return false;
                 } else {
                     if (isSpec) return false;
                     if (activeDirectoryCategory === '__NEW_ONLY__') {
@@ -3922,12 +4333,14 @@
 
             const slice = filtered.slice(0, directoryRenderLimit);
             grid.innerHTML = slice.map(s => {
+                const isManual = manualNums.has(s.clean_num);
                 const isNew = s.isNewFromApi || customNums.has(s.clean_num);
                 const badges = (s.services || []).slice(0, 3).map(sv => {
                     const is247 = sv.code === 'Stores_24hours';
                     return `<span class="service-badge ${is247 ? 'is-247' : ''}">${sv.label}</span>`;
                 }).join('');
-                const newBadge = isNew ? `<span class="service-badge is-new">🆕 New</span>` : '';
+                const manualBadge = isManual ? `<span class="service-badge" style="background:#dcfce7;color:#166534;border-color:#86efac;">✍️ Manual</span>` : '';
+                const newBadge = (!isManual && isNew) ? `<span class="service-badge is-new">🆕 New</span>` : '';
                 return `
                     <div class="store-dir-card" onclick="openBranchModal('${s.clean_num}')">
                         <div class="store-dir-top">
@@ -3936,7 +4349,7 @@
                         </div>
                         <div class="store-dir-addr" title="${(s.address || '').replace(/"/g, '&quot;')}">${s.address || 'Al-Dawaa Pharmacy'}</div>
                         <div class="service-badges-wrap">
-                            ${newBadge}${badges || '<span class="service-badge">Standard</span>'}
+                            ${manualBadge}${newBadge}${badges || '<span class="service-badge">Standard</span>'}
                         </div>
                     </div>
                 `;
@@ -4031,32 +4444,8 @@
                     }
                 }
 
-                // Also enrich any manually added custom_pharmacies (e.g. 1516) that now exist in Store Finder API
+                // Preserve manual branches without overwriting them with [Auto-Sync]
                 let enrichedCount = 0;
-                const toEnrich = customAllowedPharmacies.filter(cp => {
-                    const c = normalizePharmacyNumber(cp.pharmacy_number);
-                    const apiMatch = mappedByNum[c];
-                    return apiMatch && !(cp.notes || '').startsWith('[Auto-Sync]');
-                });
-                for (const cp of toEnrich) {
-                    const c = normalizePharmacyNumber(cp.pharmacy_number);
-                    const m = mappedByNum[c];
-                    const cats = (m.services || []).map(sv => sv.label).join(', ');
-                    const newNotes = `[Auto-Sync] ${m.city} - ${m.address} (${m.region})${cats ? ' | ' + cats : ''}`;
-                    try {
-                        const patchResp = await fetch(`${SUPABASE_URL}/rest/v1/custom_pharmacies?id=eq.${cp.id}`, {
-                            method: 'PATCH',
-                            headers: {
-                                'apikey': SUPABASE_KEY,
-                                'Authorization': `Bearer ${SUPABASE_KEY}`,
-                                'Content-Type': 'application/json',
-                                'Prefer': 'return=minimal'
-                            },
-                            body: JSON.stringify({ notes: newNotes })
-                        });
-                        if (patchResp.ok) enrichedCount++;
-                    } catch (e) { }
-                }
 
                 if (addedCount > 0 || enrichedCount > 0) {
                     await fetchCustomPharmacies();
@@ -4100,6 +4489,7 @@
         document.addEventListener('DOMContentLoaded', async () => {
             loadSyncedStoresCache();
             await fetchData();
+            populateManualLocationDropdowns();
             renderStoreDirectory();
             checkAndRunWeeklyAutoSync();
         });
