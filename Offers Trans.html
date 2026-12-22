@@ -2640,17 +2640,54 @@ else if (/^\d+$/.test(sheetName)) {
                 scopeLabel.innerText = 'تخصيص تاريخ بداية ونهاية لأكواد معينة عبر كل العروض أو شيت محدد';
                 sheetWrap.classList.remove('hidden');
                 sheetSel.innerHTML = '<option value="">🌐 كل الشيتات (أي صف يحتوي على الأكواد)</option>';
-                const seenSheets = new Set();
-                document.querySelectorAll('#resultsBody tr').forEach(r => {
+                const allRows = Array.from(document.querySelectorAll('#previewBody tr'));
+                const checkedRows = allRows.filter(r => r.querySelector('.row-demo-select-cb')?.checked);
+                if (checkedRows.length > 0) {
+                    const selOpt = document.createElement('option');
+                    selOpt.value = '__SELECTED_ROWS__';
+                    selOpt.innerText = `☑️ الصفوف المحددة فقط (${checkedRows.length} صف)`;
+                    sheetSel.appendChild(selOpt);
+                }
+
+                const seenSheets = new Map();
+                const seenTypes = new Map();
+                allRows.forEach(r => {
                     const sName = (r.querySelector('.col-sheet-text') || r.querySelector('.col-sheet'))?.innerText.trim() || '';
-                    if (sName && !seenSheets.has(sName)) {
-                        seenSheets.add(sName);
+                    if (sName) seenSheets.set(sName, (seenSheets.get(sName) || 0) + 1);
+                    const arType = (r.querySelector('.col-ar')?.innerText || r.querySelector('.offer-en-input')?.value || '').trim();
+                    if (arType) seenTypes.set(arType, (seenTypes.get(arType) || 0) + 1);
+                });
+                if (seenSheets.size === 0 && Array.isArray(finalJsonData)) {
+                    finalJsonData.forEach(o => {
+                        const sName = String(o.sheetName || '').trim();
+                        if (sName) seenSheets.set(sName, (seenSheets.get(sName) || 0) + 1);
+                    });
+                }
+                if (seenSheets.size > 0) {
+                    const sg = document.createElement('optgroup');
+                    sg.label = 'حسب الشيت';
+                    Array.from(seenSheets.keys()).sort((a, b) => a.localeCompare(b)).forEach(sName => {
                         const opt = document.createElement('option');
                         opt.value = sName;
-                        opt.innerText = sName;
-                        sheetSel.appendChild(opt);
-                    }
-                });
+                        opt.innerText = `${sName} (${seenSheets.get(sName)} عرض)`;
+                        sg.appendChild(opt);
+                    });
+                    sheetSel.appendChild(sg);
+                }
+                if (seenTypes.size > 0) {
+                    const tg = document.createElement('optgroup');
+                    tg.label = 'حسب نوع العرض';
+                    Array.from(seenTypes.keys()).sort((a, b) => a.localeCompare(b)).forEach(arType => {
+                        const opt = document.createElement('option');
+                        opt.value = `__OFFER_TYPE__:${arType}`;
+                        opt.innerText = `${arType} (${seenTypes.get(arType)} صف)`;
+                        tg.appendChild(opt);
+                    });
+                    sheetSel.appendChild(tg);
+                }
+                if (checkedRows.length > 0) {
+                    sheetSel.value = '__SELECTED_ROWS__';
+                }
                 startIn.value = '';
                 endIn.value = '';
                 codesIn.value = '';
@@ -2712,9 +2749,17 @@ else if (/^\d+$/.test(sheetName)) {
                     return;
                 }
                 let updatedRows = 0;
-                document.querySelectorAll('#resultsBody tr').forEach(row => {
-                    const sName = (row.querySelector('.col-sheet-text') || row.querySelector('.col-sheet'))?.innerText.trim() || '';
-                    if (sheetFilter && sName !== sheetFilter) return;
+                document.querySelectorAll('#previewBody tr').forEach(row => {
+                    if (sheetFilter === '__SELECTED_ROWS__') {
+                        if (!row.querySelector('.row-demo-select-cb')?.checked) return;
+                    } else if (sheetFilter.startsWith('__OFFER_TYPE__:')) {
+                        const targetType = sheetFilter.slice('__OFFER_TYPE__:'.length);
+                        const arType = (row.querySelector('.col-ar')?.innerText || row.querySelector('.offer-en-input')?.value || '').trim();
+                        if (arType !== targetType) return;
+                    } else {
+                        const sName = (row.querySelector('.col-sheet-text') || row.querySelector('.col-sheet'))?.innerText.trim() || '';
+                        if (sheetFilter && sName !== sheetFilter) return;
+                    }
 
                     const rowCodesAttr = (row.getAttribute('data-codes') || '').split(/\s+/).filter(Boolean);
                     if (targetCodes.length === 0) {
@@ -2749,9 +2794,17 @@ else if (/^\d+$/.test(sheetName)) {
                 refreshRowDateButton(_activeDateTargetRow);
             } else {
                 const sheetFilter = document.getElementById('customDateSheetSelect').value.trim();
-                document.querySelectorAll('#resultsBody tr').forEach(row => {
-                    const sName = (row.querySelector('.col-sheet-text') || row.querySelector('.col-sheet'))?.innerText.trim() || '';
-                    if (sheetFilter && sName !== sheetFilter) return;
+                document.querySelectorAll('#previewBody tr').forEach(row => {
+                    if (sheetFilter === '__SELECTED_ROWS__') {
+                        if (!row.querySelector('.row-demo-select-cb')?.checked) return;
+                    } else if (sheetFilter.startsWith('__OFFER_TYPE__:')) {
+                        const targetType = sheetFilter.slice('__OFFER_TYPE__:'.length);
+                        const arType = (row.querySelector('.col-ar')?.innerText || row.querySelector('.offer-en-input')?.value || '').trim();
+                        if (arType !== targetType) return;
+                    } else {
+                        const sName = (row.querySelector('.col-sheet-text') || row.querySelector('.col-sheet'))?.innerText.trim() || '';
+                        if (sheetFilter && sName !== sheetFilter) return;
+                    }
                     row.setAttribute('data-start-date', '');
                     row.setAttribute('data-end-date', '');
                     row.setAttribute('data-custom-dates', '');
