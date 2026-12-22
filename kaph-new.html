@@ -394,6 +394,58 @@
             background: rgba(255, 107, 53, 0.92);
         }
 
+        .prev-poster {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d2137 0%, #163052 50%, #0a1628 100%);
+            cursor: pointer;
+            z-index: 3;
+            transition: opacity 0.3s ease;
+        }
+
+        .prev-poster img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .prev-poster-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: radial-gradient(circle, rgba(10, 22, 40, 0.25) 0%, rgba(7, 17, 33, 0.72) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .prev-play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 8px 26px rgba(255, 107, 53, 0.5);
+        }
+
+        .prev-play-btn i {
+            margin-right: -3px;
+        }
+
         /* Items List */
         .items-panel {
             margin-top: 22px;
@@ -808,6 +860,12 @@
             }
         }
 
+        function activatePreviewDrive(posterEl, driveId) {
+            const box = posterEl && posterEl.parentElement;
+            if (!box) return;
+            box.innerHTML = `<iframe src="https://drive.google.com/file/d/${driveId}/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+        }
+
         function renderPreview(item) {
             const titleEl = document.getElementById('prevTitle');
             const subEl = document.getElementById('prevSubtitle');
@@ -833,34 +891,20 @@
             }
 
             if (driveId) {
-                const directUrl = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
-                const altUrl = `https://drive.google.com/uc?export=download&id=${driveId}`;
+                const thumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1280`;
+                box.dataset.lastUrl = url;
                 box.innerHTML = `
-                    <video autoplay muted loop playsinline preload="auto">
-                        <source src="${directUrl}" type="video/mp4">
-                        <source src="${altUrl}" type="video/mp4">
-                    </video>
-                    <div class="sound-pill">
-                        <i class="fas fa-volume-mute"></i>
-                        <span>اضغط لتشغيل الصوت</span>
+                    <div class="prev-poster" onclick="activatePreviewDrive(this, '${driveId}')">
+                        <img src="${thumbUrl}" alt="${escapeHtml(item.title || '')}" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='https://lh3.googleusercontent.com/d/${driveId}=w1280';}else{this.style.display='none';}">
+                        <div class="prev-poster-overlay">
+                            <div class="prev-play-btn"><i class="fas fa-play"></i></div>
+                            <div class="sound-pill" style="position:static; font-size:12px;">
+                                <i class="fas fa-volume-up" style="color:var(--accent);"></i>
+                                <span>اضغط لتشغيل الفيديو بالصوت</span>
+                            </div>
+                        </div>
                     </div>
                 `;
-                const video = box.querySelector('video');
-                let loaded = false;
-                video.addEventListener('loadeddata', () => { loaded = true; }, { once: true });
-                const fallback = () => {
-                    if (box.dataset.lastUrl !== url) return;
-                    box.innerHTML = `
-                        <iframe src="https://drive.google.com/file/d/${driveId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
-                        <div class="sound-pill" style="pointer-events:none; font-size:11px;">
-                            <i class="fas fa-volume-up"></i>
-                            <span>اضغط على الفيديو لتشغيل الصوت والتحكم</span>
-                        </div>
-                    `;
-                };
-                box.dataset.lastUrl = url;
-                video.addEventListener('error', fallback, { once: true });
-                setTimeout(() => { if (!loaded && video.readyState === 0) fallback(); }, 4500);
                 return;
             }
 
