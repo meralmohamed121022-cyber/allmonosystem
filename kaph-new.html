@@ -10,7 +10,6 @@
             --bg-primary: #0a1628;
             --bg-secondary: #152540;
             --card-bg: rgba(255, 255, 255, 0.06);
-            --card-bg-strong: rgba(15, 31, 56, 0.85);
             --border-color: rgba(255, 255, 255, 0.14);
             --text-primary: #ffffff;
             --text-secondary: #b8c5d6;
@@ -19,27 +18,21 @@
             --success: #22c55e;
             --danger: #ef4444;
             --warning: #f59e0b;
+            --info: #38bdf8;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: radial-gradient(circle at top right, #1b3154 0%, var(--bg-primary) 55%);
             color: var(--text-primary);
             min-height: 100vh;
-            padding: 24px 16px 60px;
+            padding: 22px 16px 64px;
             line-height: 1.5;
         }
 
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1140px; margin: 0 auto; }
 
         /* Header */
         .page-header {
@@ -54,15 +47,11 @@
             border-radius: 20px;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+        .brand { display: flex; align-items: center; gap: 14px; }
 
         .brand-icon {
             width: 48px;
@@ -78,31 +67,63 @@
             flex-shrink: 0;
         }
 
-        .brand h1 {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: 0.2px;
-        }
-
-        .brand p {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
+        .brand h1 { font-size: 21px; font-weight: 800; }
+        .brand p { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
 
         .header-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            align-items: center;
+            gap: 9px;
         }
+
+        /* Sync Status Pill */
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: rgba(7, 17, 33, 0.6);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .sync-pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--warning);
+        }
+        .sync-pill.connected {
+            border-color: rgba(34, 197, 94, 0.45);
+            background: rgba(34, 197, 94, 0.14);
+            color: #bbf7d0;
+        }
+        .sync-pill.connected .dot { background: var(--success); }
+        .sync-pill.syncing {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(56, 189, 248, 0.14);
+            color: #bae6fd;
+        }
+        .sync-pill.syncing .dot { background: var(--info); animation: blink 0.9s infinite; }
+        .sync-pill.disconnected {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: rgba(245, 158, 11, 0.14);
+            color: #fde68a;
+        }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
         /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 10px 16px;
+            gap: 7px;
+            padding: 10px 15px;
             border-radius: 12px;
             border: 1px solid transparent;
             font-size: 13px;
@@ -112,69 +133,49 @@
             text-decoration: none;
             transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
         }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
+        .btn:active { transform: scale(0.97); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-primary {
             background: var(--accent);
             color: #fff;
             box-shadow: 0 6px 18px rgba(255, 107, 53, 0.3);
         }
-
-        .btn-primary:hover {
-            background: var(--accent-hover);
-        }
-
+        .btn-primary:hover { background: var(--accent-hover); }
         .btn-secondary {
             background: rgba(255, 255, 255, 0.08);
             color: var(--text-primary);
             border-color: var(--border-color);
         }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.14);
-        }
-
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
         .btn-success {
             background: rgba(34, 197, 94, 0.16);
             color: #86efac;
             border-color: rgba(34, 197, 94, 0.35);
         }
-
-        .btn-success:hover {
-            background: rgba(34, 197, 94, 0.26);
-        }
-
+        .btn-success:hover { background: rgba(34, 197, 94, 0.26); }
         .btn-danger {
-            background: rgba(239, 68, 68, 0.14);
+            background: rgba(239, 68, 68, 0.15);
             color: #fca5a5;
             border-color: rgba(239, 68, 68, 0.35);
         }
-
-        .btn-danger:hover {
-            background: rgba(239, 68, 68, 0.25);
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+        .btn-info {
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.35);
         }
+        .btn-info:hover { background: rgba(56, 189, 248, 0.24); }
+        .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
 
-        .btn-sm {
-            padding: 7px 11px;
-            font-size: 12px;
-            border-radius: 10px;
-        }
-
-        /* Layout Grid */
+        /* Grid */
         .main-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 1.08fr 0.92fr;
             gap: 20px;
             align-items: start;
         }
-
         @media (max-width: 900px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
+            .main-grid { grid-template-columns: 1fr; }
         }
 
         .panel {
@@ -189,6 +190,7 @@
 
         .panel-title {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
@@ -198,26 +200,20 @@
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border-color);
         }
-
-        .panel-title span.label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .panel-title span.label { display: inline-flex; align-items: center; gap: 8px; }
 
         /* Form */
-        .form-group {
-            margin-bottom: 14px;
-        }
-
+        .form-group { margin-bottom: 14px; }
         .form-group label {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 6px;
             color: #e2e8f0;
         }
-
         .form-control {
             width: 100%;
             padding: 11px 14px;
@@ -230,27 +226,25 @@
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-
         .form-control:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
         }
+        .form-control::placeholder { color: #7c8da6; }
 
-        .form-control::placeholder {
-            color: #7c8da6;
+        .input-with-upload {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
         }
+        .input-with-upload .form-control { flex: 1; min-width: 0; }
 
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
         }
-
-        @media (max-width: 520px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
+        @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
 
         .toggle-row {
             display: flex;
@@ -265,7 +259,6 @@
             font-weight: 700;
             user-select: none;
         }
-
         .toggle-row input[type="checkbox"] {
             width: 18px;
             height: 18px;
@@ -280,29 +273,36 @@
             margin-top: 16px;
         }
 
+        .upload-progress {
+            display: none;
+            margin-top: 6px;
+            font-size: 12px;
+            color: #7dd3fc;
+            font-weight: 700;
+            align-items: center;
+            gap: 6px;
+        }
+        .upload-progress.show { display: flex; }
+
         .hint-box {
             margin-top: 14px;
             padding: 12px 14px;
             border-radius: 12px;
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            color: #fde68a;
-            font-size: 12.5px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: #bae6fd;
+            font-size: 12.3px;
             line-height: 1.65;
         }
+        .hint-box strong { color: #fff; }
 
-        .hint-box strong {
-            color: #fff;
-        }
-
-        /* Live Preview Card (mirrors index.html) */
+        /* Preview */
         .preview-card {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             overflow: hidden;
         }
-
         .preview-head {
             padding: 13px 16px;
             display: flex;
@@ -312,17 +312,8 @@
             border-bottom: 1px solid var(--border-color);
             background: linear-gradient(135deg, rgba(255, 107, 53, 0.14), rgba(255, 255, 255, 0.02));
         }
-
-        .preview-head h3 {
-            font-size: 16px;
-            font-weight: 800;
-        }
-
-        .preview-head p {
-            font-size: 12.5px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
+        .preview-head h3 { font-size: 16px; font-weight: 800; }
+        .preview-head p { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
 
         .badge-new {
             display: inline-flex;
@@ -349,7 +340,6 @@
             overflow: hidden;
             cursor: pointer;
         }
-
         .preview-media video,
         .preview-media iframe,
         .preview-media img {
@@ -360,10 +350,7 @@
             border: 0;
             object-fit: contain;
         }
-
-        .preview-media img {
-            object-fit: cover;
-        }
+        .preview-media img { object-fit: cover; }
 
         .preview-empty {
             color: var(--text-secondary);
@@ -389,10 +376,7 @@
             font-weight: 700;
             cursor: pointer;
         }
-
-        .sound-pill.unmuted {
-            background: rgba(255, 107, 53, 0.92);
-        }
+        .sound-pill.unmuted { background: rgba(255, 107, 53, 0.92); }
 
         .prev-poster {
             position: absolute;
@@ -404,9 +388,7 @@
             background: linear-gradient(135deg, #0d2137 0%, #163052 50%, #0a1628 100%);
             cursor: pointer;
             z-index: 3;
-            transition: opacity 0.3s ease;
         }
-
         .prev-poster img {
             position: absolute;
             inset: 0;
@@ -415,7 +397,6 @@
             object-fit: cover;
             z-index: 1;
         }
-
         .prev-poster-overlay {
             position: absolute;
             inset: 0;
@@ -427,7 +408,6 @@
             justify-content: center;
             gap: 10px;
         }
-
         .prev-play-btn {
             width: 60px;
             height: 60px;
@@ -441,21 +421,11 @@
             font-size: 20px;
             box-shadow: 0 8px 26px rgba(255, 107, 53, 0.5);
         }
-
-        .prev-play-btn i {
-            margin-right: -3px;
-        }
+        .prev-play-btn i { margin-right: -3px; }
 
         /* Items List */
-        .items-panel {
-            margin-top: 22px;
-        }
-
-        .items-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .items-panel { margin-top: 22px; }
+        .items-list { display: flex; flex-direction: column; gap: 12px; }
 
         .item-row {
             display: flex;
@@ -465,57 +435,49 @@
             gap: 14px;
             padding: 14px 16px;
             border-radius: 16px;
-            background: rgba(7, 17, 33, 0.55);
+            background: rgba(7, 17, 33, 0.58);
             border: 1px solid var(--border-color);
         }
-
-        .item-row.inactive {
-            opacity: 0.6;
-        }
+        .item-row.inactive { opacity: 0.58; }
 
         .item-info {
             display: flex;
             align-items: center;
             gap: 12px;
-            min-width: 220px;
+            min-width: 240px;
             flex: 1;
         }
 
-        .item-type-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+        .item-thumb {
+            width: 72px;
+            height: 46px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(255, 107, 53, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 17px;
             flex-shrink: 0;
-            background: rgba(255, 107, 53, 0.16);
+            position: relative;
             color: var(--accent);
-            border: 1px solid rgba(255, 107, 53, 0.3);
+            font-size: 18px;
+        }
+        .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .item-thumb .mini-type {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: rgba(10, 22, 40, 0.85);
+            color: #fff;
+            border-radius: 5px;
+            font-size: 9px;
+            padding: 1px 4px;
         }
 
-        .item-type-icon.image {
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            border-color: rgba(56, 189, 248, 0.3);
-        }
-
-        .item-meta {
-            min-width: 0;
-        }
-
-        .item-meta h4 {
-            font-size: 15px;
-            font-weight: 800;
-            margin-bottom: 2px;
-        }
-
-        .item-meta .sub {
-            font-size: 12.5px;
-            color: var(--text-secondary);
-        }
-
+        .item-meta { min-width: 0; flex: 1; }
+        .item-meta h4 { font-size: 15px; font-weight: 800; margin-bottom: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .item-meta .sub { font-size: 12.5px; color: var(--text-secondary); }
         .item-meta .url {
             font-size: 11.5px;
             color: #7ea6d6;
@@ -532,43 +494,42 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
         }
 
         .status-chip {
             font-size: 11px;
             font-weight: 700;
-            padding: 3px 9px;
+            padding: 2px 9px;
             border-radius: 999px;
-            margin-right: 6px;
         }
+        .status-chip.on { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+        .status-chip.off { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
 
-        .status-chip.on {
-            background: rgba(34, 197, 94, 0.16);
-            color: #86efac;
-        }
-
-        .status-chip.off {
-            background: rgba(148, 163, 184, 0.16);
-            color: #cbd5e1;
-        }
-
-        /* Export Bar */
-        .export-bar {
-            margin-top: 18px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-wrap: wrap;
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 10, 20, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
         }
-
-        .export-note {
-            font-size: 12.5px;
-            color: var(--text-secondary);
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            width: 100%;
+            max-width: 480px;
+            background: #10213b;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
+        .modal-card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+        .modal-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.6; }
 
         .toast {
             position: fixed;
@@ -586,13 +547,11 @@
             opacity: 0;
             pointer-events: none;
             transition: all 0.25s ease;
-            z-index: 999;
+            z-index: 1200;
+            text-align: center;
+            max-width: 92vw;
         }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
@@ -602,15 +561,19 @@
                 <div class="brand-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
                 <div>
                     <h1>كاف نيو — إدارة «إيه الجديد؟»</h1>
-                    <p>ارفع رابط فيديو (Google Drive أو MP4 مباشر) أو صورة وحدد العنوان ليظهر فوراً في الصفحة الرئيسية</p>
+                    <p>أي تعديل أو حذف أو رفع صورة بيتحفظ تلقائياً على GitHub ويسمّع مباشرة في MONO SYSTEM</p>
                 </div>
             </div>
             <div class="header-actions">
-                <a class="btn btn-secondary" href="https://monosystem.monopharma.online/" target="_blank">
-                    <i class="fas fa-home"></i> فتح الرئيسية
+                <button type="button" class="sync-pill disconnected" id="syncStatusBtn" onclick="openTokenModal()">
+                    <span class="dot"></span>
+                    <span id="syncStatusText">اربط GitHub للحفظ التلقائي</span>
+                </button>
+                <a class="btn btn-secondary btn-sm" href="https://monosystem.monopharma.online/" target="_blank" id="openMainLink">
+                    <i class="fas fa-external-link-alt"></i> فتح الرئيسية
                 </a>
-                <button type="button" class="btn btn-primary" onclick="openPreview()">
-                    <i class="fas fa-eye"></i> معاينة التعديلات في الرئيسية
+                <button type="button" class="btn btn-primary btn-sm" onclick="openPreview()">
+                    <i class="fas fa-eye"></i> معاينة فورية
                 </button>
             </div>
         </header>
@@ -641,7 +604,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="itemType">نوع المحتوى</label>
-                            <select id="itemType" class="form-control" onchange="updateLivePreview()">
+                            <select id="itemType" class="form-control" onchange="onTypeChange(); updateLivePreview();">
                                 <option value="video">فيديو (Video)</option>
                                 <option value="image">صورة (Image)</option>
                             </select>
@@ -657,13 +620,40 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="itemUrl">الرابط (Google Drive أو رابط مباشر للفيديو / الصورة)</label>
-                        <input type="url" id="itemUrl" class="form-control" dir="ltr" placeholder="https://drive.google.com/file/d/.../view?usp=drivesdk" required oninput="autoDetectType(); updateLivePreview();">
+                        <label for="itemUrl">
+                            <span id="urlLabel">رابط الفيديو (Google Drive أو MP4 مباشر)</span>
+                        </label>
+                        <div class="input-with-upload">
+                            <input type="url" id="itemUrl" class="form-control" dir="ltr" placeholder="https://drive.google.com/file/d/.../view?usp=drivesdk" required oninput="autoDetectType(); updateLivePreview();">
+                            <button type="button" class="btn btn-info btn-sm" id="uploadMainImgBtn" style="display:none; white-space:nowrap;" onclick="document.getElementById('mainImgFileInput').click()">
+                                <i class="fas fa-upload"></i> رفع صورة
+                            </button>
+                            <input type="file" id="mainImgFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'main')">
+                        </div>
+                        <div class="upload-progress" id="mainUploadProgress">
+                            <i class="fas fa-spinner fa-spin"></i> جاري ضغط ورفع الصورة إلى GitHub...
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="posterGroup">
+                        <label for="itemPoster">
+                            <span>صورة الغلاف (Poster) — اختياري، تُرفع مباشرة بدون Google Drive</span>
+                        </label>
+                        <div class="input-with-upload">
+                            <input type="url" id="itemPoster" class="form-control" dir="ltr" placeholder="اتركه فارغاً لاستخدام غلاف Google Drive أو ارفع صورة" oninput="updateLivePreview()">
+                            <button type="button" class="btn btn-info btn-sm" style="white-space:nowrap;" onclick="document.getElementById('posterImgFileInput').click()">
+                                <i class="fas fa-image"></i> رفع غلاف
+                            </button>
+                            <input type="file" id="posterImgFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'poster')">
+                        </div>
+                        <div class="upload-progress" id="posterUploadProgress">
+                            <i class="fas fa-spinner fa-spin"></i> جاري ضغط ورفع صورة الغلاف إلى GitHub...
+                        </div>
                     </div>
 
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary" id="submitBtn">
-                            <i class="fas fa-save"></i> حفظ وإضافة للقائمة
+                            <i class="fas fa-cloud-arrow-up"></i> حفظ ونشر تلقائياً
                         </button>
                         <button type="button" class="btn btn-secondary" onclick="resetForm()">
                             <i class="fas fa-rotate-left"></i> مسح الحقول
@@ -672,10 +662,8 @@
                 </form>
 
                 <div class="hint-box">
-                    <strong><i class="fas fa-circle-info"></i> ملاحظات مهمة لفيديو Google Drive:</strong><br>
-                    1. تأكد أن صلاحية الملف على Drive مضبوطة على <strong>«أي شخص لديه الرابط» (Anyone with the link)</strong>.<br>
-                    2. الموقع يحاول تشغيل الفيديو تلقائياً <strong>بدون صوت</strong> وعند الضغط عليه <strong>يشتغل الصوت مباشرة</strong>. ولو Google Drive منع البث المباشر، بيتحوّل تلقائياً لمشغّل Drive الرسمي عشان يشتغل مضمون عند الكل.<br>
-                    3. بعد ما تخلص تعديلاتك هنا، اضغط <strong>«تحميل whats-new.json»</strong> واستبدله في GitHub عشان التحديث يظهر لكل الصيدليات.
+                    <strong><i class="fas fa-bolt"></i> نشر تلقائي مباشر:</strong><br>
+                    بمجرد ربط <strong>GitHub Token</strong> مرة واحدة (نفس التوكن اللي في <code>allmonosystem</code>)، أي إضافة أو تعديل أو حذف أو رفع صورة هنا بيترفع تلقائياً على ريبو <code>kaph</code> ويظهر في <strong>MONO SYSTEM</strong> خلال ثواني بدون أي تحميل أو رفع يدوي!
                 </div>
             </section>
 
@@ -695,7 +683,7 @@
                         <span class="badge-new">جديد</span>
                     </div>
                     <div class="preview-media" id="prevMediaBox" onclick="togglePreviewSound(this)">
-                        <div class="preview-empty">أضف رابط فيديو أو صورة لعرض المعاينة</div>
+                        <div class="preview-empty">أضف رابط فيديو أو ارفع صورة لعرض المعاينة</div>
                     </div>
                 </div>
             </section>
@@ -704,35 +692,60 @@
         <!-- Current Items List -->
         <section class="panel items-panel">
             <div class="panel-title">
-                <span class="label"><i class="fas fa-list-ul" style="color: var(--accent);"></i> العناصر الحالية (<span id="itemsCount">0</span>)</span>
+                <span class="label"><i class="fas fa-list-ul" style="color: var(--accent);"></i> العناصر المنشورة والتحكم الكامل (<span id="itemsCount">0</span>)</span>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="reloadPublished()">
-                        <i class="fas fa-cloud-arrow-down"></i> استرجاع المنشور
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="reloadPublished(false)">
+                        <i class="fas fa-rotate"></i> تحديث من GitHub
                     </button>
-                    <button type="button" class="btn btn-success btn-sm" onclick="copyJson()">
-                        <i class="fas fa-copy"></i> نسخ JSON
+                    <button type="button" class="btn btn-success btn-sm" onclick="forcePushNow()">
+                        <i class="fas fa-cloud-arrow-up"></i> نشر الكل الآن
                     </button>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="downloadJson()">
-                        <i class="fas fa-download"></i> تحميل whats-new.json
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="downloadJson()">
+                        <i class="fas fa-download"></i> نسخة احتياطية JSON
                     </button>
                 </div>
             </div>
 
             <div class="items-list" id="itemsList"></div>
-
-            <div class="export-bar">
-                <div class="export-note">
-                    <i class="fas fa-shield-check" style="color: var(--success);"></i>
-                    التعديلات بتتحفظ مؤقتاً في متصفحك للمعاينة الفورية، وللنشر العام استبدل ملف <code>whats-new.json</code> في المستودع.
-                </div>
-            </div>
         </section>
+    </div>
+
+    <!-- GitHub Token Modal -->
+    <div class="modal-backdrop" id="tokenModal" onclick="if(event.target===this) closeTokenModal()">
+        <div class="modal-card">
+            <h2><i class="fab fa-github" style="color: var(--accent);"></i> ربط الحفظ التلقائي مع GitHub</h2>
+            <p>
+                أدخل GitHub Personal Access Token بصلاحية <code>repo</code> (يتحفظ داخل متصفحك فقط، وبنفس مفتاح <code>allmonosystem</code>).
+                بعد الربط، أي تعديل أو حذف أو رفع صورة هيتنشر تلقائياً على <strong>kaph / whats-new.json</strong>!
+            </p>
+            <div class="form-group">
+                <label for="tokenInput">GitHub Token</label>
+                <input type="password" id="tokenInput" class="form-control" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+            </div>
+            <div class="form-actions" style="justify-content: space-between;">
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="saveToken()">
+                        <i class="fas fa-check"></i> حفظ والربط
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="closeTokenModal()">إلغاء</button>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="clearToken()">
+                    <i class="fas fa-unlink"></i> فصل
+                </button>
+            </div>
+        </div>
     </div>
 
     <div class="toast" id="toast"></div>
 
     <script>
         const STORAGE_KEY = 'kaph_whats_new_items';
+        const TOKEN_KEY = 'mono_github_token';
+        const KAPH_REPO = 'meralmohamed121022-cyber/kaph';
+        const KAPH_BRANCH = 'main';
+        const DATA_PATH = 'whats-new.json';
+        const LIVE_SITE_BASE = 'https://monosystem.monopharma.online';
+
         const DEFAULT_ITEMS = [
             {
                 id: 'whats_new_1',
@@ -740,19 +753,72 @@
                 subtitle: 'شرح سريع للميزة الجديدة',
                 type: 'video',
                 url: 'https://drive.google.com/file/d/1FcfHDzNjUgceHh17uzhRuua49TO_FJc3/view?usp=drivesdk',
+                poster: '',
                 active: true,
                 createdAt: '2026-12-22T05:52:00Z'
             }
         ];
 
         let items = [];
+        let isSyncing = false;
+
+        function getToken() {
+            return (localStorage.getItem(TOKEN_KEY) || '').trim();
+        }
+
+        function setSyncState(state, text) {
+            const btn = document.getElementById('syncStatusBtn');
+            const label = document.getElementById('syncStatusText');
+            if (!btn || !label) return;
+            btn.classList.remove('connected', 'syncing', 'disconnected');
+            btn.classList.add(state);
+            label.textContent = text;
+        }
+
+        function refreshTokenUI() {
+            if (isSyncing) return;
+            if (getToken()) {
+                setSyncState('connected', 'متصل بـ GitHub — حفظ تلقائي');
+            } else {
+                setSyncState('disconnected', 'اربط GitHub للحفظ التلقائي');
+            }
+        }
+
+        function openTokenModal() {
+            document.getElementById('tokenInput').value = getToken();
+            document.getElementById('tokenModal').classList.add('open');
+        }
+
+        function closeTokenModal() {
+            document.getElementById('tokenModal').classList.remove('open');
+        }
+
+        function saveToken() {
+            const val = document.getElementById('tokenInput').value.trim();
+            if (!val) {
+                showToast('من فضلك أدخل التوكن أولاً');
+                return;
+            }
+            localStorage.setItem(TOKEN_KEY, val);
+            closeTokenModal();
+            refreshTokenUI();
+            showToast('تم حفظ GitHub Token — جاري المزامنة...');
+            reloadPublished(false);
+        }
+
+        function clearToken() {
+            localStorage.removeItem(TOKEN_KEY);
+            closeTokenModal();
+            refreshTokenUI();
+            showToast('تم فصل الربط مع GitHub');
+        }
 
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+            window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
         }
 
         function escapeHtml(str) {
@@ -779,12 +845,26 @@
             return '';
         }
 
+        function onTypeChange() {
+            const isImg = document.getElementById('itemType').value === 'image';
+            document.getElementById('uploadMainImgBtn').style.display = isImg ? 'inline-flex' : 'none';
+            document.getElementById('posterGroup').style.display = isImg ? 'none' : 'block';
+            document.getElementById('urlLabel').textContent = isImg
+                ? 'رابط الصورة أو ارفعها مباشرة من جهازك'
+                : 'رابط الفيديو (Google Drive أو MP4 مباشر)';
+            document.getElementById('itemUrl').placeholder = isImg
+                ? 'https://... أو اضغط زر «رفع صورة»'
+                : 'https://drive.google.com/file/d/.../view?usp=drivesdk';
+        }
+
         function autoDetectType() {
             const url = document.getElementById('itemUrl').value.trim();
             if (/\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(url)) {
                 document.getElementById('itemType').value = 'image';
+                onTypeChange();
             } else if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || extractGoogleDriveId(url)) {
                 document.getElementById('itemType').value = 'video';
+                onTypeChange();
             }
         }
 
@@ -792,10 +872,231 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
         }
 
+        // Convert UTF-8 string to Base64 safely
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        function base64ToUtf8(b64) {
+            return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+        }
+
+        // Auto-push whats-new.json directly to GitHub (kaph repo)
+        async function pushItemsToGitHub(commitMsg) {
+            const token = getToken();
+            if (!token) {
+                refreshTokenUI();
+                showToast('تم الحفظ محلياً — اربط GitHub للنشر التلقائي المباشر');
+                return false;
+            }
+
+            isSyncing = true;
+            setSyncState('syncing', 'جاري النشر على GitHub...');
+            const apiUrl = `https://api.github.com/repos/${KAPH_REPO}/contents/${DATA_PATH}`;
+
+            try {
+                let sha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${KAPH_BRANCH}&t=${Date.now()}`, {
+                    headers: { 'Authorization': `token ${token}` }
+                });
+                if (getRes.ok) {
+                    const meta = await getRes.json();
+                    sha = meta.sha;
+                } else if (getRes.status === 401) {
+                    isSyncing = false;
+                    setSyncState('disconnected', 'التوكن غير صالح — اضغط للتحديث');
+                    showToast('GitHub Token غير صالح أو منتهي الصلاحية');
+                    return false;
+                }
+
+                const jsonStr = JSON.stringify(items, null, 2);
+                const body = {
+                    message: commitMsg || 'Update whats-new.json from kaph-new dashboard',
+                    content: utf8ToBase64(jsonStr),
+                    branch: KAPH_BRANCH
+                };
+                if (sha) body.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                isSyncing = false;
+                if (putRes.ok) {
+                    setSyncState('connected', 'تم النشر تلقائياً على السيستم ✓');
+                    setTimeout(refreshTokenUI, 3500);
+                    showToast('✅ تم النشر تلقائياً! سيظهر في MONO SYSTEM خلال ثوانٍ');
+                    return true;
+                } else {
+                    const errData = await putRes.json().catch(() => ({}));
+                    refreshTokenUI();
+                    showToast('تعذّر النشر على GitHub: ' + (errData.message || putRes.status));
+                    return false;
+                }
+            } catch (err) {
+                isSyncing = false;
+                refreshTokenUI();
+                showToast('خطأ في الاتصال بـ GitHub');
+                return false;
+            }
+        }
+
+        async function forcePushNow() {
+            if (!getToken()) {
+                openTokenModal();
+                return;
+            }
+            await pushItemsToGitHub('Publish whats-new.json from kaph-new');
+        }
+
+        // Compress image to lightweight JPEG Base64 using Canvas
+        function compressImageToBase64(file, maxWidth = 1280, quality = 0.84) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('read_error'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('img_error'));
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve(dataUrl.split(',')[1]);
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Direct image upload to GitHub repo (meralmohamed121022-cyber/kaph/uploads/whats-new/)
+        async function handleImageUpload(inputEl, target) {
+            const file = inputEl.files && inputEl.files[0];
+            inputEl.value = '';
+            if (!file) return;
+
+            const token = getToken();
+            if (!token) {
+                showToast('اربط GitHub Token أولاً لرفع الصور مباشرة');
+                openTokenModal();
+                return;
+            }
+
+            const progId = target === 'poster' ? 'posterUploadProgress' : 'mainUploadProgress';
+            const progEl = document.getElementById(progId);
+            progEl.classList.add('show');
+
+            try {
+                const b64 = await compressImageToBase64(file, 1280, 0.84);
+                const filename = `${target}-${Date.now()}.jpg`;
+                const filePath = `uploads/whats-new/${filename}`;
+                const apiUrl = `https://api.github.com/repos/${KAPH_REPO}/contents/${filePath}`;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Upload ${filename} from kaph-new`,
+                        content: b64,
+                        branch: KAPH_BRANCH
+                    })
+                });
+
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || putRes.status);
+                }
+
+                const rawUrl = `https://raw.githubusercontent.com/${KAPH_REPO}/${KAPH_BRANCH}/${filePath}`;
+                if (target === 'poster') {
+                    document.getElementById('itemPoster').value = rawUrl;
+                } else {
+                    document.getElementById('itemUrl').value = rawUrl;
+                    document.getElementById('itemType').value = 'image';
+                    onTypeChange();
+                }
+
+                updateLivePreview();
+                showToast('✅ تم رفع الصورة مباشرة إلى GitHub! اضغط «حفظ ونشر تلقائياً»');
+            } catch (err) {
+                showToast('فشل رفع الصورة: ' + err.message);
+            } finally {
+                progEl.classList.remove('show');
+            }
+        }
+
         async function init() {
+            onTypeChange();
+            refreshTokenUI();
+            await reloadPublished(true);
+        }
+
+        async function reloadPublished(silent = false) {
+            const token = getToken();
+
+            // 1. Prefer GitHub API when connected (always fresh, no CDN lag)
+            if (token) {
+                try {
+                    const apiUrl = `https://api.github.com/repos/${KAPH_REPO}/contents/${DATA_PATH}?ref=${KAPH_BRANCH}&t=${Date.now()}`;
+                    const res = await fetch(apiUrl, { headers: { 'Authorization': `token ${token}` } });
+                    if (res.ok) {
+                        const meta = await res.json();
+                        const parsed = JSON.parse(base64ToUtf8(meta.content));
+                        if (Array.isArray(parsed)) {
+                            items = parsed;
+                            saveToStorage();
+                            renderList();
+                            populateFirstPreview();
+                            if (!silent) showToast('تم تحديث القائمة من GitHub مباشرة');
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // 2. Fallback to live site whats-new.json
+            const urls = [
+                `${LIVE_SITE_BASE}/${DATA_PATH}?t=${Date.now()}`,
+                `${DATA_PATH}?t=${Date.now()}`
+            ];
+            for (const u of urls) {
+                try {
+                    const res = await fetch(u, { cache: 'no-store' });
+                    if (res && res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data)) {
+                            items = data;
+                            saveToStorage();
+                            renderList();
+                            populateFirstPreview();
+                            if (!silent) showToast('تم استرجاع النسخة المنشورة');
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // 3. Fallback to localStorage / default
             try {
                 const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-                if (Array.isArray(local) && local.length > 0) {
+                if (Array.isArray(local)) {
                     items = local;
                     renderList();
                     populateFirstPreview();
@@ -803,45 +1104,21 @@
                 }
             } catch (e) {}
 
-            await reloadPublished(true);
-        }
-
-        async function reloadPublished(silent = false) {
-            try {
-                const res = await fetch(`https://monosystem.monopharma.online/whats-new.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (res && res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data)) {
-                        items = data;
-                        saveToStorage();
-                        renderList();
-                        populateFirstPreview();
-                        if (!silent) showToast('تم استرجاع النسخة المنشورة من whats-new.json');
-                        return;
-                    }
-                }
-            } catch (e) {}
-
             items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
             saveToStorage();
             renderList();
             populateFirstPreview();
-            if (!silent) showToast('تم تحميل البيانات الافتراضية');
         }
 
         function populateFirstPreview() {
-            if (items.length > 0) {
-                renderPreview(items[0]);
-            } else {
-                updateLivePreview();
-            }
+            if (items.length > 0) renderPreview(items[0]);
+            else updateLivePreview();
         }
 
         function togglePreviewSound(box) {
             const video = box.querySelector('video');
             const pill = box.querySelector('.sound-pill');
             if (!video) return;
-
             if (video.muted) {
                 video.muted = false;
                 video.volume = 1;
@@ -877,7 +1154,7 @@
 
             const url = item && item.url ? item.url.trim() : '';
             if (!url) {
-                box.innerHTML = '<div class="preview-empty">أضف رابط فيديو أو صورة لعرض المعاينة</div>';
+                box.innerHTML = '<div class="preview-empty">أضف رابط فيديو أو ارفع صورة لعرض المعاينة</div>';
                 return;
             }
 
@@ -891,11 +1168,11 @@
             }
 
             if (driveId) {
-                const thumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1280`;
-                box.dataset.lastUrl = url;
+                const customPoster = item.poster ? item.poster.trim() : '';
+                const thumbUrl = customPoster || `https://drive.google.com/thumbnail?id=${driveId}&sz=w1280`;
                 box.innerHTML = `
                     <div class="prev-poster" onclick="activatePreviewDrive(this, '${driveId}')">
-                        <img src="${thumbUrl}" alt="${escapeHtml(item.title || '')}" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='https://lh3.googleusercontent.com/d/${driveId}=w1280';}else{this.style.display='none';}">
+                        <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title || '')}" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='https://lh3.googleusercontent.com/d/${driveId}=w1280';}else{this.style.display='none';}">
                         <div class="prev-poster-overlay">
                             <div class="prev-play-btn"><i class="fas fa-play"></i></div>
                             <div class="sound-pill" style="position:static; font-size:12px;">
@@ -908,9 +1185,9 @@
                 return;
             }
 
-            box.dataset.lastUrl = url;
+            const safePoster = item.poster ? ` poster="${escapeHtml(item.poster)}"` : '';
             box.innerHTML = `
-                <video autoplay muted loop playsinline preload="auto">
+                <video autoplay muted loop playsinline preload="metadata"${safePoster}>
                     <source src="${escapeHtml(url)}" type="video/mp4">
                 </video>
                 <div class="sound-pill">
@@ -925,26 +1202,29 @@
                 title: document.getElementById('itemTitle').value.trim(),
                 subtitle: document.getElementById('itemSubtitle').value.trim(),
                 type: document.getElementById('itemType').value,
-                url: document.getElementById('itemUrl').value.trim()
+                url: document.getElementById('itemUrl').value.trim(),
+                poster: document.getElementById('itemPoster').value.trim()
             });
         }
 
-        function saveItem(e) {
+        async function saveItem(e) {
             e.preventDefault();
             const editId = document.getElementById('editId').value;
             const title = document.getElementById('itemTitle').value.trim();
             const subtitle = document.getElementById('itemSubtitle').value.trim();
             const type = document.getElementById('itemType').value;
             const url = document.getElementById('itemUrl').value.trim();
+            const poster = type === 'video' ? document.getElementById('itemPoster').value.trim() : '';
             const active = document.getElementById('itemActive').checked;
 
             if (!title || !url) return;
 
+            let msg = '';
             if (editId) {
                 const idx = items.findIndex(x => x.id === editId);
                 if (idx !== -1) {
-                    items[idx] = { ...items[idx], title, subtitle, type, url, active };
-                    showToast('تم تعديل العنصر بنجاح');
+                    items[idx] = { ...items[idx], title, subtitle, type, url, poster, active };
+                    msg = `Edit "${title}" in whats-new.json`;
                 }
             } else {
                 const newItem = {
@@ -953,17 +1233,19 @@
                     subtitle,
                     type,
                     url,
+                    poster,
                     active,
                     createdAt: new Date().toISOString()
                 };
                 items.unshift(newItem);
-                showToast('تم إضافة العنصر بنجاح');
+                msg = `Add "${title}" to whats-new.json`;
             }
 
             saveToStorage();
             renderList();
             renderPreview(editId ? items.find(x => x.id === editId) : items[0]);
             resetForm(false);
+            await pushItemsToGitHub(msg);
         }
 
         function editItem(id) {
@@ -973,11 +1255,13 @@
             document.getElementById('itemTitle').value = item.title || '';
             document.getElementById('itemSubtitle').value = item.subtitle || '';
             document.getElementById('itemType').value = item.type || 'video';
+            onTypeChange();
             document.getElementById('itemUrl').value = item.url || '';
+            document.getElementById('itemPoster').value = item.poster || '';
             document.getElementById('itemActive').checked = item.active !== false;
 
             document.getElementById('formHeading').textContent = 'تعديل العنصر';
-            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-check"></i> حفظ التعديل';
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-check"></i> حفظ التعديل ونشره تلقائياً';
             document.getElementById('cancelEditBtn').style.display = 'inline-flex';
             updateLivePreview();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -986,23 +1270,25 @@
         function resetForm(refreshPrev = true) {
             document.getElementById('itemForm').reset();
             document.getElementById('editId').value = '';
+            document.getElementById('itemType').value = 'video';
             document.getElementById('itemActive').checked = true;
+            onTypeChange();
             document.getElementById('formHeading').textContent = 'إضافة عنصر جديد';
-            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> حفظ وإضافة للقائمة';
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-cloud-arrow-up"></i> حفظ ونشر تلقائياً';
             document.getElementById('cancelEditBtn').style.display = 'none';
             if (refreshPrev) populateFirstPreview();
         }
 
-        function toggleActive(id) {
+        async function toggleActive(id) {
             const item = items.find(x => x.id === id);
             if (!item) return;
             item.active = item.active === false ? true : false;
             saveToStorage();
             renderList();
-            showToast(item.active ? 'تم إظهار العنصر' : 'تم إخفاء العنصر');
+            await pushItemsToGitHub(`${item.active ? 'Show' : 'Hide'} "${item.title}" in whats-new.json`);
         }
 
-        function moveItem(index, dir) {
+        async function moveItem(index, dir) {
             const target = index + dir;
             if (target < 0 || target >= items.length) return;
             const tmp = items[index];
@@ -1010,15 +1296,36 @@
             items[target] = tmp;
             saveToStorage();
             renderList();
+            await pushItemsToGitHub('Reorder items in whats-new.json');
         }
 
-        function deleteItem(id) {
-            if (!confirm('هل تريد حذف هذا العنصر من القائمة؟')) return;
+        async function deleteItem(id) {
+            const item = items.find(x => x.id === id);
+            if (!confirm(`هل تريد حذف «${item ? item.title : 'هذا العنصر'}» نهائياً من الموقع الرئيسي؟`)) return;
             items = items.filter(x => x.id !== id);
             saveToStorage();
             renderList();
             populateFirstPreview();
-            showToast('تم حذف العنصر');
+            await pushItemsToGitHub(`Delete "${item ? item.title : id}" from whats-new.json`);
+        }
+
+        function getItemThumbHtml(item) {
+            const url = (item.url || '').trim();
+            const driveId = extractGoogleDriveId(url);
+            const isImg = item.type === 'image';
+            let thumb = '';
+            if (item.poster && item.poster.trim()) {
+                thumb = item.poster.trim();
+            } else if (isImg) {
+                thumb = driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w300` : url;
+            } else if (driveId) {
+                thumb = `https://drive.google.com/thumbnail?id=${driveId}&sz=w300`;
+            }
+
+            if (thumb) {
+                return `<div class="item-thumb"><img src="${escapeHtml(thumb)}" alt="" onerror="this.style.display='none'"><span class="mini-type"><i class="fas ${isImg ? 'fa-image' : 'fa-video'}"></i></span></div>`;
+            }
+            return `<div class="item-thumb"><i class="fas ${isImg ? 'fa-image' : 'fa-video'}"></i></div>`;
         }
 
         function renderList() {
@@ -1032,13 +1339,10 @@
 
             listEl.innerHTML = items.map((item, idx) => {
                 const isActive = item.active !== false;
-                const isImg = item.type === 'image';
                 return `
                     <div class="item-row ${isActive ? '' : 'inactive'}">
                         <div class="item-info">
-                            <div class="item-type-icon ${isImg ? 'image' : ''}">
-                                <i class="fas ${isImg ? 'fa-image' : 'fa-video'}"></i>
-                            </div>
+                            ${getItemThumbHtml(item)}
                             <div class="item-meta">
                                 <h4>
                                     ${escapeHtml(item.title)}
@@ -1049,7 +1353,7 @@
                             </div>
                         </div>
                         <div class="item-controls">
-                            <button type="button" class="btn btn-secondary btn-sm" title="معاينة" onclick='renderPreview(${JSON.stringify(item).replace(/'/g, "&#39;")})'>
+                            <button type="button" class="btn btn-secondary btn-sm" title="معاينة" onclick="renderPreview(items[${idx}])">
                                 <i class="fas fa-play"></i>
                             </button>
                             <button type="button" class="btn btn-secondary btn-sm" title="تحريك لأعلى" ${idx === 0 ? 'disabled' : ''} onclick="moveItem(${idx}, -1)">
@@ -1058,14 +1362,14 @@
                             <button type="button" class="btn btn-secondary btn-sm" title="تحريك لأسفل" ${idx === items.length - 1 ? 'disabled' : ''} onclick="moveItem(${idx}, 1)">
                                 <i class="fas fa-arrow-down"></i>
                             </button>
-                            <button type="button" class="btn btn-secondary btn-sm" title="إظهار / إخفاء" onclick="toggleActive('${item.id}')">
+                            <button type="button" class="btn btn-secondary btn-sm" title="${isActive ? 'إخفاء' : 'إظهار'}" onclick="toggleActive('${item.id}')">
                                 <i class="fas ${isActive ? 'fa-eye-slash' : 'fa-eye'}"></i>
                             </button>
-                            <button type="button" class="btn btn-secondary btn-sm" title="تعديل" onclick="editItem('${item.id}')">
-                                <i class="fas fa-pen"></i>
+                            <button type="button" class="btn btn-info btn-sm" title="تعديل العنصر / الغلاف" onclick="editItem('${item.id}')">
+                                <i class="fas fa-pen"></i> تعديل
                             </button>
-                            <button type="button" class="btn btn-danger btn-sm" title="حذف" onclick="deleteItem('${item.id}')">
-                                <i class="fas fa-trash"></i>
+                            <button type="button" class="btn btn-danger btn-sm" title="حذف نهائي" onclick="deleteItem('${item.id}')">
+                                <i class="fas fa-trash"></i> حذف
                             </button>
                         </div>
                     </div>
@@ -1075,14 +1379,7 @@
 
         function openPreview() {
             saveToStorage();
-            window.open('https://monosystem.monopharma.online/index.html?preview_new=1', '_blank');
-        }
-
-        function copyJson() {
-            const text = JSON.stringify(items, null, 2);
-            navigator.clipboard.writeText(text)
-                .then(() => showToast('تم نسخ كود JSON بنجاح'))
-                .catch(() => showToast('تعذّر النسخ التلقائي'));
+            window.open(`${LIVE_SITE_BASE}/index.html?preview_new=1`, '_blank');
         }
 
         function downloadJson() {
@@ -1094,7 +1391,7 @@
             a.click();
             a.remove();
             URL.revokeObjectURL(a.href);
-            showToast('تم تحميل ملف whats-new.json');
+            showToast('تم تحميل نسخة احتياطية من whats-new.json');
         }
 
         init();
