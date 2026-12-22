@@ -2207,7 +2207,7 @@ else if (/^\d+$/.test(sheetName)) {
 
             // 3. عروض البكجات والقطع المتعددة بسعر محدد: Brand - X PCs @ Price
             // مثل: '2 PCs @ 45.95 SAR', 'BABY JOY - Custom 2PCs @ 129.', 'EVY BABY - Custom 2PCs @ 99.9', '3 PCs @ 99 SAR'
-            const pcsMatch = text_clean.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)?\s*@\s*(?:sar|sr|ريال|بسعر)?\s*(\d+\.?\d*)/i);
+            const pcsMatch = !text_clean.includes('%') && text_clean.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)?\s*@\s*(?:sar|sr|ريال|بسعر)?\s*(\d+\.?\d*)/i);
             if (pcsMatch) {
                 const qty = pcsMatch[1];
                 const price = cleanPrice(pcsMatch[2]);
@@ -2254,10 +2254,27 @@ else if (/^\d+$/.test(sheetName)) {
                 return 'اشتري حبة واحصل على حبة مجانا';
             }
 
-            // 6. عروض الخصومات المئوية: '50% 2nd PCS', '25% 2nd PCS', '18% off'
+            // 6. عروض الخصومات المئوية:
+            // 6أ. خصم مئوي عند شراء عدة حبات: '3 pcs 20%', '2 pcs @ 15% off', '20% on 3 pcs', 'خصم 20% على 3 حبات'
+            const pcsPctFirst = text_clean.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)\s*(?:@|at|خصم|off)?\s*(\d+(?:\.\d+)?)\s*%/i);
+            const pctPcsFirst = text_clean.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off)?\s*(?:on|for|عند\s*شراء|على)?\s*(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)/i);
+            if (pcsPctFirst || pctPcsFirst) {
+                const qty = pcsPctFirst ? pcsPctFirst[1] : pctPcsFirst[2];
+                const pct = pcsPctFirst ? pcsPctFirst[2] : pctPcsFirst[1];
+                const isSecond = ['second', '2nd', 'sec', 'ثانية', 'الحبة', 'الحبه'].some(x => text_lower.includes(x));
+                if (isSecond) {
+                    return `خصم ${pct}% على الحبة الثانية`;
+                }
+                if (qty === '1') return `خصم مباشر ${pct}%`;
+                if (qty === '2') return `خصم ${pct}% عند شراء حبتين`;
+                return `خصم ${pct}% عند شراء ${qty} حبات`;
+            }
+
+            // 6ب. باقي الخصومات المئوية: '50% 2nd PCS', '25% 2nd PCS', '18% off'
             if (text_clean.includes('%')) {
+                const pctMatch = text_clean.match(/(\d+(?:\.\d+)?)\s*%/);
                 const nums = text_clean.match(/\d+/g) || [];
-                const pct = nums[0] || '';
+                const pct = pctMatch ? pctMatch[1] : (nums[0] || '');
                 if (['second', '2nd', 'sec', 'ثانية', 'الحبة', 'الحبه'].some(x => text_lower.includes(x))) {
                     return `خصم ${pct}% على الحبة الثانية`;
                 }
@@ -2293,7 +2310,7 @@ else if (/^\d+$/.test(sheetName)) {
             }
 
             // 3. Multi-pack PCs @ Price
-            const pcsMatch = text_clean.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)?\s*@\s*(?:sar|sr|ريال|بسعر)?\s*(\d+\.?\d*)/i);
+            const pcsMatch = !text_clean.includes('%') && text_clean.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)?\s*@\s*(?:sar|sr|ريال|بسعر)?\s*(\d+\.?\d*)/i);
             if (pcsMatch) {
                 const qty = pcsMatch[1];
                 const price = cleanPrice(pcsMatch[2]);
@@ -2332,9 +2349,24 @@ else if (/^\d+$/.test(sheetName)) {
             }
 
             // 6. Percentage
+            // 6a. Multi-piece percentage discount: '3 pcs 20%', '2 pcs @ 15% off', '20% on 3 pcs'
+            const pcsPctFirst = text_clean.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)\s*(?:@|at|خصم|off)?\s*(\d+(?:\.\d+)?)\s*%/i);
+            const pctPcsFirst = text_clean.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off)?\s*(?:on|for|عند\s*شراء|على)?\s*(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)/i);
+            if (pcsPctFirst || pctPcsFirst) {
+                const qty = pcsPctFirst ? pcsPctFirst[1] : pctPcsFirst[2];
+                const pct = pcsPctFirst ? pcsPctFirst[2] : pctPcsFirst[1];
+                if (['second', '2nd', 'sec', 'ثانية'].some(x => text_lower.includes(x))) {
+                    return `${pct}% off on 2nd`;
+                }
+                if (qty === '1') return `${pct}% off`;
+                return `${qty} PCs @ ${pct}% off`;
+            }
+
+            // 6b. Generic percentage
             if (text_clean.includes('%')) {
+                const pctMatch = text_clean.match(/(\d+(?:\.\d+)?)\s*%/);
                 const nums = text_clean.match(/\d+/g) || [];
-                const pct = nums[0] || '';
+                const pct = pctMatch ? pctMatch[1] : (nums[0] || '');
                 if (['second', '2nd', 'sec', 'ثانية'].some(x => text_lower.includes(x))) {
                     return `${pct}% off on 2nd`;
                 }
@@ -2347,9 +2379,17 @@ else if (/^\d+$/.test(sheetName)) {
         function get_style_class(text) {
             const text_lower = text.toLowerCase();
             if (text.includes('%')) {
+                const pcsPctFirst = text.match(/(?:^|[\-\s])(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)\s*(?:@|at|خصم|off)?\s*(\d+(?:\.\d+)?)\s*%/i);
+                const pctPcsFirst = text.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off)?\s*(?:on|for|عند\s*شراء|على)?\s*(\d+)\s*(?:pcs|pc|pieces|قطع|حبات|حبة)/i);
+                const isSecond = ["second", "2nd", "sec", "ثانية"].some(x => text_lower.includes(x));
+                if ((pcsPctFirst || pctPcsFirst) && !isSecond) {
+                    const qty = pcsPctFirst ? pcsPctFirst[1] : pctPcsFirst[2];
+                    if (qty !== '1') return "offer-buy-get";
+                }
+                const pctMatch = text.match(/(\d+(?:\.\d+)?)\s*%/);
                 const nums = text.match(/\d+/g) || [];
-                const p = nums.length > 0 ? nums[0]  : "0";
-                if (["second", "2nd", "sec", "ثانية"].some(x => text_lower.includes(x))) {
+                const p = pctMatch ? pctMatch[1] : (nums.length > 0 ? nums[0] : "0");
+                if (isSecond) {
                     return `offer-${p}-second`;
                 }
                 return `offer-${p}-direct`;
