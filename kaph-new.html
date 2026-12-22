@@ -761,6 +761,7 @@
 
         let items = [];
         let isSyncing = false;
+        let cfConnected = false;
 
         function getToken() {
             return (localStorage.getItem(TOKEN_KEY) || '').trim();
@@ -777,7 +778,9 @@
 
         function refreshTokenUI() {
             if (isSyncing) return;
-            if (getToken()) {
+            if (cfConnected) {
+                setSyncState('connected', 'متصل تلقائياً عبر Cloudflare');
+            } else if (getToken()) {
                 setSyncState('connected', 'متصل بـ GitHub — حفظ تلقائي');
             } else {
                 setSyncState('disconnected', 'اربط GitHub للحفظ التلقائي');
@@ -883,10 +886,41 @@
 
         // Auto-push whats-new.json directly to GitHub (kaph repo)
         async function pushItemsToGitHub(commitMsg) {
+            if (cfConnected) {
+                isSyncing = true;
+                setSyncState('syncing', 'جاري النشر تلقائياً...');
+                try {
+                    const putRes = await fetch('/api/whats-new', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            items,
+                            message: commitMsg || 'Update whats-new.json from kaph-new dashboard'
+                        })
+                    });
+                    const resData = await putRes.json().catch(() => ({}));
+                    isSyncing = false;
+                    if (putRes.ok && resData.ok) {
+                        setSyncState('connected', 'تم النشر تلقائياً على السيستم ✓');
+                        setTimeout(refreshTokenUI, 3500);
+                        showToast('✅ تم النشر تلقائياً! سيظهر في MONO SYSTEM خلال ثوانٍ');
+                        return true;
+                    }
+                    refreshTokenUI();
+                    showToast('تعذّر النشر عبر Cloudflare: ' + (resData.error || putRes.status));
+                    return false;
+                } catch (err) {
+                    isSyncing = false;
+                    refreshTokenUI();
+                    showToast('خطأ في الاتصال بخادم Cloudflare');
+                    return false;
+                }
+            }
+
             const token = getToken();
             if (!token) {
                 refreshTokenUI();
-                showToast('تم الحفظ محلياً — اربط GitHub للنشر التلقائي المباشر');
+                showToast('تم الحفظ محلياً — اربط GitHub أو أضف GITHUB_TOKEN في Cloudflare');
                 return false;
             }
 
@@ -947,7 +981,7 @@
         }
 
         async function forcePushNow() {
-            if (!getToken()) {
+            if (!cfConnected && !getToken()) {
                 openTokenModal();
                 return;
             }
@@ -990,8 +1024,8 @@
             if (!file) return;
 
             const token = getToken();
-            if (!token) {
-                showToast('اربط GitHub Token أولاً لرفع الصور مباشرة');
+            if (!cfConnected && !token) {
+                showToast('اربط GitHub Token أولاً أو أضف GITHUB_TOKEN في Cloudflare لرفع الصور مباشرة');
                 openTokenModal();
                 return;
             }
@@ -1003,28 +1037,43 @@
             try {
                 const b64 = await compressImageToBase64(file, 1280, 0.84);
                 const filename = `${target}-${Date.now()}.jpg`;
-                const filePath = `uploads/whats-new/${filename}`;
-                const apiUrl = `https://api.github.com/repos/${KAPH_REPO}/contents/${filePath}`;
+                let rawUrl = '';
 
-                const putRes = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `token ${token}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: `Upload ${filename} from kaph-new`,
-                        content: b64,
-                        branch: KAPH_BRANCH
-                    })
-                });
+                if (cfConnected) {
+                    const postRes = await fetch('/api/whats-new', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ filename, base64: b64 })
+                    });
+                    const resData = await postRes.json().catch(() => ({}));
+                    if (!postRes.ok || !resData.ok || !resData.url) {
+                        throw new Error(resData.error || postRes.status);
+                    }
+                    rawUrl = resData.url;
+                } else {
+                    const filePath = `uploads/whats-new/${filename}`;
+                    const apiUrl = `https://api.github.com/repos/${KAPH_REPO}/contents/${filePath}`;
 
-                if (!putRes.ok) {
-                    const errData = await putRes.json().catch(() => ({}));
-                    throw new Error(errData.message || putRes.status);
+                    const putRes = await fetch(apiUrl, {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `token ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            message: `Upload ${filename} from kaph-new`,
+                            content: b64,
+                            branch: KAPH_BRANCH
+                        })
+                    });
+
+                    if (!putRes.ok) {
+                        const errData = await putRes.json().catch(() => ({}));
+                        throw new Error(errData.message || putRes.status);
+                    }
+                    rawUrl = `https://raw.githubusercontent.com/${KAPH_REPO}/${KAPH_BRANCH}/${filePath}`;
                 }
 
-                const rawUrl = `https://raw.githubusercontent.com/${KAPH_REPO}/${KAPH_BRANCH}/${filePath}`;
                 if (target === 'poster') {
                     document.getElementById('itemPoster').value = rawUrl;
                 } else {
@@ -1034,7 +1083,7 @@
                 }
 
                 updateLivePreview();
-                showToast('✅ تم رفع الصورة مباشرة إلى GitHub! اضغط «حفظ ونشر تلقائياً»');
+                showToast('✅ تم رفع الصورة مباشرة! اضغط «حفظ ونشر تلقائياً»');
             } catch (err) {
                 showToast('فشل رفع الصورة: ' + err.message);
             } finally {
@@ -1049,6 +1098,26 @@
         }
 
         async function reloadPublished(silent = false) {
+            // 0. Check Cloudflare Pages Function first (zero-token server-side publishing)
+            try {
+                const cfRes = await fetch(`/api/whats-new?t=${Date.now()}`, { cache: 'no-store' });
+                if (cfRes && cfRes.ok) {
+                    const cfData = await cfRes.json();
+                    if (cfData && cfData.configured === true) {
+                        cfConnected = true;
+                        refreshTokenUI();
+                        if (cfData.ok && Array.isArray(cfData.items)) {
+                            items = cfData.items;
+                            saveToStorage();
+                            renderList();
+                            populateFirstPreview();
+                            if (!silent) showToast('تم تحديث القائمة تلقائياً عبر Cloudflare');
+                            return;
+                        }
+                    }
+                }
+            } catch (e) {}
+
             const token = getToken();
 
             // 1. Prefer GitHub API when connected (always fresh, no CDN lag)
