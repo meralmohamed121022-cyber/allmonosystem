@@ -4494,5 +4494,360 @@
             checkAndRunWeeklyAutoSync();
         });
     </script>
+<!-- === MonoDash Live Today Panel (KSA UTC+3) === -->
+<style>
+  #mdLiveBar {
+    position: fixed; bottom: 16px; left: 16px; z-index: 9999;
+    font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+    direction: rtl;
+  }
+  #mdLiveToggle {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #fff; border: none; border-radius: 999px;
+    padding: 10px 16px; font-size: 13px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 10px 24px rgba(2, 132, 199, 0.32);
+    display: flex; align-items: center; gap: 8px;
+  }
+  #mdLiveDot {
+    width: 8px; height: 8px; border-radius: 50%; background: #a7f3d0;
+    box-shadow: 0 0 0 4px rgba(167, 243, 208, 0.3);
+  }
+  #mdLivePanel {
+    display: none; width: 410px; max-width: calc(100vw - 32px);
+    max-height: 76vh; overflow-y: auto;
+    background: #ffffff; color: #0f172a;
+    border: 1px solid #cbd5e1; border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+    margin-bottom: 10px; padding: 16px;
+  }
+  #mdLivePanel.open { display: block; }
+  .md-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .md-head h4 { margin: 0; font-size: 14px; font-weight: 800; color: #0f294a; }
+  .md-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .md-kpi {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 8px 6px; text-align: center;
+  }
+  .md-kpi strong { display: block; font-size: 20px; font-weight: 900; color: #0f294a; font-variant-numeric: tabular-nums; }
+  .md-kpi span { font-size: 10px; font-weight: 700; color: #475569; }
+  .md-sec { font-size: 12px; font-weight: 800; color: #0f294a; margin: 10px 0 6px; display: flex; justify-content: space-between; }
+  .md-chips { display: flex; flex-wrap: wrap; gap: 5px; max-height: 110px; overflow-y: auto; }
+  .md-chip {
+    background: #e0f2fe; color: #0369a1; border-radius: 999px;
+    padding: 2px 9px; font-size: 11px; font-weight: 800; direction: ltr;
+  }
+  .md-chip.online { background: #dcfce7; color: #166534; }
+  .md-muted { font-size: 11.5px; color: #64748b; }
+  .md-btn-sm {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #0f294a;
+    border-radius: 8px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .md-more-chip {
+    background: #0f294a; color: #fff; border: none; border-radius: 999px;
+    padding: 2px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .md-more-chip:hover { background: #0284c7; }
+
+  /* Full-screen sleek modal for 1,000+ pharmacies */
+  #mdFullModal {
+    position: fixed; inset: 0; z-index: 10050;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(6px);
+    display: none; padding: 20px;
+    align-items: center; justify-content: center;
+    direction: rtl; font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+  }
+  #mdFullModal.open { display: flex; }
+  .md-modal-box {
+    width: 100%; height: 100%; max-width: 1380px; max-height: 92vh;
+    background: #f8fafc; border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+    border: 1px solid #cbd5e1;
+  }
+  .md-modal-head {
+    background: #fff; padding: 16px 22px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .md-modal-head h3 { margin: 0; font-size: 18px; font-weight: 900; color: #0f294a; }
+  .md-modal-controls {
+    background: #fff; padding: 12px 22px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  }
+  .md-search {
+    flex: 1; min-width: 220px; max-width: 380px;
+    padding: 9px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+    font-size: 13px; font-family: inherit; outline: none;
+  }
+  .md-search:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.14); }
+  .md-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .md-tab {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #0f294a;
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .md-tab.active { background: #0f294a; color: #fff; border-color: #0f294a; }
+  .md-modal-grid {
+    flex: 1; overflow-y: auto; padding: 18px 22px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px; align-content: start;
+  }
+  .md-ph-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+    box-shadow: 0 2px 6px rgba(15,41,66,0.04);
+  }
+  .md-ph-card.online { border-color: #86efac; background: #f0fdf4; }
+  .md-ph-num { font-size: 16px; font-weight: 900; color: #0f294a; direction: ltr; text-align: start; }
+  .md-ph-meta { font-size: 11px; color: #475569; display: flex; justify-content: space-between; align-items: center; }
+  .md-ph-badge { font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+  .md-ph-badge.on { background: #dcfce7; color: #166534; }
+</style>
+<div id="mdLiveBar">
+  <div id="mdLivePanel">
+    <div class="md-head">
+      <div>
+        <h4>MonoDash — ملخص اليوم (بتوقيت السعودية)</h4>
+        <div class="md-muted" id="mdKsaDate">UTC+3 · تحديث تلقائي كل دقيقة</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="md-btn-sm" id="mdRefreshBtn">تحديث</button>
+        <button class="md-btn-sm" id="mdCloseBtn">×</button>
+      </div>
+    </div>
+    <div class="md-grid">
+      <div class="md-kpi">
+        <strong id="mdUniqueLogin">—</strong>
+        <span>صيدليات Unique<br>لوج إن اليوم</span>
+      </div>
+      <div class="md-kpi">
+        <strong id="mdUniqueVisit">—</strong>
+        <span>صيدليات Unique<br>زيارة اليوم</span>
+      </div>
+      <div class="md-kpi">
+        <strong id="mdCfVisits">—</strong>
+        <span>إجمالي زيارات<br>monosystem اليوم</span>
+      </div>
+    </div>
+    <div class="md-sec">
+      <span>صيدليات عملت لوج إن اليوم (<span id="mdLoginCountLabel">0</span>)</span>
+      <button class="md-btn-sm" id="mdOpenLoginAll" style="display:none;">عرض الكل</button>
+    </div>
+    <div class="md-chips" id="mdLoginChips"><span class="md-muted">جاري التحميل...</span></div>
+    <div class="md-sec">
+      <span>صيدليات زارت الموقع اليوم (<span id="mdVisitCountLabel">0</span>)</span>
+      <button class="md-btn-sm" id="mdOpenVisitAll" style="display:none;">عرض الكل</button>
+    </div>
+    <div class="md-chips" id="mdVisitChips"><span class="md-muted">جاري التحميل...</span></div>
+    <div style="margin-top:12px;text-align:center;">
+      <a href="https://monodash.monopharma.online" target="_blank" style="font-size:12px;font-weight:800;color:#0284c7;text-decoration:none;">فتح داشبورد MonoDash الكاملة ←</a>
+    </div>
+  </div>
+  <button id="mdLiveToggle">
+    <span id="mdLiveDot"></span>
+    <span id="mdToggleLabel">MonoDash اليوم</span>
+  </button>
+</div>
+
+<!-- Full-Screen Pharmacies Popup Modal -->
+<div id="mdFullModal">
+  <div class="md-modal-box">
+    <div class="md-modal-head">
+      <div>
+        <h3 id="mdModalTitle">قائمة الصيدليات اليوم</h3>
+        <div class="md-muted" id="mdModalSub"></div>
+      </div>
+      <button class="md-btn-sm" id="mdModalClose" style="font-size:14px;padding:6px 14px;">إغلاق ×</button>
+    </div>
+    <div class="md-modal-controls">
+      <input type="text" class="md-search" id="mdModalSearch" placeholder="ابحث برقم الصيدلية... (مثال: 1233)" />
+      <div class="md-tabs">
+        <button class="md-tab active" data-mt="visits">زيارة اليوم (<span id="mdTabVisCnt">0</span>)</button>
+        <button class="md-tab" data-mt="online">أونلاين الآن ● (<span id="mdTabOnCnt">0</span>)</button>
+        <button class="md-tab" data-mt="logins">لوج إن اليوم (<span id="mdTabLogCnt">0</span>)</button>
+      </div>
+    </div>
+    <div class="md-modal-grid" id="mdModalGrid"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const MD_API = 'https://monodash-api.meralmohamed121022.workers.dev';
+  const MD_SB_URL = (typeof SUPABASE_URL !== 'undefined') ? SUPABASE_URL : 'https://uzydzvfcrlqmtondugte.supabase.co';
+  const MD_SB_KEY = (typeof SUPABASE_KEY !== 'undefined') ? SUPABASE_KEY : '';
+  const PREVIEW_LIMIT = 10;
+
+  let cachedLogins = []; // [{code, count, last}]
+  let cachedVisits = []; // [{pharmacy_code, visits_count, last_seen_at, is_online, last_host}]
+  let modalTab = 'visits';
+
+  function getKsaMidnightIso() {
+    const now = new Date();
+    const off = 3 * 3600000;
+    const k = new Date(now.getTime() + off);
+    const utcMid = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) - off;
+    const dateStr = k.getUTCFullYear() + '-' + String(k.getUTCMonth() + 1).padStart(2, '0') + '-' + String(k.getUTCDate()).padStart(2, '0');
+    return { iso: new Date(utcMid).toISOString(), dateStr };
+  }
+
+  function renderChipsPreview(containerId, list, isVisit, openBtnId, tabName) {
+    const el = document.getElementById(containerId);
+    const btnAll = document.getElementById(openBtnId);
+    if (!list.length) {
+      btnAll.style.display = 'none';
+      el.innerHTML = `<span class="md-muted">${isVisit ? 'لا توجد زيارات مسجلة برقم صيدلية اليوم بعد.' : 'لا يوجد لوج إن جديد اليوم حتى الآن.'}</span>`;
+      return;
+    }
+    btnAll.style.display = list.length > 0 ? 'inline-block' : 'none';
+    const shown = list.slice(0, PREVIEW_LIMIT);
+    const rest = list.length - shown.length;
+    el.innerHTML = shown.map(item => {
+      if (isVisit) {
+        return `<span class="md-chip ${item.is_online ? 'online' : ''}">#${item.pharmacy_code}${item.is_online ? ' ●' : ''}</span>`;
+      }
+      return `<span class="md-chip">#${item.code}</span>`;
+    }).join('') + (rest > 0 ? `<button class="md-more-chip" data-open-tab="${tabName}">+${rest} See more</button>` : '');
+    const moreBtn = el.querySelector('.md-more-chip');
+    if (moreBtn) moreBtn.addEventListener('click', () => openFullModal(tabName));
+  }
+
+  function openFullModal(tab) {
+    modalTab = tab || 'visits';
+    document.getElementById('mdFullModal').classList.add('open');
+    document.getElementById('mdModalSearch').value = '';
+    renderModalGrid();
+  }
+
+  function renderModalGrid() {
+    const q = (document.getElementById('mdModalSearch').value || '').trim().toLowerCase();
+    document.querySelectorAll('#mdFullModal .md-tab').forEach(b => b.classList.toggle('active', b.dataset.mt === modalTab));
+    const onlineVisits = cachedVisits.filter(v => v.is_online);
+    document.getElementById('mdTabVisCnt').textContent = cachedVisits.length;
+    document.getElementById('mdTabOnCnt').textContent = onlineVisits.length;
+    document.getElementById('mdTabLogCnt').textContent = cachedLogins.length;
+
+    let items = modalTab === 'logins' ? cachedLogins : (modalTab === 'online' ? onlineVisits : cachedVisits);
+    if (q) {
+      items = items.filter(it => String(it.pharmacy_code || it.code || '').toLowerCase().includes(q));
+    }
+    const labelMap = { visits: 'صيدليات زارت الموقع اليوم', online: 'صيدليات أونلاين الآن', logins: 'صيدليات عملت لوج إن اليوم' };
+    document.getElementById('mdModalTitle').textContent = `${labelMap[modalTab]} (${items.length})`;
+    document.getElementById('mdModalSub').textContent = document.getElementById('mdKsaDate').textContent;
+
+    const grid = document.getElementById('mdModalGrid');
+    if (!items.length) {
+      grid.innerHTML = '<div class="md-muted" style="grid-column:1/-1;text-align:center;padding:30px;">لا توجد نتائج مطابقة.</div>';
+      return;
+    }
+    if (modalTab === 'logins') {
+      grid.innerHTML = items.map(it => {
+        const tm = it.last ? new Date(it.last).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `<div class="md-ph-card">
+          <div class="md-ph-num">#${it.code}</div>
+          <div class="md-ph-meta"><span class="md-ph-badge">${it.count} دخول</span><span>${tm}</span></div>
+        </div>`;
+      }).join('');
+    } else {
+      grid.innerHTML = items.map(it => {
+        const tm = it.last_seen_at ? new Date(it.last_seen_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `<div class="md-ph-card ${it.is_online ? 'online' : ''}">
+          <div class="md-ph-num">#${it.pharmacy_code}</div>
+          <div class="md-ph-meta">
+            <span class="md-ph-badge ${it.is_online ? 'on' : ''}">${it.is_online ? 'أونلاين ●' : (it.visits_count + ' زيارة')}</span>
+            <span>${tm}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  async function refreshMonoDashWidget() {
+    const { iso: ksaMidIso, dateStr } = getKsaMidnightIso();
+    document.getElementById('mdKsaDate').textContent = 'بتوقيت السعودية: ' + dateStr + ' · تحديث كل دقيقة';
+
+    // 1. Unique pharmacy logins TODAY (login_logs)
+    try {
+      const rLog = await fetch(`${MD_SB_URL}/rest/v1/login_logs?select=pharmacy_number,login_time&login_time=gte.${encodeURIComponent(ksaMidIso)}&order=login_time.desc&limit=5000`, {
+        headers: { 'apikey': MD_SB_KEY, 'Authorization': `Bearer ${MD_SB_KEY}` }
+      });
+      if (rLog.ok) {
+        const logs = await rLog.json();
+        const byCode = new Map();
+        logs.forEach(x => {
+          const code = String(x.pharmacy_number || '').trim();
+          if (!code) return;
+          if (!byCode.has(code)) byCode.set(code, { code, count: 0, last: x.login_time });
+          byCode.get(code).count++;
+        });
+        cachedLogins = [...byCode.values()];
+        document.getElementById('mdUniqueLogin').textContent = cachedLogins.length;
+        document.getElementById('mdLoginCountLabel').textContent = cachedLogins.length;
+        renderChipsPreview('mdLoginChips', cachedLogins, false, 'mdOpenLoginAll', 'logins');
+      }
+    } catch (_) {}
+
+    // 2. Unique pharmacy visits TODAY (site_visits RPC)
+    try {
+      const rVis = await fetch(`${MD_SB_URL}/rest/v1/rpc/get_pharmacy_visits_24h`, {
+        method: 'POST',
+        headers: { 'apikey': MD_SB_KEY, 'Authorization': `Bearer ${MD_SB_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hours_back: 24 })
+      });
+      if (rVis.ok) {
+        const rows = await rVis.json();
+        cachedVisits = rows.filter(x => x.pharmacy_code && !String(x.pharmacy_code).includes('غير مسجّل'));
+        document.getElementById('mdUniqueVisit').textContent = cachedVisits.length;
+        document.getElementById('mdVisitCountLabel').textContent = cachedVisits.length;
+        renderChipsPreview('mdVisitChips', cachedVisits, true, 'mdOpenVisitAll', 'visits');
+      } else {
+        document.getElementById('mdVisitChips').innerHTML = '<span class="md-muted">شغّل supabase-setup.sql مرة واحدة لتفعيل رصد الزيارات.</span>';
+      }
+    } catch (_) {}
+
+    // 3. Total Cloudflare visits TODAY for monosystem.monopharma.online
+    try {
+      const rCf = await fetch(MD_API, { cache: 'no-store' });
+      if (rCf.ok) {
+        const cf = await rCf.json();
+        const row = (cf.hosts24h || []).find(h => h.dimensions?.requestHost === 'monosystem.monopharma.online');
+        const total = row?.sum?.visits || 0;
+        document.getElementById('mdCfVisits').textContent = total;
+        document.getElementById('mdToggleLabel').textContent = `MonoDash اليوم · ${total} زيارة`;
+      }
+    } catch (_) {}
+
+    if (document.getElementById('mdFullModal').classList.contains('open')) renderModalGrid();
+  }
+
+  const panel = document.getElementById('mdLivePanel');
+  document.getElementById('mdLiveToggle').addEventListener('click', () => {
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) refreshMonoDashWidget();
+  });
+  document.getElementById('mdCloseBtn').addEventListener('click', () => panel.classList.remove('open'));
+  document.getElementById('mdRefreshBtn').addEventListener('click', refreshMonoDashWidget);
+  document.getElementById('mdOpenLoginAll').addEventListener('click', () => openFullModal('logins'));
+  document.getElementById('mdOpenVisitAll').addEventListener('click', () => openFullModal('visits'));
+  document.getElementById('mdModalClose').addEventListener('click', () => document.getElementById('mdFullModal').classList.remove('open'));
+  document.getElementById('mdFullModal').addEventListener('click', e => {
+    if (e.target.id === 'mdFullModal') document.getElementById('mdFullModal').classList.remove('open');
+  });
+  document.querySelectorAll('#mdFullModal .md-tab').forEach(b => {
+    b.addEventListener('click', () => { modalTab = b.dataset.mt; renderModalGrid(); });
+  });
+  document.getElementById('mdModalSearch').addEventListener('input', renderModalGrid);
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('mdFullModal').classList.remove('open');
+  });
+
+  refreshMonoDashWidget();
+  setInterval(refreshMonoDashWidget, 60000);
+})();
+</script>
 </body>
 </html>
